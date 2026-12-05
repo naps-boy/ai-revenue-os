@@ -1,0 +1,36 @@
+# TEST ONLY: Wan2.1-Fun-InP image-to-video on 2 of our pictures. Separate Kaggle job + separate release.
+# Never touches the daily videos, the posting jobs or the videos-* releases.
+name: fun-test
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+      KAGGLE_USERNAME: mehnapoelionfuh
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Run the test on Kaggle
+        run: |
+          pip install -q "kaggle>=1.8" six
+          kaggle kernels push -p pipeline/kaggle/fun
+          for i in $(seq 1 280); do
+            sleep 60
+            S=$(kaggle kernels status $KAGGLE_USERNAME/hollyhop-fun 2>&1 || true); echo "$S"
+            echo "$S" | grep -qiE "complete|error|cancel" && break
+          done
+          mkdir -p out && kaggle kernels output $KAGGLE_USERNAME/hollyhop-fun -p out || true
+          find out -type f | head -40
+          cat out/fun/results.json || true
+      - name: Save results to the test release
+        run: |
+          gh release delete fun-test-v1 -y --cleanup-tag || true
+          F=$(find out -type f \( -name "*.mp4" -o -name "*.png" -o -name "*.json" -o -name "*.log" \))
+          gh release create fun-test-v1 $F --title "TEST Fun-InP image-to-video" --notes "Controlled test, not used by the daily system" --prerelease
