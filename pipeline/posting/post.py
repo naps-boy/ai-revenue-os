@@ -52,10 +52,11 @@ def instagram(meta, dry):
         "media_type": "REELS", "upload_type": "resumable", "caption": caption_text(meta)[:2200],
         "share_to_feed": "true", "is_ai_generated": "true", "access_token": tok}).json()
     cid, uri = r["id"], r["uri"]
-    size = os.path.getsize(meta["file"])
-    with open(meta["file"], "rb") as f:
-        up = requests.post(uri, data=f, headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)})
-    up.raise_for_status()
+    body = open(meta["file"], "rb").read()  # send as bytes (a file stream got HTTP 400 from rupload)
+    up = requests.post(uri, data=body, headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(body)),
+                                                 "Content-Type": "application/octet-stream"})
+    if up.status_code != 200:
+        raise RuntimeError(f"upload {up.status_code}: {up.text[:300]}")
     for _ in range(60):  # wait for processing
         st = requests.get(f"{GRAPH}/{cid}", params={"fields": "status_code", "access_token": tok}).json()
         if st.get("status_code") == "FINISHED":
@@ -63,6 +64,8 @@ def instagram(meta, dry):
         if st.get("status_code") == "ERROR":
             raise RuntimeError(st)
         time.sleep(10)
+    if os.environ.get("NO_PUBLISH") == "1":  # test mode: upload + process only
+        return f"uploaded-not-published {cid}"
     pub = requests.post(f"{GRAPH}/{ig}/media_publish", data={"creation_id": cid, "access_token": tok}).json()
     return pub.get("id", pub)
 
@@ -74,10 +77,11 @@ def facebook(meta, dry):
     page, tok = os.environ["META_PAGE_ID"], os.environ["META_PAGE_TOKEN"]
     start = requests.post(f"{GRAPH}/{page}/video_reels", data={"upload_phase": "start", "access_token": tok}).json()
     vid, url = start["video_id"], start["upload_url"]
-    size = os.path.getsize(meta["file"])
-    with open(meta["file"], "rb") as f:
-        up = requests.post(url, data=f, headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)})
-    up.raise_for_status()
+    body = open(meta["file"], "rb").read()
+    up = requests.post(url, data=body, headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(body)),
+                                                "Content-Type": "application/octet-stream"})
+    if up.status_code != 200:
+        raise RuntimeError(f"upload {up.status_code}: {up.text[:300]}")
     fin = requests.post(f"{GRAPH}/{page}/video_reels", data={
         "upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
         "description": caption_text(meta)[:5000], "access_token": tok}).json()

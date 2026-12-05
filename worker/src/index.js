@@ -26,6 +26,7 @@ export default {
       if (req.method === "OPTIONS") return cors(new Response(null, { status: 204 }));
       if (req.method === "GET" && p === "/") return html(HOME);
       if (req.method === "GET" && p === "/privacy") return html(PRIVACY);
+      if (req.method === "GET" && p === "/t/29J08o6DuTrY") return tiktokPage();
       if (req.method === "GET" && p === "/health") return new Response("ok", { status: 200 });
       return new Response("not found", { status: 404 });
     } catch (e) {
@@ -108,6 +109,38 @@ async function stats(url, env) {
     sales_7d: await q("SELECT COUNT(*) n, SUM(amount_cents)/100.0 usd FROM sales WHERE created_at > datetime('now','-7 day')"),
     leads_7d: await q("SELECT brand, COUNT(*) n, SUM(consent_call) consented FROM leads WHERE created_at > datetime('now','-7 day') GROUP BY brand"),
   });
+}
+
+// ---- Owner's posting page: today's videos + captions, for posting TikTok by hand from any device ----
+const VIDEO_REPO = "naps-boy/hollyhop-videos";
+const SLOT_TIME = { 1: "2:00 PM", 2: "5:00 PM", 3: "8:00 PM", 4: "11:00 PM", 5: "2:00 AM (next day)" };
+async function tiktokPage() {
+  const r = await fetch(`https://api.github.com/repos/${VIDEO_REPO}/releases?per_page=5`, {
+    headers: { "user-agent": "hollyhop-worker", accept: "application/vnd.github+json" }, cf: { cacheTtl: 300, cacheEverything: true } });
+  const rels = r.ok ? await r.json() : [];
+  const esc = (t) => String(t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  let out = `<h1>Hollyhop · videos to post</h1><p>Times are Cameroon time. Tap <b>Download</b>, then <b>Copy caption</b>, then post on TikTok with
+  "AI-generated content" switched on.</p>`;
+  if (!rels.length) out += "<p>No videos yet.</p>";
+  for (const rel of rels) {
+    let metas = [];
+    try { metas = JSON.parse(rel.body || "[]"); } catch (e) {}
+    const assets = Object.fromEntries((rel.assets || []).map((a) => [a.name, a.browser_download_url]));
+    out += `<h2>${esc(rel.name || rel.tag_name)}</h2>`;
+    for (const m of metas.sort((a, b) => (a.slot || 0) - (b.slot || 0))) {
+      const cap = `${m.caption || ""}\n\n${(m.hashtags || []).join(" ")} #fyp`;
+      const vid = assets[`${m.id}.mp4`];
+      out += `<div class="card"><div class="t">${esc(SLOT_TIME[m.slot] || "")} · ${esc(m.title)}</div>
+        ${vid ? `<video src="${vid}" controls playsinline preload="none"></video>
+        <a class="btn" href="${vid}" download>Download video</a>` : "<p>(video missing)</p>"}
+        <textarea readonly>${esc(cap)}</textarea>
+        <button class="btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.value);this.textContent='Copied!'">Copy caption</button></div>`;
+    }
+  }
+  out += `<style>.card{background:#fff;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 1px 4px #0002}.t{font-weight:bold;margin-bottom:8px}
+  video{width:100%;max-height:60vh;border-radius:10px;background:#000}textarea{width:100%;height:110px;margin-top:8px;font:14px sans-serif}
+  .btn{display:inline-block;margin:8px 8px 0 0;padding:10px 16px;background:#c8102e;color:#fff;border:0;border-radius:10px;text-decoration:none;font:bold 15px sans-serif}</style>`;
+  return new Response(html(out).body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 }
 
 function html(body) {

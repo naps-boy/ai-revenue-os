@@ -1,0 +1,19 @@
+name: ig-upload-test
+on:
+  workflow_dispatch:
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+      NO_PUBLISH: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q requests
+      - run: |
+          mkdir -p dist && gh release download videos-2026-12-05 -p "T-1205-02.*" -D dist
+          python pipeline/posting/post.py dist/T-1205-02.json --only instagram
