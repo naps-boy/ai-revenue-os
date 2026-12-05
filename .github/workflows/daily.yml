@@ -31,7 +31,7 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu-core
-          pip install -q 'kaggle>=1.8' kokoro soundfile numpy requests
+          pip install -q 'kaggle>=1.8' six kokoro soundfile numpy requests
       - name: Build jobs for the date
         run: |
           D="${{ github.event.inputs.date }}"; [ -z "$D" ] && D=$(date -u -d tomorrow +%F)
