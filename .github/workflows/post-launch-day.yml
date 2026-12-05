@@ -2,8 +2,9 @@
 name: post-launch-day
 on:
   schedule:
-    - cron: "0 18 5 12 *"   # 19:00 WAT
-    - cron: "0 22 5 12 *"   # 23:00 WAT
+    - cron: "0 12 5 12 *"   # 13:00 WAT
+    - cron: "0 16 5 12 *"   # 17:00 WAT
+    - cron: "0 20 5 12 *"   # 21:00 WAT
   workflow_dispatch:
     inputs:
       video_id: { description: "T-1205-01 or T-1205-02", required: true }
@@ -26,6 +27,6 @@ jobs:
       - name: Pick and post
         run: |
           ID="${{ github.event.inputs.video_id }}"
-          if [ -z "$ID" ]; then H=$(date -u +%H); if [ "$H" -lt 21 ]; then ID=T-1205-01; else ID=T-1205-02; fi; fi
+          if [ -z "$ID" ]; then H=$(date -u +%H); if [ "$H" -lt 15 ]; then ID=T-1205-01; elif [ "$H" -lt 19 ]; then ID=T-1205-02; else ID=T-1205-03; fi; fi
           mkdir -p dist && gh release download videos-2026-12-05 -p "$ID.*" -D dist
           python pipeline/posting/post.py "dist/$ID.json" --only instagram,facebook
