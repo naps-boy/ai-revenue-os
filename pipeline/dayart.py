@@ -32,6 +32,8 @@ print("art done", round((time.time() - t0) / 60, 1), "min", flush=True)
 import gc
 del pipe, vae; gc.collect(); torch.cuda.empty_cache()
 try:
+    if not MOTION:
+        raise RuntimeError("motion stage off")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "imageio", "imageio-ffmpeg", "sentencepiece"], check=False)
     from PIL import Image
     from diffusers import LTXImageToVideoPipeline
@@ -89,7 +91,7 @@ def plan(videos):
     return out
 
 
-MAX_CLIPS = int(os.environ.get("MAX_CLIPS", "12"))
+MAX_CLIPS = int(os.environ.get("MAX_CLIPS", "0"))  # 0 = no motion stage (LTX on T4 produced mush; under test)
 MOTION_BUDGET_MIN = int(os.environ.get("MOTION_BUDGET_MIN", "150"))
 
 
@@ -139,6 +141,27 @@ def split_sentences(t, k):
     return [" ".join(parts[int(i * per):int((i + 1) * per)]) for i in range(k)]
 
 
+def _sharp(path, t):
+    import subprocess, numpy as np
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-ss", str(t), "-i", path, "-frames:v", "1", "-vf", "scale=256:448,format=gray",
+                                   "-f", "rawvideo", "-"])
+    a = np.frombuffer(raw, np.uint8).reshape(448, 256).astype(np.float32)
+    return float(np.abs(np.diff(a, axis=0)).mean() + np.abs(np.diff(a, axis=1)).mean())
+
+
+def clip_ok(path):
+    """Reject clips that dissolve into noise/blur: detail at the end must stay close to the start."""
+    if os.environ.get("USE_CLIPS") != "1":  # motion stays off until a clip set passes review
+        return False
+    try:
+        first, mid, last = _sharp(path, 0.1), _sharp(path, 2.0), _sharp(path, 3.8)
+        ok = min(mid, last) > 0.6 * first and max(mid, last) < 1.8 * first
+        print("clip", os.path.basename(path), round(first, 1), round(mid, 1), round(last, 1), "OK" if ok else "REJECTED")
+        return ok
+    except Exception as e:
+        print("clip check failed", path, e); return False
+
+
 def spec_for(v, imgdir):
     shots, items = [], [x for x in plan([v])]
     reps = 3 if len(v["shots"]) < 3 else 1
@@ -151,7 +174,7 @@ def spec_for(v, imgdir):
         if "fox" in low and r == 0: sfx.append("bell@0.3")
         if any(w in low for w in ("glow", "light", "cheer", "burst")): sfx.append("glow@0.2")
         sh = {"img": f"{name}.png", "box": [384, 672, 768], "zoom": list(ZOOMS[idx % 4]), "pan": [0, 30 if idx % 2 else -30]}
-        if os.path.exists(os.path.join(imgdir, f"{name}.mp4")):
+        if os.path.exists(os.path.join(imgdir, f"{name}.mp4")) and clip_ok(os.path.join(imgdir, f"{name}.mp4")):
             sh["clip"] = f"{name}.mp4"; sh["zoom"] = [1.0, 1.06]; sh["pan"] = [0, 0]
         if say:
             sh["say"] = say
