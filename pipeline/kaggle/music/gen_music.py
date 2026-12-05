@@ -4,7 +4,7 @@ import os, subprocess, sys, time
 PIP = [sys.executable, "-m", "pip", "install", "-q"]
 subprocess.run(PIP + ["--no-deps", "git+https://github.com/ace-step/ACE-Step.git"], check=False)
 subprocess.run(PIP + ["transformers==4.50.0", "diffusers>=0.33.0", "accelerate", "peft", "librosa", "soundfile", "datasets",
-                      "pytorch_lightning", "loguru", "click", "pypinyin", "py3langid", "hangul-romanize", "num2words",
+                      "pytorch_lightning", "loguru", "click", "pypinyin", "py3langid==0.2.2", "hangul-romanize", "num2words",
                       "cutlet", "fugashi[unidic-lite]", "spacy"], check=False)
 from acestep.pipeline_ace_step import ACEStepPipeline
 OUT = "/kaggle/working/music"; os.makedirs(OUT, exist_ok=True)
