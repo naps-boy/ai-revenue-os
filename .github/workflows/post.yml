@@ -11,6 +11,8 @@ on:
   workflow_dispatch:
     inputs:
       video_id: { description: "Post one video id now (e.g. A-W1-01)", required: false }
+      tag: { description: "Release tag holding the video (optional)", required: false }
+      only: { description: "Platforms, e.g. instagram,facebook", required: false, default: "youtube,instagram,facebook" }
       dry_run: { description: "true = do not really post", required: false, default: "false" }
 
 permissions:
@@ -41,10 +43,11 @@ jobs:
           ID="${{ github.event.inputs.video_id }}"
           if [ -z "$ID" ]; then ID=$(python pipeline/make_jobs.py "$D" --slot "$S" --id-only); fi
           [ -z "$ID" ] && { echo "nothing to post"; exit 0; }
-          TAG="videos-$(python pipeline/make_jobs.py --date-of "$ID")"
+          TAG="${{ github.event.inputs.tag }}"; [ -z "$TAG" ] && TAG="videos-$(python pipeline/make_jobs.py --date-of "$ID")"
           mkdir -p dist && gh release download "$TAG" -p "$ID.*" -D dist
           echo "ID=$ID" >> $GITHUB_ENV
       - name: Post to YouTube, Instagram, Facebook
         run: |
           ARGS=""; [ "${{ github.event.inputs.dry_run }}" = "true" ] && ARGS="--dry-run"
-          python pipeline/posting/post.py "dist/$ID.json" $ARGS
+          ONLY="${{ github.event.inputs.only }}"; [ -z "$ONLY" ] && ONLY="youtube,instagram,facebook"
+          python pipeline/posting/post.py "dist/$ID.json" --only "$ONLY" $ARGS
