@@ -16,7 +16,7 @@ on:
       dry_run: { description: "true = do not really post", required: false, default: "false" }
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   post:
@@ -45,7 +45,8 @@ jobs:
           [ -z "$ID" ] && { echo "nothing to post"; echo "SKIP=1" >> $GITHUB_ENV; exit 0; }
           TAG="${{ github.event.inputs.tag }}"; [ -z "$TAG" ] && TAG="videos-$(python pipeline/make_jobs.py --date-of "$ID")"
           mkdir -p dist && gh release download "$TAG" -p "$ID.*" -D dist || { echo "no release $TAG yet - skipping"; echo "SKIP=1" >> $GITHUB_ENV; exit 0; }
-          echo "ID=$ID" >> $GITHUB_ENV
+          if gh release view "$TAG" --json assets --jq ".assets[].name" | grep -qx "$ID.posted"; then echo "$ID already posted - skip"; echo "SKIP=1" >> $GITHUB_ENV; exit 0; fi
+          echo "ID=$ID" >> $GITHUB_ENV; echo "TAG=$TAG" >> $GITHUB_ENV
       - name: Post to YouTube, Instagram, Facebook
         if: env.SKIP != '1'
         run: |
@@ -53,3 +54,4 @@ jobs:
           ONLY="${{ github.event.inputs.only }}"; [ -z "$ONLY" ] && ONLY="instagram,facebook"
           python pipeline/posting/post.py "dist/$ID.json" --only "$ONLY" $ARGS
           if grep -q ERROR "dist/$ID.posted.json" 2>/dev/null; then cat "dist/$ID.posted.json"; echo "::error::posting failed"; exit 1; fi
+          if [ "${{ github.event.inputs.dry_run }}" != "true" ] && [ -f "dist/$ID.posted.json" ]; then cp "dist/$ID.posted.json" "$ID.posted" && gh release upload "$TAG" "$ID.posted" --clobber; fi
