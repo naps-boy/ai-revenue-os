@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       date: { description: "Content date (YYYY-MM-DD). Empty = tomorrow (UTC).", required: false }
+      reuse_art: { description: "true = reuse the last Kaggle art (re-render only)", required: false, default: "false" }
 permissions:
   contents: write
 jobs:
@@ -39,7 +40,7 @@ jobs:
           python pipeline/dayart.py prepare jobs.json kday
       - name: Draw scene art on Kaggle (GPU) and download it
         run: |
-          kaggle kernels push -p kday
+          if [ "${{ github.event.inputs.reuse_art }}" != "true" ]; then kaggle kernels push -p kday; fi
           for i in $(seq 1 150); do
             sleep 60
             S=$(kaggle kernels status $KAGGLE_USERNAME/hollyhop-day 2>&1 || true); echo "$S"

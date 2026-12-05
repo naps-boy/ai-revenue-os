@@ -120,6 +120,11 @@ def box_at(img, box, zoom, pan, shake, u, rng):
 def ease(u):
     return u * u * (3 - 2 * u)
 
+import re as _re
+_EMOJI = _re.compile("[\U00010000-\U0010FFFF\u2600-\u27BF\uFE0F\u200D]")
+def plain(t):  # the caption font has no emoji glyphs; drop them so no empty boxes show
+    return _re.sub(r"\s{2,}", " ", _EMOJI.sub("", t)).strip()
+
 def font(sz):
     return ImageFont.truetype(FONT, sz)
 
@@ -199,7 +204,7 @@ def render(spec, out):
     for si, s in enumerate(shots):
         img = load(os.path.join(art, s["img"]))
         n = int(round(s["dur"] * FPS))
-        caps = chunks(s.get("cap", s.get("say", "")), s.get("words", 3)) if (s.get("cap", s.get("say"))) else []
+        caps = chunks(plain(s.get("cap", s.get("say", ""))), s.get("words", 3)) if (s.get("cap", s.get("say"))) else []
         for fi in range(n):
             u = fi / max(1, n - 1); tt = t0 + fi / FPS
             b = box_at(img, s["box"], s.get("zoom", (1, 1.08)), s.get("pan", (0, 0)), s.get("shake", 0) if fi % 2 == 0 else 0, u, rng)
@@ -219,7 +224,7 @@ def render(spec, out):
                 ci = min(len(caps) - 1, int(u * len(caps) * 1.05))
                 caption(d, caps[ci], int(H * .64), s.get("size", 90), set(spec.get("hl", [])))
             if tt < spec.get("hook_secs", 2.4) and spec.get("hook"):
-                f = font(58); txt = spec["hook"]
+                f = font(58); txt = plain(spec["hook"])
                 lines = []
                 cur = ""
                 for w in txt.split():
@@ -233,6 +238,7 @@ def render(spec, out):
             if s.get("card"):
                 k = min(1, fi / 8)
                 for li, (txt, sz, col) in enumerate(s["card"]):
+                    txt = plain(txt)
                     f = font(sz); y = int(H * .16) + li * (sz + 60)
                     d.text(((W - d.textlength(txt, font=f)) / 2, y), txt, font=f, fill=tuple(int(c * k) for c in col) if k < 1 else tuple(col), stroke_width=6, stroke_fill=(0, 0, 0))
             ff.stdin.write(fr.tobytes())
