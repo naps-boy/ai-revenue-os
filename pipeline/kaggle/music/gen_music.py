@@ -1,6 +1,11 @@
 """Kaggle GPU: original background music library for Hollyhop (ACE-Step, Apache-2.0)."""
 import os, subprocess, sys, time
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "git+https://github.com/ace-step/ACE-Step.git"], check=False)
+# ace-step pins spacy==3.8.4, which has no build for Kaggle's Python 3.13: install it without deps, then its deps unpinned
+PIP = [sys.executable, "-m", "pip", "install", "-q"]
+subprocess.run(PIP + ["--no-deps", "git+https://github.com/ace-step/ACE-Step.git"], check=False)
+subprocess.run(PIP + ["transformers==4.50.0", "diffusers>=0.33.0", "accelerate", "peft", "librosa", "soundfile", "datasets",
+                      "pytorch_lightning", "loguru", "click", "pypinyin", "py3langid", "hangul-romanize", "num2words",
+                      "cutlet", "fugashi[unidic-lite]", "spacy"], check=False)
 from acestep.pipeline_ace_step import ACEStepPipeline
 OUT = "/kaggle/working/music"; os.makedirs(OUT, exist_ok=True)
 TRACKS = [

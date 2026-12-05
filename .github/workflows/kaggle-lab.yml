@@ -2,6 +2,8 @@
 name: kaggle-lab
 on:
   workflow_dispatch:
+    inputs:
+      which: { description: "music, motion or both", required: false, default: "both" }
 permissions:
   contents: write
 jobs:
@@ -26,8 +28,10 @@ jobs:
           sleep 90
       - name: Start both GPU jobs
         run: |
-          kaggle kernels push -p pipeline/kaggle/music
-          kaggle kernels push -p pipeline/kaggle/motion
+          W="${{ github.event.inputs.which }}"; [ -z "$W" ] && W=both
+          [ "$W" != "motion" ] && kaggle kernels push -p pipeline/kaggle/music
+          [ "$W" != "music" ] && kaggle kernels push -p pipeline/kaggle/motion
+          true
       - name: Wait for both
         run: |
           for i in $(seq 1 200); do
