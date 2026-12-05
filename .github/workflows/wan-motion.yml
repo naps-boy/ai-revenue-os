@@ -48,7 +48,7 @@ jobs:
           mkdir -p raw rawwan && kaggle kernels output $KAGGLE_USERNAME/hollyhop-day -p raw || true
           rm -f raw/day/*.mp4
           kaggle kernels output $KAGGLE_USERNAME/hollyhop-wan -p rawwan || true
-          cp -f rawwan/day/*.mp4 raw/day/ || true
+          cp -f rawwan/day/*.mp4 raw/day/ || true; cp -f rawwan/day/*.png raw/day/ 2>/dev/null || true  # Wan stills replace the anime stills (same 3D look)
           ls raw/day | head -60
       - name: Motion quality gate (fallback = keep old stills videos)
         id: gate
