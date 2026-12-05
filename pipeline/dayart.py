@@ -155,7 +155,7 @@ def clip_ok(path):
         return False
     try:
         first, mid, last = _sharp(path, 0.1), _sharp(path, 2.0), _sharp(path, 3.8)
-        ok = min(mid, last) > 0.6 * first and max(mid, last) < 1.8 * first
+        ok = min(mid, last) > 0.45 * first and max(mid, last) < 2.2 * first
         print("clip", os.path.basename(path), round(first, 1), round(mid, 1), round(last, 1), "OK" if ok else "REJECTED")
         return ok
     except Exception as e:
