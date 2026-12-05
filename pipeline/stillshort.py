@@ -18,14 +18,27 @@ KDIR = os.environ.get("KOKORO_DIR", "/home/claude/tts")
 YELLOW, WHITE = (255, 214, 64), (255, 255, 255)
 
 _k = None
-def speak(text, voice):
+CAST = {  # character -> (kokoro voice, speed, pitch shift in semitones)
+    "narrator": ("bf_emma", 0.92, 0.0),
+    "mira": ("af_heart", 1.0, 3.0),      # young, bright
+    "otto": ("bm_george", 0.86, -1.5),   # warm old grandfather
+    "baker": ("bm_lewis", 0.95, 0.0),
+    "penn": ("bf_isabella", 0.85, -0.5),
+}
+
+def speak(text, voice, speed=0.92, pitch=0.0):
     global _k
     if _k is None:
         from kokoro_onnx import Kokoro
         _k = Kokoro(os.path.join(KDIR, "kokoro-v1.0.onnx"), os.path.join(KDIR, "voices-v1.0.bin"))
-    s, sr = _k.create(text, voice=voice, speed=0.92, lang="en-gb")
-    assert sr == SR
-    return s.astype(np.float32)
+    lang = "en-gb" if voice[:2] in ("bf", "bm") else "en-us"
+    s, sr = _k.create(text, voice=voice, speed=speed, lang=lang)
+    s = s.astype(np.float32)
+    if pitch:  # resample: raises pitch (and pace) together, fine for a child voice
+        f = 2 ** (pitch / 12)
+        idx = np.arange(0, len(s) - 1, f)
+        s = np.interp(idx, np.arange(len(s)), s).astype(np.float32)
+    return s
 
 
 # ---------------- sound ----------------
@@ -147,7 +160,11 @@ def render(spec, out):
     # 1) narration audio + timings
     for s in shots:
         if s.get("say"):
-            s["_a"] = speak(s["say"], s.get("voice", spec.get("voice", "bf_emma")))
+            who = s.get("who")
+            if who in CAST:
+                v, sp, pt = CAST[who]; s["_a"] = speak(s["say"], v, sp, pt)
+            else:
+                s["_a"] = speak(s["say"], s.get("voice", spec.get("voice", "bf_emma")))
             s["dur"] = max(s.get("dur", 0), len(s["_a"]) / SR + s.get("pad", .35))
         s.setdefault("dur", 2.5)
     total = sum(s["dur"] for s in shots)

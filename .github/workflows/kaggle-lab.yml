@@ -1,0 +1,50 @@
+# Lab: real-motion test (LTX-Video image-to-video on our art) + original music library (ACE-Step).
+name: kaggle-lab
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      KAGGLE_USERNAME: mehnapoelionfuh
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q "kaggle>=1.8" six
+      - name: Upload still art as a Kaggle dataset
+        run: |
+          mkdir -p stills && cd stills
+          for f in mira_portrait_2 mira_portrait_3 bramble_portrait_2 otto_portrait_3 cover_village_1 cover_village_2; do gh release download art-v1 -p "$f.png" -R ${{ github.repository }}; done
+          echo '{"title": "hollyhop-stills", "id": "mehnapoelionfuh/hollyhop-stills", "licenses": [{"name": "CC0-1.0"}]}' > dataset-metadata.json
+          kaggle datasets create -p . -q || kaggle datasets version -p . -m update -q
+          sleep 90
+      - name: Start both GPU jobs
+        run: |
+          kaggle kernels push -p pipeline/kaggle/music
+          kaggle kernels push -p pipeline/kaggle/motion
+      - name: Wait for both
+        run: |
+          for i in $(seq 1 200); do
+            sleep 60
+            A=$(kaggle kernels status mehnapoelionfuh/hollyhop-music 2>&1 || true); B=$(kaggle kernels status mehnapoelionfuh/hollyhop-motion 2>&1 || true)
+            echo "$A | $B"
+            echo "$A" | grep -qiE "complete|error|cancel" && echo "$B" | grep -qiE "complete|error|cancel" && break
+          done
+          mkdir -p out/music out/motion
+          kaggle kernels output mehnapoelionfuh/hollyhop-music -p out/music || true
+          kaggle kernels output mehnapoelionfuh/hollyhop-motion -p out/motion || true
+          find out -type f | head -40
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: lab-v1
+          name: Lab v1 (motion + music)
+          files: |
+            out/**/*.mp4
+            out/**/*.wav
+            out/**/*.log
