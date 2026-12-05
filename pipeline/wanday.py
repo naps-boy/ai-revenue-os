@@ -27,24 +27,27 @@ NEG = ("blurry, distorted, deformed hands, extra fingers, low quality, text, wat
        "worst quality, jpeg artifacts, morphing, flicker")
 T0 = time.time()
 
-def load(dev):
-    pipe = WanPipeline.from_pretrained("Wan-AI/Wan2.1-T2V-1.3B-Diffusers", torch_dtype=torch.float16, low_cpu_mem_usage=False)
+def prepare_gpu(dev, items):
+    """Proven benchmark path: load -> T5 in bf16 on GPU -> encode every prompt -> drop T5 -> move the rest to GPU."""
+    pipe = WanPipeline.from_pretrained("Wan-AI/Wan2.1-T2V-1.3B-Diffusers", torch_dtype=torch.float16)
     pipe.vae.to(torch.float32)
-    te = pipe.text_encoder.to(dev, torch.bfloat16)  # fp16 T5 overflows -> black frames
-    pipe.text_encoder = None
+    pipe.text_encoder.to(dev, torch.bfloat16)  # fp16 T5 overflows -> black frames
+    embs = {}
+    with torch.no_grad():
+        for name, prompt in items:
+            pe, ne = pipe.encode_prompt(prompt=f"{prompt}, {STYLE}", negative_prompt=NEG, do_classifier_free_guidance=True, device=dev)[:2]
+            embs[name] = (pe.half(), ne.half())
+    pipe.text_encoder.to("cpu"); pipe.text_encoder = None; gc.collect(); torch.cuda.empty_cache()
     pipe.to(dev); pipe.vae.enable_tiling()
-    return pipe, te
+    return pipe, embs
 
-def worker(dev, pipe, te, items):
-    for name, prompt in items:
+def worker(dev, pipe, embs, items):
+    for name, _ in items:
         if time.time() - T0 > BUDGET_S:
             print("budget reached", dev, flush=True); break
         try:
-            with torch.no_grad():
-                pipe.text_encoder = te
-                pe, ne = pipe.encode_prompt(prompt=f"{prompt}, {STYLE}", negative_prompt=NEG, do_classifier_free_guidance=True, device=dev)[:2]
-                pipe.text_encoder = None
-            fr = pipe(prompt_embeds=pe.half(), negative_prompt_embeds=ne.half(), height=832, width=480, num_frames=81,
+            pe, ne = embs[name]
+            fr = pipe(prompt_embeds=pe, negative_prompt_embeds=ne, height=832, width=480, num_frames=81,
                       num_inference_steps=STEPS, guidance_scale=5.0, generator=torch.Generator(dev).manual_seed(11)).frames[0]
             export_to_video(fr, f"{OUT}/{name}.mp4", fps=16)
             print("animated", name, dev, round((time.time() - T0) / 60, 1), "min", flush=True)
@@ -54,13 +57,15 @@ def worker(dev, pipe, te, items):
 
 n = torch.cuda.device_count(); print("GPUs:", n, flush=True)
 devs = [f"cuda:{i}" for i in range(max(1, n))]
-loaded = []
-for d in devs:  # load one after the other in the main thread (parallel loading hit 'meta' device errors)
+ready = []
+for i, d in enumerate(devs):  # sequential, main thread
+    items = CLIPS[i::len(devs)]
     try:
-        loaded.append((d,) + load(d)); print("loaded on", d, round((time.time() - T0) / 60, 1), "min", flush=True)
+        p, e = prepare_gpu(d, items); ready.append((d, p, e, items))
+        print("loaded on", d, round((time.time() - T0) / 60, 1), "min", flush=True)
     except Exception:
         traceback.print_exc()
-ths = [threading.Thread(target=worker, args=(d, p, te, CLIPS[i::len(loaded)])) for i, (d, p, te) in enumerate(loaded)]
+ths = [threading.Thread(target=worker, args=(d, p, e, it)) for d, p, e, it in ready]
 [t.start() for t in ths]; [t.join() for t in ths]
 print("all done", round((time.time() - T0) / 60, 1), "min")
 '''
