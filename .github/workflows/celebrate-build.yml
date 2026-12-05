@@ -1,0 +1,47 @@
+# 6th short: build the celebration music videos for given dates from the owner's song + the Wan scenes.
+# Writes release celebrate-<date> (private + TikTok page). Never touches videos-* releases.
+name: celebrate-build
+on:
+  workflow_dispatch:
+    inputs:
+      dates: { description: "Comma-separated dates, e.g. 2026-12-06,2026-12-07", required: true }
+      song: { description: "Song file name in release celebrate-songs", required: true }
+      title: { description: "Song title shown in the video", required: false, default: "Jingle Bells" }
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SONG_TITLE: ${{ github.event.inputs.title }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Build
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q numpy pillow soundfile
+          mkdir -p assets/cel && gh release download celebrate-assets-v1 -D assets/cel
+          gh release download celebrate-songs -p "${{ github.event.inputs.song }}" -D assets/song
+          python pipeline/celebrate.py build assets/cel "assets/song/${{ github.event.inputs.song }}" "${{ github.event.inputs.dates }}" dist
+          ls -la dist
+      - name: Save releases
+        run: |
+          for J in dist/C-*.json; do
+            ID=$(basename $J .json); D=$(python -c "import json;print(json.load(open('$J'))['date'])")
+            gh release delete "celebrate-$D" -y --cleanup-tag || true
+            gh release create "celebrate-$D" dist/$ID.mp4 $J --title "Celebration $D" --notes "6th daily short (midnight)"
+          done
+      - name: Publish to the TikTok posting page
+        env:
+          GH_TOKEN: ${{ secrets.VIDEOS_REPO_TOKEN }}
+        run: |
+          for J in dist/C-*.json; do
+            ID=$(basename $J .json); D=$(python -c "import json;print(json.load(open('$J'))['date'])")
+            python -c "import json;json.dump([json.load(open('$J'))],open('notes.json','w'),ensure_ascii=False)"
+            gh release delete "celebrate-$D" -R naps-boy/hollyhop-videos -y || true
+            gh release create "celebrate-$D" dist/$ID.mp4 -R naps-boy/hollyhop-videos --title "$(date -d $D '+%a %-d %b') - midnight song" --notes-file notes.json
+          done

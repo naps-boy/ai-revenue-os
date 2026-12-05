@@ -1,0 +1,34 @@
+# 6th short: posts the day's celebration video at midnight Cameroon time (23:00 UTC) to Instagram + Facebook.
+name: post-celebrate
+on:
+  schedule:
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+    inputs:
+      date: { description: "Date of the video (YYYY-MM-DD); empty = today UTC", required: false }
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+      META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q requests
+      - name: Post
+        run: |
+          D="${{ github.event.inputs.date }}"; [ -z "$D" ] && D=$(date -u +%F)
+          ID="C-$(date -d $D +%m%d)"; TAG="celebrate-$D"
+          mkdir -p dist && gh release download "$TAG" -p "$ID.*" -D dist || { echo "no celebration video for $D - skipping"; exit 0; }
+          if [ -f "dist/$ID.posted" ]; then echo "$ID already posted - skip"; exit 0; fi
+          python pipeline/posting/post.py "dist/$ID.json" --only instagram,facebook
+          cat "dist/$ID.posted.json"
+          if grep -q ERROR "dist/$ID.posted.json"; then echo "::error::posting failed"; exit 1; fi
+          cp "dist/$ID.posted.json" "$ID.posted" && gh release upload "$TAG" "$ID.posted" --clobber
