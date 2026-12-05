@@ -162,12 +162,31 @@ def clip_ok(path):
         print("clip check failed", path, e); return False
 
 
+TAG = re.compile(r"^\s*([A-Za-z]+)\s*:\s*(.+)$")
+
+
+def parse_lines(nar):
+    """'Narrator: a | Mira: b' -> [["narrator","a"],["mira","b"]]; None when the text has no speaker tags."""
+    if not nar or ":" not in nar:
+        return None
+    out = []
+    for part in nar.split("|"):
+        m = TAG.match(part)
+        if not m:
+            return None
+        out.append([m.group(1).lower(), m.group(2).strip()])
+    return out or None
+
+
 def spec_for(v, imgdir):
     shots, items = [], [x for x in plan([v])]
     reps = 3 if len(v["shots"]) < 3 else 1
     for idx, (name, prompt, _, _, si, r) in enumerate(items):
         nar = v["shots"][si]["narration"] or ""
-        say = split_sentences(nar, reps)[r] if reps > 1 else nar
+        lines = parse_lines(nar)
+        if lines and reps > 1:  # spread the dialogue lines over the repeated pictures of this shot
+            k = -(-len(lines) // reps); lines = lines[r * k:(r + 1) * k]
+        say = " ".join(t for _, t in lines) if lines is not None else (split_sentences(nar, reps)[r] if reps > 1 else nar)
         low = prompt.lower() + " " + say.lower()
         sfx = ["whoosh@0"] if idx else []
         if "key" in low: sfx.append("sparkle@0.8")
@@ -176,7 +195,9 @@ def spec_for(v, imgdir):
         sh = {"img": f"{name}.png", "box": [384, 672, 768], "zoom": list(ZOOMS[idx % 4]), "pan": [0, 30 if idx % 2 else -30]}
         if os.path.exists(os.path.join(imgdir, f"{name}.mp4")) and clip_ok(os.path.join(imgdir, f"{name}.mp4")):
             sh["clip"] = f"{name}.mp4"; sh["zoom"] = [1.0, 1.06]; sh["pan"] = [0, 0]
-        if say:
+        if lines:
+            sh["lines"] = lines; sh["say"] = say
+        elif say:
             sh["say"] = say
         else:
             sh["dur"] = 2.6

@@ -390,31 +390,31 @@
         "type": "V",
         "prompt": "close-up of a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens singing alone in a busy snowy square, villagers rushing past without looking, her voice small, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Mira sang for the village. Nobody stopped. Nobody heard."
+        "narration": "Narrator: Mira sang for the village. | Mira: Hello? Can anyone hear me? | Narrator: Nobody stopped."
       },
       {
         "type": "I",
         "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens sitting alone on a snowy bench, head down, paper songbook in her lap, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "She almost gave up."
+        "narration": "Mira: Maybe my song just isn't loud enough..."
       },
       {
         "type": "V",
         "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear kneeling beside a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens holding out a small brass horn-shaped gadget with a keyhole, warm lantern light, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Grandpa Otto brought something. It had a keyhole."
+        "narration": "Otto: Mira, wait. Look what I found in the attic. | Mira: Grandpa... it has a keyhole!"
       },
       {
         "type": "V",
         "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens turning one of her tiny brass keys in the gadget, golden musical notes bursting up into the snowy air, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "One of her keys fit."
+        "narration": "Mira: One of my keys... it fits!"
       },
       {
         "type": "V",
         "prompt": "villagers stopping and gathering around a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens in the square holding lanterns, faces lit gold, smiling, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "And the whole village stopped to listen. One key used. Two to go."
+        "narration": "Narrator: And the whole village stopped to listen. | Mira: One key used. Two to go."
       }
     ],
     "caption": "Episode 4 🎶 One lock found. Where are the other two?\n\nFree Christmas activity pack for your family — link in bio.",
@@ -449,7 +449,7 @@
         "type": "V",
         "prompt": "a wrapped gift with a tail and a pom-pom hat poking out, the gift wiggles, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": ""
+        "narration": "Mira: Bramble! That was YOUR present!"
       }
     ],
     "caption": "Help. He's wrapped himself again. 🎁🦊\n\nFree Christmas activity pack for your family — link in bio.",
@@ -478,7 +478,7 @@
         "type": "V",
         "prompt": "slow push-in on a clock shop window with a round green door, tiny brass gadgets and toy trains moving inside, snow falling, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Seventeen days. Grandpa Otto's shop window always gets busier this time of year."
+        "narration": "Otto: Seventeen days to go, little ones. | Narrator: Look closely at Grandpa Otto's window. It gets busier every day."
       }
     ],
     "caption": "17 sleeps 🕰️ Do you have a favourite Christmas shop window?\n\nFree Christmas activity pack for your family — link in bio.",
@@ -506,13 +506,13 @@
         "type": "V",
         "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear cutting shapes out of old Christmas cards with scissors, close-up, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Old Christmas cards? Cut them into tags."
+        "narration": "Otto: Don't throw those old cards away! Cut them into tags."
       },
       {
         "type": "V",
         "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear punching a hole and tying red string through a homemade gift tag, smiling, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Punch, string, done. Free gift tags."
+        "narration": "Otto: Punch, string, done. | Mira: Free gift tags!"
       }
     ],
     "caption": "Reuse, cute, free 🎁 Printable tags in the free pack.\n\nOtto's templates are in the free pack — link in bio.",
@@ -542,13 +542,13 @@
         "type": "I",
         "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens holding a cup of hot cocoa in one hand and a snowball in the other, playful pose, snowy porch, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Would you rather… a snow day, or an extra present?"
+        "narration": "Mira: Would you rather... a snow day, or an extra present?"
       },
       {
         "type": "V",
         "prompt": "a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon choosing between a cookie and a present, looking back and forth, funny, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Bramble chose cookie. Obviously."
+        "narration": "Narrator: Bramble chose cookie. Obviously."
       }
     ],
     "caption": "Snow day or extra present? Comment 👇\n\nFree Christmas activity pack for your family — link in bio.",

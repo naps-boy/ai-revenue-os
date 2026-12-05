@@ -24,6 +24,8 @@ CAST = {  # character -> (kokoro voice, speed, pitch shift in semitones)
     "otto": ("bm_george", 0.86, -1.5),   # warm old grandfather
     "baker": ("bm_lewis", 0.95, 0.0),
     "penn": ("bf_isabella", 0.85, -0.5),
+    "kid": ("af_sky", 1.05, 3.5),        # other village children
+    "mayor": ("am_michael", 0.9, -1.0),
 }
 
 def speak(text, voice, speed=0.92, pitch=0.0):
@@ -177,7 +179,15 @@ def render(spec, out):
     shots = spec["shots"]
     # 1) narration audio + timings
     for s in shots:
-        if s.get("say"):
+        if s.get("lines"):  # dialogue: each line in its speaker's own voice, short pause between speakers
+            parts = []
+            for who, txt in s["lines"]:
+                v, sp, pt = CAST.get(who.lower(), CAST["narrator"])
+                parts += [speak(txt, v, sp, pt), np.zeros(int(.22 * SR), np.float32)]
+            s["_a"] = np.concatenate(parts[:-1])
+            s.setdefault("say", " ".join(t for _, t in s["lines"]))
+            s["dur"] = max(s.get("dur", 0), len(s["_a"]) / SR + s.get("pad", .35))
+        elif s.get("say"):
             who = s.get("who")
             if who in CAST:
                 v, sp, pt = CAST[who]; s["_a"] = speak(s["say"], v, sp, pt)
