@@ -27,15 +27,15 @@ NEG = ("blurry, distorted, deformed hands, extra fingers, low quality, text, wat
        "worst quality, jpeg artifacts, morphing, flicker")
 T0 = time.time()
 
-def worker(dev, items):
-    try:
-        pipe = WanPipeline.from_pretrained("Wan-AI/Wan2.1-T2V-1.3B-Diffusers", torch_dtype=torch.float16)
-        pipe.vae.to(torch.float32)
-        te = pipe.text_encoder.to(dev, torch.bfloat16)  # fp16 T5 overflows -> black frames
-        pipe.text_encoder = None
-        pipe.to(dev); pipe.vae.enable_tiling()
-    except Exception:
-        traceback.print_exc(); return
+def load(dev):
+    pipe = WanPipeline.from_pretrained("Wan-AI/Wan2.1-T2V-1.3B-Diffusers", torch_dtype=torch.float16, low_cpu_mem_usage=False)
+    pipe.vae.to(torch.float32)
+    te = pipe.text_encoder.to(dev, torch.bfloat16)  # fp16 T5 overflows -> black frames
+    pipe.text_encoder = None
+    pipe.to(dev); pipe.vae.enable_tiling()
+    return pipe, te
+
+def worker(dev, pipe, te, items):
     for name, prompt in items:
         if time.time() - T0 > BUDGET_S:
             print("budget reached", dev, flush=True); break
@@ -54,7 +54,13 @@ def worker(dev, items):
 
 n = torch.cuda.device_count(); print("GPUs:", n, flush=True)
 devs = [f"cuda:{i}" for i in range(max(1, n))]
-ths = [threading.Thread(target=worker, args=(d, CLIPS[i::len(devs)])) for i, d in enumerate(devs)]
+loaded = []
+for d in devs:  # load one after the other in the main thread (parallel loading hit 'meta' device errors)
+    try:
+        loaded.append((d,) + load(d)); print("loaded on", d, round((time.time() - T0) / 60, 1), "min", flush=True)
+    except Exception:
+        traceback.print_exc()
+ths = [threading.Thread(target=worker, args=(d, p, te, CLIPS[i::len(loaded)])) for i, (d, p, te) in enumerate(loaded)]
 [t.start() for t in ths]; [t.join() for t in ths]
 print("all done", round((time.time() - T0) / 60, 1), "min")
 '''
