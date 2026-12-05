@@ -59,3 +59,10 @@ jobs:
           files: |
             dist/*.mp4
             dist/*.json
+      - name: Publish to the TikTok posting page
+        env:
+          GH_TOKEN: ${{ secrets.VIDEOS_REPO_TOKEN }}
+        run: |
+          python -c "import json,glob;json.dump([json.load(open(f)) for f in sorted(glob.glob('dist/*.json'))],open('notes.json','w'),ensure_ascii=False)"
+          gh release delete "videos-$DATE" -R naps-boy/hollyhop-videos -y || true
+          gh release create "videos-$DATE" dist/*.mp4 -R naps-boy/hollyhop-videos --title "$(date -d $DATE '+%a %-d %b')" --notes-file notes.json

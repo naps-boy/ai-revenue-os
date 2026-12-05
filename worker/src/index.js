@@ -124,13 +124,13 @@ async function tiktokPage() {
   if (!rels.length) out += "<p>No videos yet.</p>";
   for (const rel of rels) {
     let metas = [];
-    try { metas = JSON.parse(rel.body || "[]"); } catch (e) {}
+    try { metas = JSON.parse((rel.body || "[]").replace(/^\uFEFF/, "")); } catch (e) {}
     const assets = Object.fromEntries((rel.assets || []).map((a) => [a.name, a.browser_download_url]));
     out += `<h2>${esc(rel.name || rel.tag_name)}</h2>`;
     for (const m of metas.sort((a, b) => (a.slot || 0) - (b.slot || 0))) {
       const cap = `${m.caption || ""}\n\n${(m.hashtags || []).join(" ")} #fyp`;
       const vid = assets[`${m.id}.mp4`];
-      out += `<div class="card"><div class="t">${esc(SLOT_TIME[m.slot] || "")} · ${esc(m.title)}</div>
+      out += `<div class="card"><div class="t">${esc(m.time || SLOT_TIME[m.slot] || "")} · ${esc(m.title)}</div>
         ${vid ? `<video src="${vid}" controls playsinline preload="none"></video>
         <a class="btn" href="${vid}" download>Download video</a>` : "<p>(video missing)</p>"}
         <textarea readonly>${esc(cap)}</textarea>
