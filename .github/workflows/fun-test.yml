@@ -20,7 +20,7 @@ jobs:
       - name: Run the test on Kaggle
         run: |
           pip install -q "kaggle>=1.8" six
-          kaggle kernels push -p pipeline/kaggle/fun
+          for t in $(seq 1 60); do OUT=$(kaggle kernels push -p pipeline/kaggle/fun 2>&1); echo "$OUT"; if echo "$OUT" | grep -qi "session count"; then echo "both Kaggle GPU slots busy - waiting"; sleep 120; continue; fi; if echo "$OUT" | grep -qiE "error|invalid|failed"; then echo "::error::kaggle push failed"; exit 1; fi; break; done; echo "$OUT" | grep -qi "session count" && { echo "::error::no free Kaggle GPU slot"; exit 1; } || true
           for i in $(seq 1 280); do
             sleep 60
             S=$(kaggle kernels status $KAGGLE_USERNAME/hollyhop-fun 2>&1 || true); echo "$S"

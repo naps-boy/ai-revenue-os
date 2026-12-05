@@ -37,7 +37,7 @@ jobs:
         run: |
           python pipeline/make_jobs.py "$DATE" > jobs.json
           python pipeline/wanday.py prepare jobs.json kwan
-          if [ "$REUSE" != "1" ]; then kaggle kernels push -p kwan; fi
+          if [ "$REUSE" != "1" ]; then for t in $(seq 1 60); do OUT=$(kaggle kernels push -p kwan 2>&1); echo "$OUT"; if echo "$OUT" | grep -qi "session count"; then echo "both Kaggle GPU slots busy - waiting"; sleep 120; continue; fi; if echo "$OUT" | grep -qiE "error|invalid|failed"; then echo "::error::kaggle push failed"; exit 1; fi; break; done; echo "$OUT" | grep -qi "session count" && { echo "::error::no free Kaggle GPU slot"; exit 1; } || true; fi
           for i in $(seq 1 230); do
             [ "$REUSE" = "1" ] && break
             sleep 60
@@ -68,6 +68,7 @@ jobs:
         run: |
           mkdir -p assets/music && gh release download lab-v1 -p "*.wav" -D assets/music --skip-existing || true
           python pipeline/dayart.py render jobs.json raw/day dist
+          N=$(python -c "import json;print(len(json.load(open('jobs.json'))))"); M=$(ls dist/*.json 2>/dev/null | wc -l); [ "$M" -eq "$N" ] || { echo "::error::only $M of $N videos rendered - not saving"; exit 1; }
       - name: Save as release
         if: steps.gate.outputs.ok == '1'
         run: |

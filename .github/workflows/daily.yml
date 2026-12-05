@@ -43,7 +43,7 @@ jobs:
       - name: Draw scene art on Kaggle (GPU) and download it
         if: env.SKIP != '1'
         run: |
-          if [ "${{ github.event.inputs.reuse_art }}" != "true" ]; then kaggle kernels push -p kday; fi
+          if [ "${{ github.event.inputs.reuse_art }}" != "true" ]; then for t in $(seq 1 60); do OUT=$(kaggle kernels push -p kday 2>&1); echo "$OUT"; if echo "$OUT" | grep -qi "session count"; then echo "both Kaggle GPU slots busy - waiting"; sleep 120; continue; fi; if echo "$OUT" | grep -qiE "error|invalid|failed"; then echo "::error::kaggle push failed"; exit 1; fi; break; done; echo "$OUT" | grep -qi "session count" && { echo "::error::no free Kaggle GPU slot"; exit 1; } || true; fi
           for i in $(seq 1 150); do
             sleep 60
             S=$(kaggle kernels status $KAGGLE_USERNAME/hollyhop-day 2>&1 || true); echo "$S"
@@ -58,6 +58,7 @@ jobs:
           mkdir -p assets/music && gh release download lab-v1 -p "*.wav" -D assets/music --skip-existing || true
           ls assets/music
           python pipeline/dayart.py render jobs.json raw/day dist
+          N=$(python -c "import json;print(len(json.load(open('jobs.json'))))"); M=$(ls dist/*.json 2>/dev/null | wc -l); [ "$M" -eq "$N" ] || { echo "::error::only $M of $N videos rendered - not saving"; exit 1; }
       - name: Save as release
         if: env.SKIP != '1'
         uses: softprops/action-gh-release@v2
