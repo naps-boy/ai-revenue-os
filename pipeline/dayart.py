@@ -48,7 +48,7 @@ try:
                                               device="cpu", dtype=torch.float32, max_sequence_length=128)
             embs[name] = [t.to("cuda", torch.float16) if t.is_floating_point() else t.to("cuda") for t in (pe, pm, ne, nm)]
     lp.text_encoder = None; gc.collect()
-    lp.transformer.to("cuda"); lp.vae.to("cuda", torch.float32); lp.vae.enable_tiling()
+    lp.transformer.to("cuda"); lp.vae.to("cuda", torch.float16); lp.vae.enable_tiling()
     for name, _ in MOTION:
         if time.time() - t0 > BUDGET_S:
             print("time budget reached; remaining shots stay still", flush=True); break

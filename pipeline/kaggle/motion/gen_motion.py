@@ -31,7 +31,7 @@ with torch.no_grad():
                                             device="cpu", dtype=torch.float32, max_sequence_length=128)
         embs[name] = [t.to("cuda", torch.float16) if t.is_floating_point() else t.to("cuda") for t in (pe, pm, ne, nm)]
 pipe.text_encoder = None; import gc; gc.collect()
-pipe.transformer.to("cuda"); pipe.vae.to("cuda", torch.float32); pipe.vae.enable_tiling()
+pipe.transformer.to("cuda"); pipe.vae.to("cuda", torch.float16); pipe.vae.enable_tiling()
 t0 = time.time()
 for name, img, box, _ in CLIPS:
     pe, pm, ne, nm = embs[name]
