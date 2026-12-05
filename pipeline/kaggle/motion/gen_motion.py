@@ -4,7 +4,7 @@ subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers",
 from PIL import Image
 from diffusers import LTXImageToVideoPipeline
 from diffusers.utils import export_to_video
-IN = glob.glob("/kaggle/input/*/")[0]; OUT = "/kaggle/working/motion"; os.makedirs(OUT, exist_ok=True)
+IN = None; OUT = "/kaggle/working/motion"; os.makedirs(OUT, exist_ok=True)
 W, H, N = 512, 896, 97
 STYLE = "2D anime illustration, cozy christmas storybook, soft painterly, smooth natural motion"
 NEG = "worst quality, inconsistent motion, blurry, jittery, distorted, deformed face, morphing, text, watermark"
@@ -36,7 +36,8 @@ t0 = time.time()
 for name, img, box, _ in CLIPS:
     pe, pm, ne, nm = embs[name]
     try:
-        frames = pipe(image=crop(os.path.join(IN, img), box), prompt_embeds=pe, prompt_attention_mask=pm,
+        src = (glob.glob(f"/kaggle/input/**/{img}", recursive=True) or [None])[0]; print("input", src, flush=True)
+        frames = pipe(image=crop(src, box), prompt_embeds=pe, prompt_attention_mask=pm,
                       negative_prompt_embeds=ne, negative_prompt_attention_mask=nm, width=W, height=H, num_frames=N,
                       num_inference_steps=40, guidance_scale=3.0, generator=torch.Generator("cuda").manual_seed(7)).frames[0]
         export_to_video(frames, f"{OUT}/{name}.mp4", fps=24)
