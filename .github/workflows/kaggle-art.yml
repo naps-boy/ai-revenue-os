@@ -1,0 +1,37 @@
+# Manually start the brand-art notebook on Kaggle (GPU) and save the images as a release.
+name: kaggle-art
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      KAGGLE_USERNAME: mehnapoelionfuh
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q "kaggle>=1.8"
+      - name: Push and run the art notebook, wait, download images
+        run: |
+          cd pipeline/kaggle/art
+          kaggle kernels push -p .
+          for i in $(seq 1 200); do
+            sleep 60
+            S=$(kaggle kernels status mehnapoelionfuh/hollyhop-art 2>&1 || true); echo "$S"
+            echo "$S" | grep -qi complete && break
+            echo "$S" | grep -qiE "error|cancel" && { kaggle kernels output mehnapoelionfuh/hollyhop-art -p out || true; exit 1; }
+          done
+          mkdir -p out && kaggle kernels output mehnapoelionfuh/hollyhop-art -p out
+          ls -R out | head -50
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: art-v1
+          name: Brand art v1
+          files: pipeline/kaggle/art/out/**/*.png
