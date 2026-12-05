@@ -52,3 +52,4 @@ jobs:
           ARGS=""; [ "${{ github.event.inputs.dry_run }}" = "true" ] && ARGS="--dry-run"
           ONLY="${{ github.event.inputs.only }}"; [ -z "$ONLY" ] && ONLY="instagram,facebook"
           python pipeline/posting/post.py "dist/$ID.json" --only "$ONLY" $ARGS
+          if grep -q ERROR "dist/$ID.posted.json" 2>/dev/null; then cat "dist/$ID.posted.json"; echo "::error::posting failed"; exit 1; fi

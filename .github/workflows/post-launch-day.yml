@@ -31,4 +31,4 @@ jobs:
           if gh release view videos-2026-12-05 --json assets --jq ".assets[].name" | grep -qx "$ID.posted"; then echo "$ID already posted - skip"; exit 0; fi
           mkdir -p dist && gh release download videos-2026-12-05 -p "$ID.*" -D dist
           python pipeline/posting/post.py "dist/$ID.json" --only instagram,facebook
-          cp "dist/$ID.posted.json" "$ID.posted" && gh release upload videos-2026-12-05 "$ID.posted" --clobber
+          cat "dist/$ID.posted.json"; if grep -q ERROR "dist/$ID.posted.json"; then echo "::error::posting failed"; exit 1; fi; cp "dist/$ID.posted.json" "$ID.posted" && gh release upload videos-2026-12-05 "$ID.posted" --clobber
