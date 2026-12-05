@@ -6,6 +6,7 @@ on:
       date: { description: "Content date YYYY-MM-DD", required: true }
       clips: { description: "How many shots to animate", required: false, default: "11" }
       steps: { description: "Wan sampling steps", required: false, default: "22" }
+      reuse: { description: "1 = reuse the last Wan clips on Kaggle (skip generating)", required: false, default: "0" }
 permissions:
   contents: write
 jobs:
@@ -20,6 +21,7 @@ jobs:
       DATE: ${{ github.event.inputs.date }}
       WAN_CLIPS: ${{ github.event.inputs.clips }}
       WAN_STEPS: ${{ github.event.inputs.steps }}
+      REUSE: ${{ github.event.inputs.reuse }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,14 +37,18 @@ jobs:
         run: |
           python pipeline/make_jobs.py "$DATE" > jobs.json
           python pipeline/wanday.py prepare jobs.json kwan
-          kaggle kernels push -p kwan
+          if [ "$REUSE" != "1" ]; then kaggle kernels push -p kwan; fi
           for i in $(seq 1 230); do
+            [ "$REUSE" = "1" ] && break
             sleep 60
             S=$(kaggle kernels status $KAGGLE_USERNAME/hollyhop-wan 2>&1 || true); echo "$S"
             echo "$S" | grep -qiE "complete|error|cancel" && break
           done
-          mkdir -p raw && kaggle kernels output $KAGGLE_USERNAME/hollyhop-wan -p raw || true
-          kaggle kernels output $KAGGLE_USERNAME/hollyhop-day -p raw || true
+          # stills first; drop any old clips that came with them (old LTX clips share names), then add the Wan clips
+          mkdir -p raw rawwan && kaggle kernels output $KAGGLE_USERNAME/hollyhop-day -p raw || true
+          rm -f raw/day/*.mp4
+          kaggle kernels output $KAGGLE_USERNAME/hollyhop-wan -p rawwan || true
+          cp -f rawwan/day/*.mp4 raw/day/ || true
           ls raw/day | head -60
       - name: Motion quality gate (fallback = keep old stills videos)
         id: gate
