@@ -1,0 +1,164 @@
+# AI Revenue OS — MASTER PLAN (single source of truth)
+
+Read this first in every session. Tick tasks as they finish. Update the Status Log at the end of each session.
+Last updated: 2026-12-04
+
+---
+
+## 1. Who and how we work
+- Owner: in Cameroon (laptop clock shows India — ignore). No registered business yet.
+- Claude: overseer. Plans, writes all code/prompts/scripts, opens signup pages in the browser, reviews quality, sets daily tasks.
+- Owner only does what Claude is not allowed to: type passwords, verification codes, CAPTCHAs, ID/KYC uploads, approve spending, post to TikTok by hand, talk to clients.
+- Every session starts with the owner's 5-line status (template in section 9).
+
+## 2. Locked decisions
+1. Spend $0 until revenue proves the concept. After proof, in this order: hourly GPU (~$0.30/h RTX 4090) -> phone number (~$1/mo Telnyx) -> business registration (CFCE Etablissement, ~41,500–100,000 FCFA).
+2. Two brands, each on 4 platforms (TikTok, Instagram, YouTube, Facebook). One video is cross-posted to all 4.
+   - Brand A — Christmas/festive content -> Christmas digital products on Whop.
+   - Brand B — Services (AI receptionist/calling, WhatsApp automation, campaign/ad design, all our offers) -> demos and sign-ups.
+3. 3–5 new videos per brand per day after a 3-day warm-up at 1–2/day. Clean export (no watermark), native upload per platform, captions adjusted per platform.
+4. Real AI video is the base of every video; image-to-video fills gaps. No Google Flow. No Kling/PixVerse/Hailuo/Grok free tiers (no commercial rights).
+5. Brand A audience: families and adults. Never "Made for Kids". Original characters only. AI label always on.
+6. Products: bundles $15–30. No e-books. All sales on Whop (individual KYC, pays out to Cameroon, built-in affiliates at 30%).
+7. Reaching businesses: our own content, HighLevel marketplace, affiliates/agency partners, free tools, "type your number and our AI calls you" consent demo. No cold email, no cold WhatsApp, no LinkedIn bots. Cold AI calls only in Singapore, Australia, New Zealand — after proof, with a paid number.
+8. Client bots run in our own FastAPI code. n8n is internal only.
+9. Our own AI receptionist and WhatsApp bot answer our own leads and customers.
+10. Register the business only after the system earns revenue.
+
+## 3. Verified free stack
+| Need | Tool | Notes |
+|---|---|---|
+| Server | Oracle Cloud Always Free Arm | 2 OCPU / 12 GB |
+| LLM main | NVIDIA Build (GLM-5.2) | 40 req/min, dev use |
+| LLM fallback | Z.ai GLM-4.7-Flash, OpenRouter :free, Groq, Gemini | No client data to Gemini free |
+| GPU | Kaggle 2x T4 | ~30 h/week session time; idle burns quota |
+| GPU overflow | Modal | $30/mo free credits |
+| Video models | Wan 2.2 (Apache 2.0), LTX (free commercial use under $10M revenue) | Benchmark pending |
+| Images | Animagine XL 4.0, FLUX.1 schnell | Never NoobAI |
+| Voice | Kokoro, MeloTTS; Whisper for captions | |
+| Voice agent | LiveKit Agents (self-hosted) | Browser demo, no phone number needed |
+| Music | YouTube Audio Library, Pixabay | Never TikTok sounds |
+| Posting | YouTube Data API, Meta app (dev mode, own accounts), TikTok by hand | |
+| WhatsApp | Cloud API unverified tier | 250 customers/24h, 2 numbers |
+| Sales | Whop | Affiliates on |
+| Business marketplace | HighLevel developer account + sandbox | Free |
+
+## 4. MASTER TASK LIST (in order)
+
+### Phase 0 — Setup (Day 0–1)
+- [x] 0.1 Claude: check LTX license — OK under $10M revenue
+- [x] 0.2 Claude: write Kaggle benchmark notebook (video_benchmark.ipynb)
+- [x] 0.3 GitHub account — https://github.com/signup -> create private repo `ai-revenue-os` -> upload this file
+- [x] 0.4 Hugging Face account — https://huggingface.co/join -> token (Read): https://huggingface.co/settings/tokens
+- [x] 0.5 Kaggle account — https://www.kaggle.com -> Register -> phone verify: https://www.kaggle.com/settings
+- [ ] 0.6 Run benchmark on Kaggle (GPU T4 x2, Internet On, Run All) -> send results to Claude
+- [ ] 0.7 Oracle Cloud Free Tier — https://signup.cloud.oracle.com/ (asks for a card for identity check; Always Free resources are not charged)
+- [~] 0.8 SKIPPED (NVIDIA OTP not delivered to Cameroon number) NVIDIA Build API key — https://build.nvidia.com/ (sign in -> Get API Key)
+- [ ] 0.9 Z.ai API key — https://z.ai/ (sign up -> profile menu -> API Keys)
+- [x] 0.10 OpenRouter API key — https://openrouter.ai/settings/keys
+- [x] 0.11 Groq API key — https://console.groq.com/keys
+- [x] 0.12 Gemini API key — https://aistudio.google.com/apikey
+- [x] 0.13 Cloudflare account — https://dash.cloudflare.com/sign-up
+- [ ] 0.14 Modal account — https://modal.com/signup
+- [ ] 0.15 Kimi API (Moonshot) — https://platform.moonshot.ai/
+- [ ] 0.16 Claude: store all keys in a private `.env` on the server (never in GitHub)
+
+### Phase 1 — Brand A (Christmas) live (Day 2–4)
+- [ ] 1.1 Claude: brand bible — name, 3 original characters, look, tone, voice
+- [ ] 1.2 Owner approves brand name
+- [ ] 1.3 Brand A Gmail — https://accounts.google.com/signup
+- [ ] 1.4 Brand A YouTube channel — https://www.youtube.com/create_channel
+- [ ] 1.5 Brand A TikTok — https://www.tiktok.com/signup
+- [ ] 1.6 Brand A Instagram (switch to Professional) — https://www.instagram.com/accounts/emailsignup/
+- [ ] 1.7 Brand A Facebook Page — https://www.facebook.com/pages/create
+- [ ] 1.8 Claude: Oracle server setup (FastAPI, Postgres, FFmpeg, n8n)
+- [ ] 1.9 Claude: video pipeline — scripts -> keyframes -> AI video clips (Kaggle) -> voice -> captions -> music -> FFmpeg edit
+- [ ] 1.10 Google Cloud project + YouTube Data API — https://console.cloud.google.com/apis/library/youtube.googleapis.com
+- [ ] 1.11 Meta developer app (dev mode) — https://developers.facebook.com/apps
+- [ ] 1.12 Claude: auto-posting (YouTube + Instagram + Facebook); owner posts TikTok by hand
+- [ ] 1.13 First videos posted (warm-up 1–2/day for 3 days)
+
+### Phase 2 — Christmas products on Whop (Day 3–6)
+- [ ] 2.1 Claude: 3 bundles ($15–30) + free sampler
+  - Family Christmas pack: games + coloring + decorations
+  - Christmas Canva kit for small businesses
+  - Printable Christmas wall-art set
+- [ ] 2.2 Whop: KYC + payout method — https://whop.com/dashboard (Balances -> Payout methods)
+- [ ] 2.3 Owner uploads products; Claude writes all product pages
+- [ ] 2.4 Turn on affiliates (Dashboard -> Marketing -> Affiliates, 30%)
+- [ ] 2.5 Claude: tracked link per platform per brand
+
+### Phase 3 — Brand B (Services) (Day 4–10)
+- [ ] 3.1 Brand B name + Gmail + YouTube + TikTok + Instagram + Facebook Page (same links as 1.3–1.7)
+- [ ] 3.2 Claude: browser AI receptionist demo (LiveKit, self-hosted)
+- [ ] 3.3 Claude: WhatsApp booking bot (Cloud API) — https://developers.facebook.com/apps
+- [ ] 3.4 Claude: ad/campaign design sample
+- [ ] 3.5 Claude: landing page "type your number, our AI calls you" (browser demo first)
+- [ ] 3.6 Our bots answer our own leads and Whop customers
+- [ ] 3.7 Services subscriptions on Whop, affiliates on
+- [ ] 3.8 Brand B content: 3–5 demo videos/day
+
+### Phase 4 — Reach businesses (Day 7–14)
+- [ ] 4.1 HighLevel developer account — https://marketplace.gohighlevel.com/ (Sign Up) -> sandbox via Testing tab
+- [ ] 4.2 Claude: voice + chat agents as marketplace templates/apps; submit
+- [ ] 4.3 Recruit affiliates (Whop affiliate marketplace, recurring commission)
+- [ ] 4.4 Claude: 2–3 free tools (e.g. missed-call cost calculator) leading to demo
+
+### Phase 5 — Run and grow (ongoing)
+- [ ] 5.1 Daily: owner status -> Claude sets tasks
+- [ ] 5.2 Weekly: cut what doesn't sell, double what does
+- [ ] 5.3 After Christmas: New Year content/pack (28 Dec), then Valentine's
+- [ ] 5.4 After first revenue + approval: hourly 4090, phone number, CFCE registration
+- [ ] 5.5 After proof: cold AI calls in SG / AU / NZ (AU toll-free number accepts worldwide address)
+
+## 5. Reaching businesses — country rules
+| Country | Cold AI call to businesses |
+|---|---|
+| Singapore | Allowed (B2B outside Do Not Call rules) |
+| Australia | Possible (business lines not on DNC Register; follow hours/ID rules) |
+| New Zealand | Possible (no voice spam law; fair-trading rules apply) |
+| US, UK, Canada, EU/Ireland, Switzerland, South Africa, Mauritius | Consent required — use "we call you" demo |
+| UAE | Not possible (needs UAE-licensed company number) |
+
+## 6. Content rules
+- Series with recurring original characters; vary formats; AI label on; family-friendly but not "Made for Kids".
+- Every video links to a product, the free sampler, or the demo.
+- Christmas formats: story episodes (Shorts) + weekly 3–5 min compilation.
+
+## 7. Money rules
+- No spending without owner approval. Log every cent in section 8.
+- Product prices $15–30; services priced against US AI receptionists ($50–150/mo typical).
+
+## 8. Status log
+- 2026-12-04: Plan confirmed. LTX license OK. Benchmark notebook ready. Starting account setup.
+
+## 9. Daily status template (owner -> Claude)
+1. Shipped yesterday:
+2. Numbers (videos, views, sign-ups, sales, leads):
+3. Blockers:
+4. Money spent:
+5. Question for today:
+
+- 2026-12-04: GitHub profile set (Napoelion Fuh, bio, Cameroon). Private repo naps-boy/ai-revenue-os created. Hugging Face signup in progress.
+- 2026-12-04: Hugging Face account popololo11 created; read token "kaggle-read" made (owner saved it privately). Kaggle next.
+- 2026-12-04: HF token hf-main saved in Desktop keys.txt (verified). Kaggle registration next.
+- 2026-12-04: Kaggle account created (Google login), 30h GPU quota visible. Phone verify pending.
+- 2026-12-04: Kaggle phone verified. Benchmark notebook created (T4 x2, internet on) and started.
+- 2026-12-04: Benchmark v0 ran out of system RAM (cpu offload). Fixed: model split across both T4s (device_map=balanced). Wan 5B ~16 s/step on T4. Running as background commit (Version 1).
+- 2026-12-04: Oracle DROPPED (card required). New no-card server stack:
+  - Scheduler/worker: GitHub Actions cron in naps-boy/ai-revenue-os (2,000 free min/month private). Triggers Kaggle runs via Kaggle API, posts videos, calls LLM APIs.
+  - Webhooks + always-on endpoints + DB: Cloudflare Workers free (100k req/day) + D1 (5 GB).
+  - GPU video: Kaggle (triggered automatically by `kaggle kernels push`).
+  - Long-running voice demo (Phase 3): Railway free trial ($5, no card) or Render free; decide then.
+  - Rejected: Oracle/Google/AWS/Fly/Koyeb (card); HF Spaces free CPU (now effectively needs PRO).
+- 2026-12-04: Cloudflare account (Google login) ready. D1 db ai-revenue-os created (id 75409c05-7952-4a20-8c39-60e41814a47d). API token pending (owner creates in Edge).
+- RULE (owner): for any sign-in, use "Sign in with Google" with Mehnapoelionfuh@gmail.com.
+- 2026-12-04: Cloudflare API token ai-revenue-os (Workers + D1 edit) created via Chrome, saved in keys.txt, verified active. Chrome extension now works (use Chrome for anything needing copy/paste).
+- 2026-12-04: Groq, Gemini (mehnapoelionfuh project), OpenRouter (free tier, $1 cap) keys saved to keys.txt and verified. NVIDIA: account creation needs owner password + CAPTCHA.
+- 2026-12-04 17:56 UTC: Could not check Kaggle run (laptop offline). Last known: queued.
+- 2026-12-05: Benchmark v1 result: Wan2.2-5B fp16 on 2xT4 = 13.8 min per 3.4s 480x832 clip BUT output BLACK (fp16 NaN). LTX crashed (device_map int bug). v2 queued: bf16, LTX first w/ cpu offload, Wan 25 steps.
+- 2026-12-05: NVIDIA account + cloud account ai-revenue-os created. API keys blocked until phone OTP verification (owner).
+- 2026-12-05: v2 failed fast (LTX offload "Invalid device"; Wan bf16 OOM - T4 lacks bf16 attention kernels). v3 running: Wan2.1-1.3B fp16 + LTX fp16, single GPU, T5 encoded in bf16 then dropped (fp16 T5 overflow likely caused black video).
+- 2026-12-05: NVIDIA skipped: SMS code never arrives on Cameroon number (5+ tries). Using Groq/Gemini/OpenRouter instead.
+- 2026-12-05 (owner asleep): Brand A bible, 35 week-1 scripts (64 video clips + 15 stills), product plan, free sampler PDF v0 (8 pages), full pipeline code written. Cloudflare D1 tables created + Worker deployed and tested live at ai-revenue-os.nova-workers-26.workers.dev.
+- 2026-12-05: BENCHMARK v3 OK (not black): Wan2.1-T2V-1.3B fp16 = 37.9 min / 5.1 s clip, 5.3 GB VRAM, good anime look (~13 clips/day using both GPUs, 30h/wk). LTX-Video fp16 = 1.9 min / 4 s clip, 7.2 GB, recognisable but artifacty (~130/day). Need ~9 clips/day. Decision: Wan 1.3B for character shots on both GPUs; LTX for simple scenery; next test = Wan step-distill LoRA to cut to ~5-8 min/clip.

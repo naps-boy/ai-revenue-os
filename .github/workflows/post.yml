@@ -1,0 +1,50 @@
+# Posts the day's videos at five time slots (UTC chosen for US/UK evening + AU morning).
+# slot 1 13:00, slot 2 16:00, slot 3 19:00, slot 4 22:00, slot 5 01:00 (next day UTC)
+name: post-videos
+on:
+  schedule:
+    - cron: "0 13 * * *"
+    - cron: "0 16 * * *"
+    - cron: "0 19 * * *"
+    - cron: "0 22 * * *"
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      video_id: { description: "Post one video id now (e.g. A-W1-01)", required: false }
+      dry_run: { description: "true = do not really post", required: false, default: "false" }
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+      META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q requests google-api-python-client google-auth
+      - name: Pick video for this slot and download it
+        run: |
+          H=$(date -u +%H)
+          case "$H" in 13) S=1;; 16) S=2;; 19) S=3;; 22) S=4;; 01) S=5;; *) S=0;; esac
+          D=$(date -u +%F); [ "$H" = "01" ] && D=$(date -u -d yesterday +%F)
+          ID="${{ github.event.inputs.video_id }}"
+          if [ -z "$ID" ]; then ID=$(python pipeline/make_jobs.py "$D" --slot "$S" --id-only); fi
+          [ -z "$ID" ] && { echo "nothing to post"; exit 0; }
+          TAG="videos-$(python pipeline/make_jobs.py --date-of "$ID")"
+          mkdir -p dist && gh release download "$TAG" -p "$ID.*" -D dist
+          echo "ID=$ID" >> $GITHUB_ENV
+      - name: Post to YouTube, Instagram, Facebook
+        run: |
+          ARGS=""; [ "${{ github.event.inputs.dry_run }}" = "true" ] && ARGS="--dry-run"
+          python pipeline/posting/post.py "dist/$ID.json" $ARGS

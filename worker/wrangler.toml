@@ -1,0 +1,13 @@
+name = "ai-revenue-os"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+account_id = "255506fe40e991eadaf19ab2d90dd426"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ai-revenue-os"
+database_id = "75409c05-7952-4a20-8c39-60e41814a47d"
+
+# Secrets (set once, never committed):
+#   npx wrangler secret put WHOP_WEBHOOK_SECRET
+#   npx wrangler secret put STATS_KEY

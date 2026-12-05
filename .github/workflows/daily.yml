@@ -1,0 +1,56 @@
+# Daily content run (all free):
+#  1. 02:10 UTC  build tomorrow's jobs.json from the content plan and push it to Kaggle as a dataset
+#  2.            start the Kaggle GPU notebook (pipeline/kaggle/generate.py) and wait for it
+#  3.            download raw clips, assemble final videos on this runner (CPU), upload as artifact + release
+#  4. post.yml posts each video at its time slot.
+name: daily-content
+on:
+  schedule:
+    - cron: "10 2 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Content date (YYYY-MM-DD). Empty = tomorrow (UTC)."
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      KAGGLE_USERNAME: mehnapoelionfuh
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu-core
+          pip install -q 'kaggle>=1.8' kokoro soundfile numpy requests
+      - name: Build jobs for the date
+        run: |
+          D="${{ github.event.inputs.date }}"; [ -z "$D" ] && D=$(date -u -d tomorrow +%F)
+          echo "DATE=$D" >> $GITHUB_ENV
+          python pipeline/make_jobs.py "$D" > jobs.json
+          python -c "import json;print(len(json.load(open('jobs.json'))),'videos for',\"$D\")"
+      - name: Push jobs dataset to Kaggle
+        run: |
+          mkdir -p kjobs && cp jobs.json kjobs/
+          python pipeline/kaggle_push.py dataset kjobs "$KAGGLE_USERNAME/hollyhop-jobs"
+      - name: Run GPU notebook on Kaggle and wait
+        run: python pipeline/kaggle_push.py run pipeline/kaggle "$KAGGLE_USERNAME/hollyhop-generate" --wait --out raw
+      - name: Assemble final videos
+        run: python pipeline/assemble.py jobs.json raw/out dist
+      - name: Save videos as a release (TikTok copies are downloaded from here by hand)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: videos-${{ env.DATE }}
+          name: Videos ${{ env.DATE }}
+          files: |
+            dist/*.mp4
+            dist/*.json
