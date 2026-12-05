@@ -44,16 +44,31 @@ jobs:
           mkdir -p raw && kaggle kernels output $KAGGLE_USERNAME/hollyhop-wan -p raw || true
           kaggle kernels output $KAGGLE_USERNAME/hollyhop-day -p raw || true
           ls raw/day | head -60
+      - name: Motion quality gate (fallback = keep old stills videos)
+        id: gate
+        run: |
+          N=$(ls raw/day/*.mp4 2>/dev/null | wc -l); echo "motion clips: $N"
+          if [ "$N" -ge "${MIN_CLIPS:-3}" ]; then echo "ok=1" >> $GITHUB_OUTPUT; else echo "::warning::Only $N clips - keeping the old stills videos"; echo "ok=0" >> $GITHUB_OUTPUT; fi
+      - name: Back up the old working videos
+        if: steps.gate.outputs.ok == '1'
+        run: |
+          if ! gh release view "videos-$DATE-stills" >/dev/null 2>&1 && gh release view "videos-$DATE" >/dev/null 2>&1; then
+            mkdir -p bk && gh release download "videos-$DATE" -D bk
+            gh release create "videos-$DATE-stills" bk/* --title "Videos $DATE (stills backup)" --notes "Old working system backup"
+          fi
       - name: Re-make the videos with motion
+        if: steps.gate.outputs.ok == '1'
         env: { USE_CLIPS: "1" }
         run: |
           mkdir -p assets/music && gh release download lab-v1 -p "*.wav" -D assets/music --skip-existing || true
           python pipeline/dayart.py render jobs.json raw/day dist
       - name: Save as release
+        if: steps.gate.outputs.ok == '1'
         run: |
           gh release delete "videos-$DATE" -y --cleanup-tag || true
           gh release create "videos-$DATE" dist/*.mp4 dist/*.json --title "Videos $DATE (motion)"
       - name: Publish to the TikTok posting page
+        if: steps.gate.outputs.ok == '1'
         env:
           GH_TOKEN: ${{ secrets.VIDEOS_REPO_TOKEN }}
         run: |
