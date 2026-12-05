@@ -53,7 +53,7 @@ jobs:
       - name: Motion quality gate (fallback = keep old stills videos)
         id: gate
         run: |
-          N=$(ls raw/day/*.mp4 2>/dev/null | wc -l); echo "motion clips: $N"
+          N=$(python -c "import json,glob,os;ids={v['id'] for v in json.load(open('jobs.json'))};print(sum(1 for f in glob.glob('raw/day/*.mp4') if os.path.basename(f).rsplit('_',2)[0] in ids))"); echo "motion clips for this day: $N"
           if [ "$N" -ge "${MIN_CLIPS:-3}" ]; then echo "ok=1" >> $GITHUB_OUTPUT; else echo "::warning::Only $N clips - keeping the old stills videos"; echo "ok=0" >> $GITHUB_OUTPUT; fi
       - name: Back up the old working videos
         if: steps.gate.outputs.ok == '1'
