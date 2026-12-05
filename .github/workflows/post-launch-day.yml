@@ -1,0 +1,31 @@
+# One-off launch-day posts (Dec 5, 2026) to Instagram + Facebook. YouTube was scheduled in Studio.
+name: post-launch-day
+on:
+  schedule:
+    - cron: "0 18 5 12 *"   # 19:00 WAT
+    - cron: "0 22 5 12 *"   # 23:00 WAT
+  workflow_dispatch:
+    inputs:
+      video_id: { description: "T-1205-01 or T-1205-02", required: true }
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+      META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q requests
+      - name: Pick and post
+        run: |
+          ID="${{ github.event.inputs.video_id }}"
+          if [ -z "$ID" ]; then H=$(date -u +%H); if [ "$H" -lt 21 ]; then ID=T-1205-01; else ID=T-1205-02; fi; fi
+          mkdir -p dist && gh release download videos-2026-12-05 -p "$ID.*" -D dist
+          python pipeline/posting/post.py "dist/$ID.json" --only instagram,facebook

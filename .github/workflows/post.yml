@@ -44,9 +44,10 @@ jobs:
           if [ -z "$ID" ]; then ID=$(python pipeline/make_jobs.py "$D" --slot "$S" --id-only); fi
           [ -z "$ID" ] && { echo "nothing to post"; exit 0; }
           TAG="${{ github.event.inputs.tag }}"; [ -z "$TAG" ] && TAG="videos-$(python pipeline/make_jobs.py --date-of "$ID")"
-          mkdir -p dist && gh release download "$TAG" -p "$ID.*" -D dist
+          mkdir -p dist && gh release download "$TAG" -p "$ID.*" -D dist || { echo "no release $TAG yet - skipping"; echo "SKIP=1" >> $GITHUB_ENV; exit 0; }
           echo "ID=$ID" >> $GITHUB_ENV
       - name: Post to YouTube, Instagram, Facebook
+        if: env.SKIP != '1'
         run: |
           ARGS=""; [ "${{ github.event.inputs.dry_run }}" = "true" ] && ARGS="--dry-run"
           ONLY="${{ github.event.inputs.only }}"; [ -z "$ONLY" ] && ONLY="youtube,instagram,facebook"
