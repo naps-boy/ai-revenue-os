@@ -24,7 +24,10 @@ export default {
       if (req.method === "POST" && p === "/webhooks/whop") return whop(req, env);
       if (req.method === "GET" && p === "/stats") return stats(url, env);
       if (req.method === "OPTIONS") return cors(new Response(null, { status: 204 }));
-      return new Response("ok", { status: 200 });
+      if (req.method === "GET" && p === "/") return html(HOME);
+      if (req.method === "GET" && p === "/privacy") return html(PRIVACY);
+      if (req.method === "GET" && p === "/health") return new Response("ok", { status: 200 });
+      return new Response("not found", { status: 404 });
     } catch (e) {
       return new Response("error", { status: 500 });
     }
@@ -106,3 +109,26 @@ async function stats(url, env) {
     leads_7d: await q("SELECT brand, COUNT(*) n, SUM(consent_call) consented FROM leads WHERE created_at > datetime('now','-7 day') GROUP BY brand"),
   });
 }
+
+function html(body) {
+  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollyhop Village</title><style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;color:#1d2b4f;background:#fff8ee;line-height:1.6}h1{color:#c8102e}a{color:#1f6f50}</style></head><body>${body}</body></html>`,
+    { headers: { "content-type": "text/html; charset=utf-8" } });
+}
+
+const HOME = `<h1>Hollyhop Village</h1>
+<p>Cozy Christmas stories from a tiny snowy village, with Mira, Bramble the fox and Grandpa Otto. New short episodes every day on
+<a href="https://www.youtube.com/@HollyhopVillage">YouTube</a>, <a href="https://www.instagram.com/hollyhopvillage/">Instagram</a>,
+<a href="https://www.tiktok.com/@hollyhopvillage">TikTok</a> and Facebook, plus printable family Christmas activities.</p>
+<p>Videos are made with the help of AI and labelled as such.</p>
+<p>Contact: <a href="mailto:hollyhopvillage@gmail.com">hollyhopvillage@gmail.com</a> · <a href="/privacy">Privacy policy</a></p>`;
+
+const PRIVACY = `<h1>Privacy policy</h1><p>Last updated: 5 December 2026</p>
+<p><b>Who we are.</b> Hollyhop Village publishes short animated videos and printable activities. Contact: hollyhopvillage@gmail.com.</p>
+<p><b>Our publishing tool.</b> "Hollyhop Publisher" is our own internal tool. It uses Google's YouTube Data API only to upload videos to our own
+YouTube channel and to read that channel's basic details. It does not access, collect or store data about any other person.
+Use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+<p><b>Information you give us.</b> If you contact us, sign up for a free download, or submit a form, we keep your name, email or phone number
+only to reply, deliver what you asked for, or (where you ticked the consent box) make the one call you requested. We never sell personal data.</p>
+<p><b>Purchases</b> are handled by Whop; we receive order details needed to deliver the product.</p>
+<p><b>Your choices.</b> Email us to see, correct or delete your data, or to withdraw consent. We delete lead data after 24 months.</p>`;
