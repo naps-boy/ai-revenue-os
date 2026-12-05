@@ -116,6 +116,10 @@ def tags_page():
     return page(f'<h2 class="title">Printable Gift Tags</h2><div class="tags">{tags}</div><p class="tip">Punch the circle and thread with ribbon.</p>')
 
 
+def colouring_page(title, img, note):
+    return page(f'<h2 class="title">{title}</h2>{art(img, "")}<p class="tip">{note}</p>', "colour")
+
+
 def more_page():
     items = ["12 colouring pages with Mira, Bramble & Otto", "Christmas bingo (12 cards + caller card)",
              "40 charades cards & 30 would-you-rather cards", "Mazes, crossword, spot-the-difference",
@@ -156,6 +160,7 @@ h2 {{ font-family: 'DejaVu Serif', serif; color: {GREEN}; }}
 .tag {{ position: relative; height: 2.2in; border: 4px dashed; border-radius: 18px; background: #fff; text-align: center; padding-top: 0.25in; }}
 .tagflake {{ width: 0.8in; }} .tag p {{ font-size: 14pt; font-weight: bold; margin: 6px; }}
 .hole {{ position: absolute; top: 12px; left: 12px; width: 16px; height: 16px; border: 2px solid #aaa; border-radius: 50%; }}
+.colour .art {{ max-height: 8in; object-fit: contain; background: #fff; border: 3px solid {GREEN}; }}
 .more {{ text-align: left; display: inline-block; font-size: 13pt; line-height: 1.8; }}
 .code {{ display: inline-block; margin: 14px; padding: 12px 22px; border: 3px dashed {RED}; border-radius: 12px; font-size: 15pt; background: #fff; }}
 """
@@ -165,6 +170,8 @@ def build(size, out):
     pages = [cover(), snowflake_page(),
              strips_page("Woven Paper Star Strips", [""] * 8, [GOLD, RED]),
              strips_page("14-Day Advent Chain", [f"{d} days to go!" if d > 1 else "Christmas Eve!" for d in range(14, 0, -1)], [RED, GREEN]),
+             colouring_page("Colour Mira", "line_mira.png", "Mira’s scarf is red with a white stripe. What colour will you make her coat?"),
+             colouring_page("Colour Bramble", "line_bramble.png", "Bramble’s hat is blue with a pom-pom. Don’t forget his little bell!"),
              riddles_page(), wordsearch_page(), tags_page(), more_page()]
     html = f"<html><head><meta charset='utf-8'><style>{CSS.replace('SIZE', size)}</style></head><body>{''.join(pages)}</body></html>"
     hp = os.path.join(HERE, f"_{size.split()[0]}.html"); open(hp, "w").write(html)

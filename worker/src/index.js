@@ -7,7 +7,7 @@
 
 const LINKS = {
   // slug -> destination. Fill in the real Whop URLs once the products are live.
-  "free-pack": "https://whop.com/",
+  "free-pack": "https://whop.com/hollyhop-village/free-christmas-mini-pack-10-printable-pages/",
   "family-pack": "https://whop.com/",
 };
 
