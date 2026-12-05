@@ -54,7 +54,10 @@ jobs:
           ls raw/day | head -40
       - name: Make the videos
         if: env.SKIP != '1'
-        run: python pipeline/dayart.py render jobs.json raw/day dist
+        run: |
+          mkdir -p assets/music && gh release download lab-v1 -p "*.wav" -D assets/music --skip-existing || true
+          ls assets/music
+          python pipeline/dayart.py render jobs.json raw/day dist
       - name: Save as release
         if: env.SKIP != '1'
         uses: softprops/action-gh-release@v2
