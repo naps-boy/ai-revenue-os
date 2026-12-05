@@ -12,7 +12,7 @@ on:
     inputs:
       video_id: { description: "Post one video id now (e.g. A-W1-01)", required: false }
       tag: { description: "Release tag holding the video (optional)", required: false }
-      only: { description: "Platforms, e.g. instagram,facebook", required: false, default: "youtube,instagram,facebook" }
+      only: { description: "Platforms, e.g. instagram,facebook", required: false, default: "instagram,facebook" }
       dry_run: { description: "true = do not really post", required: false, default: "false" }
 
 permissions:
@@ -50,5 +50,5 @@ jobs:
         if: env.SKIP != '1'
         run: |
           ARGS=""; [ "${{ github.event.inputs.dry_run }}" = "true" ] && ARGS="--dry-run"
-          ONLY="${{ github.event.inputs.only }}"; [ -z "$ONLY" ] && ONLY="youtube,instagram,facebook"
+          ONLY="${{ github.event.inputs.only }}"; [ -z "$ONLY" ] && ONLY="instagram,facebook"
           python pipeline/posting/post.py "dist/$ID.json" --only "$ONLY" $ARGS

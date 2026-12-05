@@ -1,0 +1,228 @@
+"""Render a vertical short-drama video from still artwork (no GPU).
+
+Each shot = one image region with camera motion (push/pull/pan/shake), light effects
+(dark, glow, flash), narration (Kokoro TTS), word-chunk captions and sound effects.
+Music is synthesised here (original, royalty-free): a music-box melody over a soft pad,
+minor while tense and major when the scene turns warm.
+
+Usage: python stillshort.py spec.json out.mp4
+Needs: pillow numpy soundfile kokoro-onnx (+ model files in $KOKORO_DIR), ffmpeg
+"""
+import json, os, random, subprocess, sys, math
+import numpy as np
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+
+W, H, FPS, SR = 1080, 1920, 30, 24000
+FONT = os.environ.get("CAPTION_FONT", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+KDIR = os.environ.get("KOKORO_DIR", "/home/claude/tts")
+YELLOW, WHITE = (255, 214, 64), (255, 255, 255)
+
+_k = None
+def speak(text, voice):
+    global _k
+    if _k is None:
+        from kokoro_onnx import Kokoro
+        _k = Kokoro(os.path.join(KDIR, "kokoro-v1.0.onnx"), os.path.join(KDIR, "voices-v1.0.bin"))
+    s, sr = _k.create(text, voice=voice, speed=0.92, lang="en-gb")
+    assert sr == SR
+    return s.astype(np.float32)
+
+
+# ---------------- sound ----------------
+def env(n, a=0.005, d=0.5):
+    t = np.arange(n) / SR
+    return np.minimum(1, t / a) * np.exp(-t / d)
+
+def tone(f, secs, d=0.6, harm=(1, .35, .15)):
+    n = int(secs * SR); t = np.arange(n) / SR
+    s = sum(h * np.sin(2 * np.pi * f * (i + 1) * t) for i, h in enumerate(harm))
+    return (s * env(n, d=d)).astype(np.float32)
+
+def noise(secs):
+    return np.random.default_rng(1).standard_normal(int(secs * SR)).astype(np.float32)
+
+def lowpass(x, k=40):
+    return np.convolve(x, np.ones(k) / k, mode="same").astype(np.float32)
+
+SFX = {
+    "bell":    lambda: sum(tone(f, 1.2, .25, (1, .2)) * g for f, g in [(2093, .5), (2637, .35), (3136, .25)]),
+    "sparkle": lambda: np.concatenate([tone(f, .18, .12, (1,)) * .4 for f in (1568, 2093, 2637, 3136, 4186)]),
+    "whoosh":  lambda: lowpass(noise(.6), 12) * np.sin(np.linspace(0, np.pi, int(.6 * SR))) * .5,
+    "thump":   lambda: tone(55, .5, .18, (1, .5)) * 1.2,
+    "sting":   lambda: tone(55, 2.5, 1.2, (1, .6, .3)) * .9 + tone(116.5, 2.5, 1.0, (1, .3)) * .5,
+    "glow":    lambda: sum(tone(f, 3, 1.5, (1, .3)) * .25 for f in (523, 659, 784, 1047)),
+    "gasp":    lambda: lowpass(noise(.35), 6) * np.exp(-np.linspace(0, 4, int(.35 * SR))) * .6,
+}
+
+NOTES = {n: 440 * 2 ** (i / 12) for i, n in enumerate(["A4", "Bb4", "B4", "C5", "Db5", "D5", "Eb5", "E5", "F5", "Gb5", "G5", "Ab5"])}
+def midi(n):  # name like "A4","E5","C6"
+    base = {"C": -9, "D": -7, "E": -5, "F": -4, "G": -2, "A": 0, "B": 2}[n[0]]
+    acc = 1 if "#" in n else -1 if (len(n) > 2 and n[1] == "b") else 0
+    return 440 * 2 ** ((base + acc + 12 * (int(n[-1]) - 4)) / 12)
+
+MINOR = [["A4", "C5", "E5", "A5"], ["F4", "A4", "C5", "F5"], ["C5", "E5", "G5", "C6"], ["E4", "G#4", "B4", "E5"]]
+MAJOR = [["C5", "E5", "G5", "C6"], ["G4", "B4", "D5", "G5"], ["A4", "C5", "E5", "A5"], ["F4", "A4", "C5", "F5"]]
+
+def music(total, warm_from=None, bpm=84):
+    out = np.zeros(int(total * SR) + SR, np.float32)
+    beat = 60 / bpm / 2
+    t, i = 0.0, 0
+    while t < total:
+        prog = MAJOR if (warm_from is not None and t >= warm_from) else MINOR
+        chord = prog[(i // 8) % 4]
+        f = midi(chord[[0, 1, 2, 3, 2, 1, 3, 2][i % 8]])
+        s = tone(f, 1.4, .7, (1, .25, .08)) * .16
+        a = int(t * SR); out[a:a + len(s)] += s[:len(out) - a]
+        if i % 8 == 0:  # pad: root + fifth, low
+            r = midi(chord[0]) / 2
+            n = int(min(beat * 8, total - t) * SR)
+            tt = np.arange(n) / SR
+            pad = (np.sin(2 * np.pi * r * tt) + .5 * np.sin(2 * np.pi * r * 1.5 * tt)) * .05
+            pad *= np.minimum(1, tt / .8) * np.minimum(1, (n / SR - tt) / .8)
+            out[a:a + n] += pad.astype(np.float32)
+        t += beat; i += 1
+    return out[: int(total * SR)]
+
+
+# ---------------- picture ----------------
+_img = {}
+def load(path):
+    if path not in _img:
+        _img[path] = Image.open(path).convert("RGB")
+    return _img[path]
+
+def box_at(img, box, zoom, pan, shake, u, rng):
+    """box = [cx, cy, w] in source pixels (h follows 9:16). zoom = (start, end) scale of w."""
+    cx, cy, bw = box
+    z = zoom[0] + (zoom[1] - zoom[0]) * ease(u)
+    w = bw / z; h = w * H / W
+    cx += pan[0] * (u - .5); cy += pan[1] * (u - .5)
+    if shake:
+        cx += rng.uniform(-shake, shake); cy += rng.uniform(-shake, shake)
+    x0 = min(max(cx - w / 2, 0), img.width - w); y0 = min(max(cy - h / 2, 0), img.height - h)
+    if w > img.width or h > img.height:  # source smaller than crop: fit height
+        h = min(h, img.height); w = h * W / H; x0 = max(0, min(cx - w / 2, img.width - w)); y0 = 0
+    return (x0, y0, x0 + w, y0 + h)
+
+def ease(u):
+    return u * u * (3 - 2 * u)
+
+def font(sz):
+    return ImageFont.truetype(FONT, sz)
+
+def caption(draw, text, y, size=78, hl=()):
+    f = font(size)
+    words = text.split()
+    lines, cur = [], []
+    for w in words:
+        if draw.textlength(" ".join(cur + [w]), font=f) > W - 160 and cur:
+            lines.append(cur); cur = [w]
+        else:
+            cur.append(w)
+    lines.append(cur)
+    for li, line in enumerate(lines):
+        total = draw.textlength(" ".join(line), font=f)
+        x = (W - total) / 2
+        for w in line:
+            key = w.strip(".,!?…’'\"").lower()
+            col = YELLOW if key in hl else WHITE
+            draw.text((x, y + li * (size + 18)), w, font=f, fill=col, stroke_width=7, stroke_fill=(0, 0, 0))
+            x += draw.textlength(w + " ", font=f)
+
+def chunks(text, n=3):
+    ws = text.split()
+    out, cur = [], []
+    for w in ws:
+        cur.append(w)
+        if len(cur) >= n or w[-1] in ".,?!…":
+            out.append(" ".join(cur)); cur = []
+    if cur: out.append(" ".join(cur))
+    return out
+
+
+def render(spec, out):
+    rng = random.Random(3)
+    art = spec["art_dir"]
+    shots = spec["shots"]
+    # 1) narration audio + timings
+    for s in shots:
+        if s.get("say"):
+            s["_a"] = speak(s["say"], s.get("voice", spec.get("voice", "bf_emma")))
+            s["dur"] = max(s.get("dur", 0), len(s["_a"]) / SR + s.get("pad", .35))
+        s.setdefault("dur", 2.5)
+    total = sum(s["dur"] for s in shots)
+    # 2) audio mix
+    warm = None; t = 0
+    for s in shots:
+        if s.get("warm") and warm is None: warm = t
+        t += s["dur"]
+    voice = np.zeros(int(total * SR) + SR, np.float32); fx = np.zeros_like(voice)
+    t = 0
+    for s in shots:
+        a = int((t + .12) * SR)
+        if "_a" in s: voice[a:a + len(s["_a"])] += s["_a"]
+        for name in s.get("sfx", []):
+            nm, off = (name.split("@") + ["0"])[:2]
+            x = SFX[nm](); b = int((t + float(off)) * SR)
+            fx[b:b + len(x)] += x[:len(fx) - b] * .55
+        t += s["dur"]
+    mus = music(total + 1, warm)[: len(voice)]
+    mus = np.pad(mus, (0, len(voice) - len(mus)))
+    duck = np.convolve((np.abs(voice) > .02).astype(np.float32), np.ones(SR // 4) / (SR // 4), "same")
+    mix = voice * 1.0 + fx + mus * (1 - .55 * np.clip(duck * 3, 0, 1))
+    mix = mix[: int(total * SR)]
+    mix /= max(1e-6, np.abs(mix).max() / .9)
+    import soundfile as sf
+    wav = out + ".wav"; sf.write(wav, mix, SR)
+    # 3) video frames -> ffmpeg
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+                           "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                           "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    t0 = 0
+    for si, s in enumerate(shots):
+        img = load(os.path.join(art, s["img"]))
+        n = int(round(s["dur"] * FPS))
+        caps = chunks(s.get("cap", s.get("say", "")), s.get("words", 3)) if (s.get("cap", s.get("say"))) else []
+        for fi in range(n):
+            u = fi / max(1, n - 1); tt = t0 + fi / FPS
+            b = box_at(img, s["box"], s.get("zoom", (1, 1.08)), s.get("pan", (0, 0)), s.get("shake", 0) if fi % 2 == 0 else 0, u, rng)
+            fr = img.transform((W, H), Image.EXTENT, b, Image.BICUBIC)
+            light = s.get("light", 1.0)
+            if isinstance(light, list): light = light[0] + (light[1] - light[0]) * ease(u)
+            if light != 1.0: fr = ImageEnhance.Brightness(fr).enhance(light)
+            if s.get("tint") == "blue":
+                arr = np.asarray(fr, np.float32); arr[..., 2] *= 1.3; arr[..., 1] *= .88; arr[..., 0] *= .68; fr = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+            if s.get("flash") and fi < 6:
+                fr = Image.blend(fr, Image.new("RGB", (W, H), "white"), (6 - fi) / 7)
+            if fi < 4 and si > 0 and not s.get("flash"):  # quick dip between cuts
+                fr = ImageEnhance.Brightness(fr).enhance(.55 + .11 * fi)
+            # vignette for drama
+            d = ImageDraw.Draw(fr)
+            if caps:
+                ci = min(len(caps) - 1, int(u * len(caps) * 1.05))
+                caption(d, caps[ci], int(H * .64), s.get("size", 90), set(spec.get("hl", [])))
+            if tt < spec.get("hook_secs", 2.4) and spec.get("hook"):
+                f = font(58); txt = spec["hook"]
+                lines = []
+                cur = ""
+                for w in txt.split():
+                    if d.textlength((cur + " " + w).strip(), font=f) > W - 180: lines.append(cur); cur = w
+                    else: cur = (cur + " " + w).strip()
+                lines.append(cur)
+                bh = len(lines) * 74 + 50
+                d.rounded_rectangle((60, 170, W - 60, 170 + bh), 28, fill=(15, 20, 45))
+                for li, l in enumerate(lines):
+                    d.text(((W - d.textlength(l, font=f)) / 2, 195 + li * 74), l, font=f, fill=WHITE)
+            if s.get("card"):
+                k = min(1, fi / 8)
+                for li, (txt, sz, col) in enumerate(s["card"]):
+                    f = font(sz); y = int(H * .16) + li * (sz + 60)
+                    d.text(((W - d.textlength(txt, font=f)) / 2, y), txt, font=f, fill=tuple(int(c * k) for c in col) if k < 1 else tuple(col), stroke_width=6, stroke_fill=(0, 0, 0))
+            ff.stdin.write(fr.tobytes())
+        t0 += s["dur"]
+    ff.stdin.close(); ff.wait(); os.remove(wav)
+    print("wrote", out, round(total, 1), "s")
+
+
+if __name__ == "__main__":
+    render(json.load(open(sys.argv[1])), sys.argv[2])

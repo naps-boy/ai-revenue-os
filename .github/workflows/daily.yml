@@ -1,52 +1,56 @@
-# Daily content run (all free):
-#  1. 02:10 UTC  build tomorrow's jobs.json from the content plan and push it to Kaggle as a dataset
-#  2.            start the Kaggle GPU notebook (pipeline/kaggle/generate.py) and wait for it
-#  3.            download raw clips, assemble final videos on this runner (CPU), upload as artifact + release
-#  4. post.yml posts each video at its time slot.
+# Daily content (all free). 15:00 UTC: make TOMORROW's videos so they're ready before the first slot.
+#  1. pick the day's videos from content/*.json
+#  2. Kaggle GPU (P100) draws one scene image per shot (Animagine XL)
+#  3. this runner turns them into finished shorts (Kokoro voice, captions, sfx, own music)
+#  4. saves them as release videos-<date>; post.yml posts them at the five slots
 name: daily-content
 on:
   schedule:
-    - cron: "10 2 * * *"
+    - cron: "0 15 * * *"
   workflow_dispatch:
     inputs:
-      date:
-        description: "Content date (YYYY-MM-DD). Empty = tomorrow (UTC)."
-        required: false
-
+      date: { description: "Content date (YYYY-MM-DD). Empty = tomorrow (UTC).", required: false }
 permissions:
   contents: write
-
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 240
     env:
       KAGGLE_USERNAME: mehnapoelionfuh
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      KOKORO_DIR: ${{ github.workspace }}/tts
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - name: Install tools
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu-core
-          pip install -q 'kaggle>=1.8' six kokoro soundfile numpy requests
-      - name: Build jobs for the date
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q "kaggle>=1.8" six kokoro-onnx soundfile numpy pillow
+          mkdir -p tts && cd tts
+          curl -sSL -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          curl -sSL -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+      - name: Pick the day's videos
         run: |
           D="${{ github.event.inputs.date }}"; [ -z "$D" ] && D=$(date -u -d tomorrow +%F)
           echo "DATE=$D" >> $GITHUB_ENV
           python pipeline/make_jobs.py "$D" > jobs.json
-          python -c "import json;print(len(json.load(open('jobs.json'))),'videos for',\"$D\")"
-      - name: Push jobs dataset to Kaggle
+          python pipeline/dayart.py prepare jobs.json kday
+      - name: Draw scene art on Kaggle (GPU) and download it
         run: |
-          mkdir -p kjobs && cp jobs.json kjobs/
-          python pipeline/kaggle_push.py dataset kjobs "$KAGGLE_USERNAME/hollyhop-jobs"
-      - name: Run GPU notebook on Kaggle and wait
-        run: python pipeline/kaggle_push.py run pipeline/kaggle "$KAGGLE_USERNAME/hollyhop-generate" --wait --out raw
-      - name: Assemble final videos
-        run: python pipeline/assemble.py jobs.json raw/out dist
-      - name: Save videos as a release (TikTok copies are downloaded from here by hand)
+          kaggle kernels push -p kday
+          for i in $(seq 1 150); do
+            sleep 60
+            S=$(kaggle kernels status $KAGGLE_USERNAME/hollyhop-day 2>&1 || true); echo "$S"
+            echo "$S" | grep -qi complete && break
+            echo "$S" | grep -qiE "error|cancel" && { kaggle kernels output $KAGGLE_USERNAME/hollyhop-day -p raw || true; exit 1; }
+          done
+          mkdir -p raw && kaggle kernels output $KAGGLE_USERNAME/hollyhop-day -p raw
+          ls raw/day | head -40
+      - name: Make the videos
+        run: python pipeline/dayart.py render jobs.json raw/day dist
+      - name: Save as release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: videos-${{ env.DATE }}

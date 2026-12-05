@@ -4,47 +4,41 @@
     "date": "2026-12-06",
     "slot": 1,
     "format": "Tiny Stories",
-    "title": "Ep 1: The Star That Wouldn't Shine",
-    "hook": "The star went dark… tonight of all nights.",
+    "title": "Ep 2: The Mitten Thief",
+    "hook": "Someone stole Mira's mitten… and left a clue.",
     "shots": [
       {
         "type": "V",
-        "prompt": "close-up of a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens gasping, looking up, her face lit only by blue snow light, worried, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "close-up of a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens holding up one bare cold hand in the snow, shocked expression, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Tonight was the tree lighting. And the star… had gone dark."
+        "narration": "Mira's favourite mitten was gone. In its place… another tiny brass key."
+      },
+      {
+        "type": "V",
+        "prompt": "a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon sniffing fresh footprints in the snow at dusk, nose down, footprints lead into darkness, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
+        "narration": "Bramble found footprints. Big ones. Leading toward the woods."
+      },
+      {
+        "type": "V",
+        "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens and a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon creeping behind a snowy hedge, peeking out nervously, lantern glow, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
+        "narration": "They followed… slowly… quietly…"
+      },
+      {
+        "type": "V",
+        "prompt": "reveal of a smiling snowman in the village square wearing a green mitten as a nose, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens bursting into laughter, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
+        "narration": "The thief? A snowman. Wearing her mitten as a nose."
       },
       {
         "type": "I",
-        "prompt": "a whole snowy village crowd in the square looking up at a giant fir tree with a dark star on top, lanterns low, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "two tiny brass keys side by side in a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens's palm, glowing softly, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "The whole village was waiting. If it stayed dark, no lighting this year."
-      },
-      {
-        "type": "V",
-        "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens climbing a tall wooden ladder against a giant fir tree, the ladder wobbling, a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon holding the bottom with wide frightened eyes, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
-        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Mira climbed. The ladder shook. Bramble couldn't look."
-      },
-      {
-        "type": "V",
-        "prompt": "close-up of a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens's mitten finding a tiny glowing brass key tied to the star with red ribbon, snow drifting, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
-        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Then she found something tied to the star… a tiny brass key. But who put it there?"
-      },
-      {
-        "type": "V",
-        "prompt": "a golden star on top of a fir tree bursting into warm light over a snowy village, crowd cheering below, lanterns flicker on, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
-        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "One turn… and Hollyhop glowed."
-      },
-      {
-        "type": "I",
-        "prompt": "a dark window high in the village clock tower at night, a faint silhouette watching, snow falling, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
-        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "But someone was watching… from the clock tower."
+        "narration": "But that's two keys now. Two. Who is leaving them?"
       }
     ],
-    "caption": "Episode 1 ✨ Who left the key? Follow so you don't miss Episode 2.\n\nFree Christmas activity pack for your family — link in bio.",
+    "caption": "Episode 2 🧤 Two keys… what do they open? Episode 3 tomorrow.\n\nFree Christmas activity pack for your family — link in bio.",
     "hashtags": [
       "#christmas",
       "#cozychristmas",
@@ -203,41 +197,41 @@
     "date": "2026-12-07",
     "slot": 1,
     "format": "Tiny Stories",
-    "title": "Ep 2: The Mitten Thief",
-    "hook": "Someone stole Mira's mitten… and left a clue.",
+    "title": "Ep 3: The Cake Disaster",
+    "hook": "The village cake is RUINED. 3 hours to fix it.",
     "shots": [
       {
         "type": "V",
-        "prompt": "close-up of a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens holding up one bare cold hand in the snow, shocked expression, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "close-up of a beautiful Christmas cake crashing to the bakery floor, flour exploding into the air, a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon frozen in shock, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Mira's favourite mitten was gone. In its place… another tiny brass key."
+        "narration": "The village Christmas cake. On the floor. And Bramble… was holding the plate."
       },
       {
         "type": "V",
-        "prompt": "a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon sniffing fresh footprints in the snow at dusk, nose down, footprints lead into darkness, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "the baker clutching his head in a cozy bakery, clock on the wall showing three hours to the party, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Bramble found footprints. Big ones. Leading toward the woods."
+        "narration": "The party was in three hours. No cake, no party."
       },
       {
         "type": "V",
-        "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens and a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon creeping behind a snowy hedge, peeking out nervously, lantern glow, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens and a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon covered in flour mixing batter at speed, flour flying, determined faces, clock ticking, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "They followed… slowly… quietly…"
+        "narration": "So Mira made a plan. Fast."
       },
       {
         "type": "V",
-        "prompt": "reveal of a smiling snowman in the village square wearing a green mitten as a nose, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens bursting into laughter, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon pulling a tiny brass key out of the cake batter with his teeth, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens staring, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "The thief? A snowman. Wearing her mitten as a nose."
+        "narration": "Then — another key. Baked inside the old cake."
       },
       {
-        "type": "I",
-        "prompt": "two tiny brass keys side by side in a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens's palm, glowing softly, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "type": "V",
+        "prompt": "villagers cheering at a lopsided but beautiful Christmas cake in the bakery window, warm light, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "But that's two keys now. Two. Who is leaving them?"
+        "narration": "The new cake was lopsided. Everyone said it was the best ever. But three keys… and three locks somewhere."
       }
     ],
-    "caption": "Episode 2 🧤 Two keys… what do they open? Episode 3 tomorrow.\n\nFree Christmas activity pack for your family — link in bio.",
+    "caption": "Episode 3 🎂 Three keys. Where are the locks? 👀\n\nFree Christmas activity pack for your family — link in bio.",
     "hashtags": [
       "#christmas",
       "#cozychristmas",
@@ -389,41 +383,41 @@
     "date": "2026-12-08",
     "slot": 1,
     "format": "Tiny Stories",
-    "title": "Ep 3: The Cake Disaster",
-    "hook": "The village cake is RUINED. 3 hours to fix it.",
+    "title": "Ep 4: The Silent Song",
+    "hook": "Nobody could hear her… until THIS.",
     "shots": [
       {
         "type": "V",
-        "prompt": "close-up of a beautiful Christmas cake crashing to the bakery floor, flour exploding into the air, a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon frozen in shock, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "close-up of a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens singing alone in a busy snowy square, villagers rushing past without looking, her voice small, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "The village Christmas cake. On the floor. And Bramble… was holding the plate."
+        "narration": "Mira sang for the village. Nobody stopped. Nobody heard."
+      },
+      {
+        "type": "I",
+        "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens sitting alone on a snowy bench, head down, paper songbook in her lap, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
+        "narration": "She almost gave up."
       },
       {
         "type": "V",
-        "prompt": "the baker clutching his head in a cozy bakery, clock on the wall showing three hours to the party, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear kneeling beside a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens holding out a small brass horn-shaped gadget with a keyhole, warm lantern light, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "The party was in three hours. No cake, no party."
+        "narration": "Grandpa Otto brought something. It had a keyhole."
       },
       {
         "type": "V",
-        "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens and a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon covered in flour mixing batter at speed, flour flying, determined faces, clock ticking, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens turning one of her tiny brass keys in the gadget, golden musical notes bursting up into the snowy air, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "So Mira made a plan. Fast."
+        "narration": "One of her keys fit."
       },
       {
         "type": "V",
-        "prompt": "a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon pulling a tiny brass key out of the cake batter with his teeth, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens staring, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "villagers stopping and gathering around a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens in the square holding lanterns, faces lit gold, smiling, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Then — another key. Baked inside the old cake."
-      },
-      {
-        "type": "V",
-        "prompt": "villagers cheering at a lopsided but beautiful Christmas cake in the bakery window, warm light, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
-        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "The new cake was lopsided. Everyone said it was the best ever. But three keys… and three locks somewhere."
+        "narration": "And the whole village stopped to listen. One key used. Two to go."
       }
     ],
-    "caption": "Episode 3 🎂 Three keys. Where are the locks? 👀\n\nFree Christmas activity pack for your family — link in bio.",
+    "caption": "Episode 4 🎶 One lock found. Where are the other two?\n\nFree Christmas activity pack for your family — link in bio.",
     "hashtags": [
       "#christmas",
       "#cozychristmas",
@@ -576,41 +570,41 @@
     "date": "2026-12-09",
     "slot": 1,
     "format": "Tiny Stories",
-    "title": "Ep 4: The Silent Song",
-    "hook": "Nobody could hear her… until THIS.",
+    "title": "Ep 5: The Clock Stopped",
+    "hook": "The clock stopped. Christmas Eve is in danger.",
     "shots": [
       {
         "type": "V",
-        "prompt": "close-up of a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens singing alone in a busy snowy square, villagers rushing past without looking, her voice small, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "close-up of the giant village clock hands frozen, snow on the clock face, ominous quiet, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Mira sang for the village. Nobody stopped. Nobody heard."
+        "narration": "The village clock stopped. If it doesn't ring, Christmas Eve can't begin."
+      },
+      {
+        "type": "V",
+        "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear and a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens running up a spiral staircase inside a clock tower, brass gears looming, lantern swinging, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
+        "narration": "Only one clockmaker could fix it. And he needed help."
+      },
+      {
+        "type": "V",
+        "prompt": "a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon squeezing between two huge brass gears, pulling out a stash of pinecones, gears creaking, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
+        "narration": "The culprit? Bramble's secret snack stash. Jammed in the gears."
+      },
+      {
+        "type": "V",
+        "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens discovering a small brass door inside the clock tower with a keyhole, holding up a brass key, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
+        "narration": "But behind the gears… a tiny locked door."
       },
       {
         "type": "I",
-        "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens sitting alone on a snowy bench, head down, paper songbook in her lap, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens's hand turning a brass key in a tiny door, light spilling out, door just beginning to open, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "She almost gave up."
-      },
-      {
-        "type": "V",
-        "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear kneeling beside a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens holding out a small brass horn-shaped gadget with a keyhole, warm lantern light, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
-        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Grandpa Otto brought something. It had a keyhole."
-      },
-      {
-        "type": "V",
-        "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens turning one of her tiny brass keys in the gadget, golden musical notes bursting up into the snowy air, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
-        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "One of her keys fit."
-      },
-      {
-        "type": "V",
-        "prompt": "villagers stopping and gathering around a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens in the square holding lanterns, faces lit gold, smiling, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
-        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "And the whole village stopped to listen. One key used. Two to go."
+        "narration": "The second key fit. The door opened… just a crack."
       }
     ],
-    "caption": "Episode 4 🎶 One lock found. Where are the other two?\n\nFree Christmas activity pack for your family — link in bio.",
+    "caption": "Episode 5 🕰️ What's behind the door? Episode 6 tomorrow.\n\nFree Christmas activity pack for your family — link in bio.",
     "hashtags": [
       "#christmas",
       "#cozychristmas",
@@ -762,41 +756,41 @@
     "date": "2026-12-10",
     "slot": 1,
     "format": "Tiny Stories",
-    "title": "Ep 5: The Clock Stopped",
-    "hook": "The clock stopped. Christmas Eve is in danger.",
+    "title": "Ep 6: The Letter With No Name",
+    "hook": "A letter… with no address. Just one word.",
     "shots": [
       {
         "type": "V",
-        "prompt": "close-up of the giant village clock hands frozen, snow on the clock face, ominous quiet, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "close-up of an envelope half-buried in snow with one handwritten word: Please, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens picking it up, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "The village clock stopped. If it doesn't ring, Christmas Eve can't begin."
+        "narration": "Behind the little door was a letter. No name. Just one word: 'Please.'"
       },
       {
         "type": "V",
-        "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear and a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens running up a spiral staircase inside a clock tower, brass gears looming, lantern swinging, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens and a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon going door to door in a snowy street at dusk, doors closing on them one by one, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Only one clockmaker could fix it. And he needed help."
-      },
-      {
-        "type": "V",
-        "prompt": "a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon squeezing between two huge brass gears, pulling out a stash of pinecones, gears creaking, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
-        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "The culprit? Bramble's secret snack stash. Jammed in the gears."
-      },
-      {
-        "type": "V",
-        "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens discovering a small brass door inside the clock tower with a keyhole, holding up a brass key, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
-        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "But behind the gears… a tiny locked door."
+        "narration": "They knocked on every door. No one knew it."
       },
       {
         "type": "I",
-        "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens's hand turning a brass key in a tiny door, light spilling out, door just beginning to open, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "a small dark cottage at the end of the street with one candle in the window, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "The second key fit. The door opened… just a crack."
+        "narration": "Every door… but one."
+      },
+      {
+        "type": "V",
+        "prompt": "an old woman opening her door, reading the letter, tears of joy, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens and a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon on the snowy step, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
+        "narration": "It was from Mrs. Penn's grandson. He was coming home for Christmas."
+      },
+      {
+        "type": "V",
+        "prompt": "close-up of a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens holding the last tiny brass key, looking up at the clock shop's round green door, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
+        "narration": "One key left. And Mira knew exactly where it fit."
       }
     ],
-    "caption": "Episode 5 🕰️ What's behind the door? Episode 6 tomorrow.\n\nFree Christmas activity pack for your family — link in bio.",
+    "caption": "Episode 6 ✉️ The last key… tomorrow is the finale.\n\nFree Christmas activity pack for your family — link in bio.",
     "hashtags": [
       "#christmas",
       "#cozychristmas",
@@ -804,7 +798,8 @@
       "#familychristmas",
       "#hollyhopvillage",
       "#christmasstory",
-      "#shortdrama"
+      "#shortdrama",
+      "#wholesome"
     ],
     "cta": "free",
     "ai_label": true,
@@ -954,41 +949,41 @@
     "date": "2026-12-11",
     "slot": 1,
     "format": "Tiny Stories",
-    "title": "Ep 6: The Letter With No Name",
-    "hook": "A letter… with no address. Just one word.",
+    "title": "Ep 7 FINALE: The Last Key",
+    "hook": "The last key opens… THIS.",
     "shots": [
       {
         "type": "V",
-        "prompt": "close-up of an envelope half-buried in snow with one handwritten word: Please, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens picking it up, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "close-up of a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens's hand turning a tiny brass key in the round green door of a clock shop at night, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Behind the little door was a letter. No name. Just one word: 'Please.'"
+        "narration": "The last key. Grandpa Otto's own door."
       },
       {
         "type": "V",
-        "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens and a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon going door to door in a snowy street at dusk, doors closing on them one by one, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "the green door swinging open, warm golden light pouring onto the snow, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens and a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon gasping, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "They knocked on every door. No one knew it."
+        "narration": "Inside…"
+      },
+      {
+        "type": "V",
+        "prompt": "a cozy workshop filled with handmade paper stars, salt-dough ornaments and a tiny crooked Christmas tree glowing, a tall thin grandfather with a white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear smiling, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
+        "narration": "Every craft. Every game. A whole Christmas, made by hand."
+      },
+      {
+        "type": "V",
+        "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear kneeling and hugging a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens while a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon jumps into the tiny tree, ornaments jingling, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
+        "narration": "'The keys were mine,' said Grandpa. 'I wanted you to find Christmas yourself.'"
       },
       {
         "type": "I",
-        "prompt": "a small dark cottage at the end of the street with one candle in the window, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "the whole village through the clock shop window, warm and glowing, snow falling, three silhouettes waving, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Every door… but one."
-      },
-      {
-        "type": "V",
-        "prompt": "an old woman opening her door, reading the letter, tears of joy, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens and a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon on the snowy step, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
-        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "It was from Mrs. Penn's grandson. He was coming home for Christmas."
-      },
-      {
-        "type": "V",
-        "prompt": "close-up of a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens holding the last tiny brass key, looking up at the clock shop's round green door, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
-        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "One key left. And Mira knew exactly where it fit."
+        "narration": "And next week… a new mystery comes to Hollyhop."
       }
     ],
-    "caption": "Episode 6 ✉️ The last key… tomorrow is the finale.\n\nFree Christmas activity pack for your family — link in bio.",
+    "caption": "FINALE 🎄 Grandpa's whole Christmas workshop is in our shop — link in bio.\n\nThe full Hollyhop Christmas pack is in our shop — link in bio.",
     "hashtags": [
       "#christmas",
       "#cozychristmas",
@@ -999,7 +994,7 @@
       "#shortdrama",
       "#wholesome"
     ],
-    "cta": "free",
+    "cta": "shop",
     "ai_label": true,
     "made_for_kids": false
   },
@@ -1140,41 +1135,35 @@
     "date": "2026-12-12",
     "slot": 1,
     "format": "Tiny Stories",
-    "title": "Ep 7 FINALE: The Last Key",
-    "hook": "The last key opens… THIS.",
+    "title": "Hollyhop Mystery Recap: The 7 Keys",
+    "hook": "7 keys. 7 days. Did you spot them all? 🗝️",
     "shots": [
       {
-        "type": "V",
-        "prompt": "close-up of a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens's hand turning a tiny brass key in the round green door of a clock shop at night, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "type": "I",
+        "prompt": "seven tiny glowing brass keys laid out in a row on a snowy wooden windowsill, warm lantern light, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "The last key. Grandpa Otto's own door."
-      },
-      {
-        "type": "V",
-        "prompt": "the green door swinging open, warm golden light pouring onto the snow, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens and a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon gasping, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
-        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Inside…"
-      },
-      {
-        "type": "V",
-        "prompt": "a cozy workshop filled with handmade paper stars, salt-dough ornaments and a tiny crooked Christmas tree glowing, a tall thin grandfather with a white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear smiling, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
-        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "Every craft. Every game. A whole Christmas, made by hand."
-      },
-      {
-        "type": "V",
-        "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear kneeling and hugging a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens while a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon jumps into the tiny tree, ornaments jingling, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
-        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "'The keys were mine,' said Grandpa. 'I wanted you to find Christmas yourself.'"
+        "narration": "Seven days. Seven tiny brass keys."
       },
       {
         "type": "I",
-        "prompt": "the whole village through the clock shop window, warm and glowing, snow falling, three silhouettes waving, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens and a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, a small bell on a ribbon looking up at the round green door of a clock shop at night, snow falling, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
         "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
-        "narration": "And next week… a new mystery comes to Hollyhop."
+        "narration": "A star, a mitten, a cake, a song, a clock, a letter… and a door."
+      },
+      {
+        "type": "I",
+        "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear smiling warmly in his clock workshop full of handmade paper stars and ornaments, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
+        "narration": "Grandpa Otto hid them all, so Mira would find Christmas herself."
+      },
+      {
+        "type": "I",
+        "prompt": "the snowy village at night from above, warm windows, a single new mysterious light glowing in the woods, cozy 2D anime illustration style, soft painterly shading, warm golden window light, blue evening snow, gentle film grain, wholesome storybook feel, vertical 9:16",
+        "negative": "blurry, distorted, deformed hands, extra fingers, low quality, text, watermark, logo, scary, horror",
+        "narration": "But tonight… a new light appeared in the woods."
       }
     ],
-    "caption": "FINALE 🎄 Grandpa's whole Christmas workshop is in our shop — link in bio.\n\nThe full Hollyhop Christmas pack is in our shop — link in bio.",
+    "caption": "Recap 🗝️ Which key was your favourite? New mystery starts tomorrow.\n\nThe full Hollyhop Christmas pack is in our shop — link in bio.",
     "hashtags": [
       "#christmas",
       "#cozychristmas",
@@ -1182,8 +1171,7 @@
       "#familychristmas",
       "#hollyhopvillage",
       "#christmasstory",
-      "#shortdrama",
-      "#wholesome"
+      "#shortdrama"
     ],
     "cta": "shop",
     "ai_label": true,

@@ -240,8 +240,15 @@ _DRAMA_STORIES = {
    ("I", "the whole village through the clock shop window, warm and glowing, snow falling, three silhouettes waving", "And next week… a new mystery comes to Hollyhop.")],
   "FINALE 🎄 Grandpa's whole Christmas workshop is in our shop — link in bio.", ["#christmasstory", "#shortdrama", "#wholesome"], "shop"),
 }
-for _i, _v in _DRAMA_STORIES.items():
-    V[_i] = _v
+# Ep 1 was posted on launch day (Dec 5), so the week starts at Ep 2: Ep N+1 moves into Ep N's slot.
+for _i in (0, 5, 10, 15, 20, 25):
+    V[_i] = _DRAMA_STORIES[_i + 5]
+V[30] = ("Tiny Stories", "Hollyhop Mystery Recap: The 7 Keys", "7 keys. 7 days. Did you spot them all? 🗝️",
+  [("I", "seven tiny glowing brass keys laid out in a row on a snowy wooden windowsill, warm lantern light", "Seven days. Seven tiny brass keys."),
+   ("I", "{M} and {B} looking up at the round green door of a clock shop at night, snow falling", "A star, a mitten, a cake, a song, a clock, a letter… and a door."),
+   ("I", "{O} smiling warmly in his clock workshop full of handmade paper stars and ornaments", "Grandpa Otto hid them all, so Mira would find Christmas herself."),
+   ("I", "the snowy village at night from above, warm windows, a single new mysterious light glowing in the woods", "But tonight… a new light appeared in the woods.")],
+  "Recap 🗝️ Which key was your favourite? New mystery starts tomorrow.", ["#christmasstory", "#shortdrama"], "shop")
 
 # Drama hooks for the other formats (curiosity in the first 1.5 s)
 _HOOKS = {

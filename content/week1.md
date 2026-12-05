@@ -1,18 +1,17 @@
 # Hollyhop Village — Week 1 (35 videos)
 
-AI video clips needed: 72 (≈10/day). Still images: 15.
+AI video clips needed: 68 (≈10/day). Still images: 17.
 
 ## A-W1-01 · 2026-12-06 · slot 1 · Tiny Stories
-**Ep 1: The Star That Wouldn't Shine** — hook: *The star went dark… tonight of all nights.*
+**Ep 2: The Mitten Thief** — hook: *Someone stole Mira's mitten… and left a clue.*
 
-1. [video] Tonight was the tree lighting. And the star… had gone dark.
-2. [image] The whole village was waiting. If it stayed dark, no lighting this year.
-3. [video] Mira climbed. The ladder shook. Bramble couldn't look.
-4. [video] Then she found something tied to the star… a tiny brass key. But who put it there?
-5. [video] One turn… and Hollyhop glowed.
-6. [image] But someone was watching… from the clock tower.
+1. [video] Mira's favourite mitten was gone. In its place… another tiny brass key.
+2. [video] Bramble found footprints. Big ones. Leading toward the woods.
+3. [video] They followed… slowly… quietly…
+4. [video] The thief? A snowman. Wearing her mitten as a nose.
+5. [image] But that's two keys now. Two. Who is leaving them?
 
-Caption: Episode 1 ✨ Who left the key? Follow so you don't miss Episode 2.
+Caption: Episode 2 🧤 Two keys… what do they open? Episode 3 tomorrow.
 
 Free Christmas activity pack for your family — link in bio.
 
@@ -67,15 +66,15 @@ Free Christmas activity pack for your family — link in bio.
 Hashtags: #christmas #cozychristmas #christmasanimation #familychristmas #hollyhopvillage #christmasriddles #familygames
 
 ## A-W1-06 · 2026-12-07 · slot 1 · Tiny Stories
-**Ep 2: The Mitten Thief** — hook: *Someone stole Mira's mitten… and left a clue.*
+**Ep 3: The Cake Disaster** — hook: *The village cake is RUINED. 3 hours to fix it.*
 
-1. [video] Mira's favourite mitten was gone. In its place… another tiny brass key.
-2. [video] Bramble found footprints. Big ones. Leading toward the woods.
-3. [video] They followed… slowly… quietly…
-4. [video] The thief? A snowman. Wearing her mitten as a nose.
-5. [image] But that's two keys now. Two. Who is leaving them?
+1. [video] The village Christmas cake. On the floor. And Bramble… was holding the plate.
+2. [video] The party was in three hours. No cake, no party.
+3. [video] So Mira made a plan. Fast.
+4. [video] Then — another key. Baked inside the old cake.
+5. [video] The new cake was lopsided. Everyone said it was the best ever. But three keys… and three locks somewhere.
 
-Caption: Episode 2 🧤 Two keys… what do they open? Episode 3 tomorrow.
+Caption: Episode 3 🎂 Three keys. Where are the locks? 👀
 
 Free Christmas activity pack for your family — link in bio.
 
@@ -129,15 +128,15 @@ Free Christmas activity pack for your family — link in bio.
 Hashtags: #christmas #cozychristmas #christmasanimation #familychristmas #hollyhopvillage #drawingchallenge #kidsactivities
 
 ## A-W1-11 · 2026-12-08 · slot 1 · Tiny Stories
-**Ep 3: The Cake Disaster** — hook: *The village cake is RUINED. 3 hours to fix it.*
+**Ep 4: The Silent Song** — hook: *Nobody could hear her… until THIS.*
 
-1. [video] The village Christmas cake. On the floor. And Bramble… was holding the plate.
-2. [video] The party was in three hours. No cake, no party.
-3. [video] So Mira made a plan. Fast.
-4. [video] Then — another key. Baked inside the old cake.
-5. [video] The new cake was lopsided. Everyone said it was the best ever. But three keys… and three locks somewhere.
+1. [video] Mira sang for the village. Nobody stopped. Nobody heard.
+2. [image] She almost gave up.
+3. [video] Grandpa Otto brought something. It had a keyhole.
+4. [video] One of her keys fit.
+5. [video] And the whole village stopped to listen. One key used. Two to go.
 
-Caption: Episode 3 🎂 Three keys. Where are the locks? 👀
+Caption: Episode 4 🎶 One lock found. Where are the other two?
 
 Free Christmas activity pack for your family — link in bio.
 
@@ -191,15 +190,15 @@ Free Christmas activity pack for your family — link in bio.
 Hashtags: #christmas #cozychristmas #christmasanimation #familychristmas #hollyhopvillage #wouldyourather #familygames
 
 ## A-W1-16 · 2026-12-09 · slot 1 · Tiny Stories
-**Ep 4: The Silent Song** — hook: *Nobody could hear her… until THIS.*
+**Ep 5: The Clock Stopped** — hook: *The clock stopped. Christmas Eve is in danger.*
 
-1. [video] Mira sang for the village. Nobody stopped. Nobody heard.
-2. [image] She almost gave up.
-3. [video] Grandpa Otto brought something. It had a keyhole.
-4. [video] One of her keys fit.
-5. [video] And the whole village stopped to listen. One key used. Two to go.
+1. [video] The village clock stopped. If it doesn't ring, Christmas Eve can't begin.
+2. [video] Only one clockmaker could fix it. And he needed help.
+3. [video] The culprit? Bramble's secret snack stash. Jammed in the gears.
+4. [video] But behind the gears… a tiny locked door.
+5. [image] The second key fit. The door opened… just a crack.
 
-Caption: Episode 4 🎶 One lock found. Where are the other two?
+Caption: Episode 5 🕰️ What's behind the door? Episode 6 tomorrow.
 
 Free Christmas activity pack for your family — link in bio.
 
@@ -253,19 +252,19 @@ Free Christmas activity pack for your family — link in bio.
 Hashtags: #christmas #cozychristmas #christmasanimation #familychristmas #hollyhopvillage #spotthedifference #familygames
 
 ## A-W1-21 · 2026-12-10 · slot 1 · Tiny Stories
-**Ep 5: The Clock Stopped** — hook: *The clock stopped. Christmas Eve is in danger.*
+**Ep 6: The Letter With No Name** — hook: *A letter… with no address. Just one word.*
 
-1. [video] The village clock stopped. If it doesn't ring, Christmas Eve can't begin.
-2. [video] Only one clockmaker could fix it. And he needed help.
-3. [video] The culprit? Bramble's secret snack stash. Jammed in the gears.
-4. [video] But behind the gears… a tiny locked door.
-5. [image] The second key fit. The door opened… just a crack.
+1. [video] Behind the little door was a letter. No name. Just one word: 'Please.'
+2. [video] They knocked on every door. No one knew it.
+3. [image] Every door… but one.
+4. [video] It was from Mrs. Penn's grandson. He was coming home for Christmas.
+5. [video] One key left. And Mira knew exactly where it fit.
 
-Caption: Episode 5 🕰️ What's behind the door? Episode 6 tomorrow.
+Caption: Episode 6 ✉️ The last key… tomorrow is the finale.
 
 Free Christmas activity pack for your family — link in bio.
 
-Hashtags: #christmas #cozychristmas #christmasanimation #familychristmas #hollyhopvillage #christmasstory #shortdrama
+Hashtags: #christmas #cozychristmas #christmasanimation #familychristmas #hollyhopvillage #christmasstory #shortdrama #wholesome
 
 ## A-W1-22 · 2026-12-10 · slot 2 · Bramble vs.
 **Bramble vs. the Mirror** — hook: *Who is THAT in the bauble?! 🦊*
@@ -316,17 +315,17 @@ Free Christmas activity pack for your family — link in bio.
 Hashtags: #christmas #cozychristmas #christmasanimation #familychristmas #hollyhopvillage #emojiquiz #familygames
 
 ## A-W1-26 · 2026-12-11 · slot 1 · Tiny Stories
-**Ep 6: The Letter With No Name** — hook: *A letter… with no address. Just one word.*
+**Ep 7 FINALE: The Last Key** — hook: *The last key opens… THIS.*
 
-1. [video] Behind the little door was a letter. No name. Just one word: 'Please.'
-2. [video] They knocked on every door. No one knew it.
-3. [image] Every door… but one.
-4. [video] It was from Mrs. Penn's grandson. He was coming home for Christmas.
-5. [video] One key left. And Mira knew exactly where it fit.
+1. [video] The last key. Grandpa Otto's own door.
+2. [video] Inside…
+3. [video] Every craft. Every game. A whole Christmas, made by hand.
+4. [video] 'The keys were mine,' said Grandpa. 'I wanted you to find Christmas yourself.'
+5. [image] And next week… a new mystery comes to Hollyhop.
 
-Caption: Episode 6 ✉️ The last key… tomorrow is the finale.
+Caption: FINALE 🎄 Grandpa's whole Christmas workshop is in our shop — link in bio.
 
-Free Christmas activity pack for your family — link in bio.
+The full Hollyhop Christmas pack is in our shop — link in bio.
 
 Hashtags: #christmas #cozychristmas #christmasanimation #familychristmas #hollyhopvillage #christmasstory #shortdrama #wholesome
 
@@ -378,19 +377,18 @@ Free Christmas activity pack for your family — link in bio.
 Hashtags: #christmas #cozychristmas #christmasanimation #familychristmas #hollyhopvillage #charades #familygames
 
 ## A-W1-31 · 2026-12-12 · slot 1 · Tiny Stories
-**Ep 7 FINALE: The Last Key** — hook: *The last key opens… THIS.*
+**Hollyhop Mystery Recap: The 7 Keys** — hook: *7 keys. 7 days. Did you spot them all? 🗝️*
 
-1. [video] The last key. Grandpa Otto's own door.
-2. [video] Inside…
-3. [video] Every craft. Every game. A whole Christmas, made by hand.
-4. [video] 'The keys were mine,' said Grandpa. 'I wanted you to find Christmas yourself.'
-5. [image] And next week… a new mystery comes to Hollyhop.
+1. [image] Seven days. Seven tiny brass keys.
+2. [image] A star, a mitten, a cake, a song, a clock, a letter… and a door.
+3. [image] Grandpa Otto hid them all, so Mira would find Christmas herself.
+4. [image] But tonight… a new light appeared in the woods.
 
-Caption: FINALE 🎄 Grandpa's whole Christmas workshop is in our shop — link in bio.
+Caption: Recap 🗝️ Which key was your favourite? New mystery starts tomorrow.
 
 The full Hollyhop Christmas pack is in our shop — link in bio.
 
-Hashtags: #christmas #cozychristmas #christmasanimation #familychristmas #hollyhopvillage #christmasstory #shortdrama #wholesome
+Hashtags: #christmas #cozychristmas #christmasanimation #familychristmas #hollyhopvillage #christmasstory #shortdrama
 
 ## A-W1-32 · 2026-12-12 · slot 2 · Bramble vs.
 **Bramble vs. the Tape** — hook: *This is why we can't wrap gifts 😂*
