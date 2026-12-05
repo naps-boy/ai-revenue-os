@@ -1,0 +1,21 @@
+# Judges the generated songs: transcribes the vocals and measures how much of the real lyrics is heard clearly.
+name: judge-songs
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          pip install -q faster-whisper
+          mkdir -p s && gh release download celebrate-songs -p "*.wav" -D s
+          python pipeline/judge_songs.py s
+          cat s/judge.json
