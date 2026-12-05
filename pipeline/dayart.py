@@ -26,7 +26,45 @@ for name, prompt, seed in JOBS:
     img = pipe(f"{prompt}, {QUAL}", negative_prompt=NEG, width=768, height=1344,
                num_inference_steps=26, guidance_scale=5.0, generator=g).images[0]
     img.save(f"{OUT}/{name}.png"); print("saved", name, round(time.time() - t0), "s", flush=True)
-print("done", round((time.time() - t0) / 60, 1), "min")
+print("art done", round((time.time() - t0) / 60, 1), "min", flush=True)
+
+# ---------- motion: animate the key shots with LTX-Video image-to-video ----------
+import gc
+del pipe, vae; gc.collect(); torch.cuda.empty_cache()
+try:
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "imageio", "imageio-ffmpeg", "sentencepiece"], check=False)
+    from PIL import Image
+    from diffusers import LTXImageToVideoPipeline
+    from diffusers.utils import export_to_video
+    W, H, N = 512, 896, 97
+    STYLE = "2D anime illustration, cozy christmas storybook, smooth natural motion, gentle camera movement"
+    MNEG = "worst quality, inconsistent motion, blurry, jittery, distorted, deformed face, morphing, text, watermark"
+    lp = LTXImageToVideoPipeline.from_pretrained("Lightricks/LTX-Video", torch_dtype=torch.float16)
+    lp.text_encoder.to("cpu", torch.float32)   # T5 overflows in fp16: encode on CPU in fp32
+    embs = {}
+    with torch.no_grad():
+        for name, prompt in MOTION:
+            pe, pm, ne, nm = lp.encode_prompt(prompt=f"{prompt}, {STYLE}", negative_prompt=MNEG, do_classifier_free_guidance=True,
+                                              device="cpu", dtype=torch.float32, max_sequence_length=128)
+            embs[name] = [t.to("cuda", torch.float16) if t.is_floating_point() else t.to("cuda") for t in (pe, pm, ne, nm)]
+    lp.text_encoder = None; gc.collect()
+    lp.transformer.to("cuda"); lp.vae.to("cuda", torch.float32); lp.vae.enable_tiling()
+    for name, _ in MOTION:
+        if time.time() - t0 > BUDGET_S:
+            print("time budget reached; remaining shots stay still", flush=True); break
+        try:
+            img = Image.open(f"{OUT}/{name}.png").convert("RGB").resize((W, H), Image.LANCZOS)
+            pe, pm, ne, nm = embs[name]
+            fr = lp(image=img, prompt_embeds=pe, prompt_attention_mask=pm, negative_prompt_embeds=ne, negative_prompt_attention_mask=nm,
+                    width=W, height=H, num_frames=N, num_inference_steps=40, guidance_scale=3.0,
+                    generator=torch.Generator("cuda").manual_seed(7)).frames[0]
+            export_to_video(fr, f"{OUT}/{name}.mp4", fps=24)
+            print("animated", name, round(time.time() - t0), "s", flush=True)
+        except Exception as e:
+            print("MOTION FAILED", name, repr(e)[:200], flush=True)
+except Exception as e:
+    print("MOTION STAGE FAILED", repr(e)[:300], flush=True)
+print("all done", round((time.time() - t0) / 60, 1), "min")
 '''
 
 
@@ -51,13 +89,37 @@ def plan(videos):
     return out
 
 
+MAX_CLIPS = int(os.environ.get("MAX_CLIPS", "12"))
+MOTION_BUDGET_MIN = int(os.environ.get("MOTION_BUDGET_MIN", "150"))
+
+
+def motion_plan(vids, pl):
+    """Pick which shots move: every video's opening shot first (the hook), then the other 'V' shots, round-robin."""
+    by_vid = {}
+    for n, p, sd, vid, si, r in pl:
+        v = next(x for x in vids if x["id"] == vid)
+        if r == 0 and v["shots"][si]["type"] == "V":
+            by_vid.setdefault(vid, []).append((n, p))
+    order, k = [], 0
+    while len(order) < MAX_CLIPS and any(len(l) > k for l in by_vid.values()):
+        for l in by_vid.values():
+            if len(l) > k and len(order) < MAX_CLIPS:
+                order.append(l[k])
+        k += 1
+    return order
+
+
 def prepare(jobs, kdir):
     vids = json.load(open(jobs)); os.makedirs(kdir, exist_ok=True)
-    jl = [(n, p, sd) for n, p, sd, *_ in plan(vids)]
-    open(os.path.join(kdir, "gen_day.py"), "w").write("JOBS = " + json.dumps(jl, ensure_ascii=False) + "\n" + GPU_TEMPLATE)
+    pl = plan(vids)
+    jl = [(n, p, sd) for n, p, sd, *_ in pl]
+    mo = [(n, p) for n, p in motion_plan(vids, pl)]
+    open(os.path.join(kdir, "gen_day.py"), "w").write("JOBS = " + json.dumps(jl, ensure_ascii=False) + "\nMOTION = " +
+        json.dumps(mo, ensure_ascii=False) + f"\nBUDGET_S = {MOTION_BUDGET_MIN * 60}\n" + GPU_TEMPLATE)
+    print(len(mo), "shots to animate")
     json.dump({"id": f"{KUSER}/hollyhop-day", "title": "hollyhop-day", "code_file": "gen_day.py", "language": "python",
                "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-               "machine_shape": "NvidiaTeslaP100", "dataset_sources": [], "competition_sources": [], "kernel_sources": []},
+               "machine_shape": "NvidiaTeslaT4", "dataset_sources": [], "competition_sources": [], "kernel_sources": []},
               open(os.path.join(kdir, "kernel-metadata.json"), "w"))
     print(len(jl), "images for", len(vids), "videos")
 
@@ -89,6 +151,8 @@ def spec_for(v, imgdir):
         if "fox" in low and r == 0: sfx.append("bell@0.3")
         if any(w in low for w in ("glow", "light", "cheer", "burst")): sfx.append("glow@0.2")
         sh = {"img": f"{name}.png", "box": [384, 672, 768], "zoom": list(ZOOMS[idx % 4]), "pan": [0, 30 if idx % 2 else -30]}
+        if os.path.exists(os.path.join(imgdir, f"{name}.mp4")):
+            sh["clip"] = f"{name}.mp4"; sh["zoom"] = [1.0, 1.06]; sh["pan"] = [0, 0]
         if say:
             sh["say"] = say
         else:
@@ -105,7 +169,16 @@ def spec_for(v, imgdir):
     shots.append({"img": last["img"], "box": [384, 672, 768], "zoom": [1.2, 1.25], "light": 0.55, "dur": 3.0, "card": card})
     for s in shots:
         s["sfx"] = s.get("sfx", [])
-    return {"art_dir": imgdir, "voice": "bf_emma", "hook": v["hook"], "hook_secs": 2.6, "hl": sorted(HL), "shots": shots}
+    spec = {"art_dir": imgdir, "voice": "bf_emma", "hook": v["hook"], "hook_secs": 2.6, "hl": sorted(HL), "shots": shots}
+    mdir = os.environ.get("MUSIC_DIR", os.path.join(os.path.dirname(HERE), "assets", "music"))
+    t, f = v["title"].lower(), v.get("format", "").lower()
+    pick = ("joyful_payoff" if "finale" in t else "tension_build" if t.startswith("ep") and int(re.sub(r"\D", "", t[:5]) or 0) % 2 else
+            "mystery_musicbox" if t.startswith("ep") else "countdown_pop" if "countdown" in f or "days" in t else
+            "funny_bramble" if "bramble" in t else "craft_time" if "otto" in f or "craft" in f or "fold" in t else "cozy_village")
+    for ext in (".mp3", ".ogg", ".wav"):
+        if os.path.exists(os.path.join(mdir, pick + ext)):
+            spec["music_file"] = os.path.join(mdir, pick + ext); spec["music_start"] = 2; break
+    return spec
 
 
 def render(jobs, imgdir, dist):

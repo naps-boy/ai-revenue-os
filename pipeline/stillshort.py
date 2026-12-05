@@ -104,6 +104,19 @@ def load(path):
         _img[path] = Image.open(path).convert("RGB")
     return _img[path]
 
+_clips = {}
+def load_clip(path):
+    """Decode a short clip into a list of PIL frames (cached)."""
+    if path not in _clips:
+        info = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                                        "-of", "csv=p=0", path]).decode().strip().split(",")
+        w, h = int(info[0]), int(info[1])
+        raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", path, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
+        n = len(raw) // (w * h * 3)
+        _clips[path] = [Image.frombytes("RGB", (w, h), raw[i * w * h * 3:(i + 1) * w * h * 3]) for i in range(n)]
+    return _clips[path]
+
+
 def box_at(img, box, zoom, pan, shake, u, rng):
     """box = [cx, cy, w] in source pixels (h follows 9:16). zoom = (start, end) scale of w."""
     cx, cy, bw = box
@@ -188,7 +201,19 @@ def render(spec, out):
             x = SFX[nm](); b = int((t + float(off)) * SR)
             fx[b:b + len(x)] += x[:len(fx) - b] * .55
         t += s["dur"]
-    mus = music(total + 1, warm)[: len(voice)]
+    mf = spec.get("music_file")
+    if mf and os.path.exists(mf):  # AI-composed track from our library (looped / trimmed, faded)
+        raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", mf, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"])
+        trk = np.frombuffer(raw, np.float32).copy()
+        start = int(SR * spec.get("music_start", 0)) % max(1, len(trk) - SR)
+        trk = trk[start:]
+        reps = int(np.ceil(len(voice) / max(1, len(trk)))) + 1
+        mus = np.tile(trk, reps)[: len(voice)]
+        mus = mus / max(1e-6, np.abs(mus).max()) * 0.22
+        fade = np.ones_like(mus); fl = int(SR * 1.2); fade[-fl:] = np.linspace(1, 0, fl); fade[:int(SR * .3)] = np.linspace(0, 1, int(SR * .3))
+        mus *= fade
+    else:
+        mus = music(total + 1, warm)[: len(voice)]
     mus = np.pad(mus, (0, len(voice) - len(mus)))
     duck = np.convolve((np.abs(voice) > .02).astype(np.float32), np.ones(SR // 4) / (SR // 4), "same")
     mix = voice * 1.0 + fx + mus * (1 - .55 * np.clip(duck * 3, 0, 1))
@@ -203,12 +228,19 @@ def render(spec, out):
     t0 = 0
     for si, s in enumerate(shots):
         img = load(os.path.join(art, s["img"]))
+        frames = load_clip(os.path.join(art, s["clip"])) if s.get("clip") and os.path.exists(os.path.join(art, s["clip"])) else None
         n = int(round(s["dur"] * FPS))
         caps = chunks(plain(s.get("cap", s.get("say", ""))), s.get("words", 3)) if (s.get("cap", s.get("say"))) else []
         for fi in range(n):
             u = fi / max(1, n - 1); tt = t0 + fi / FPS
-            b = box_at(img, s["box"], s.get("zoom", (1, 1.08)), s.get("pan", (0, 0)), s.get("shake", 0) if fi % 2 == 0 else 0, u, rng)
-            fr = img.transform((W, H), Image.EXTENT, b, Image.BICUBIC)
+            if frames:  # moving shot: play the clip across the shot (slowed if the line is long), slight push-in
+                src = frames[min(len(frames) - 1, int(u * (len(frames) - 1)))]
+                cb = [src.width / 2, src.height / 2, src.width]
+                b = box_at(src, cb, s.get("zoom", (1, 1.05)), (0, 0), s.get("shake", 0) if fi % 2 == 0 else 0, u, rng)
+                fr = src.transform((W, H), Image.EXTENT, b, Image.BICUBIC)
+            else:
+                b = box_at(img, s["box"], s.get("zoom", (1, 1.08)), s.get("pan", (0, 0)), s.get("shake", 0) if fi % 2 == 0 else 0, u, rng)
+                fr = img.transform((W, H), Image.EXTENT, b, Image.BICUBIC)
             light = s.get("light", 1.0)
             if isinstance(light, list): light = light[0] + (light[1] - light[0]) * ease(u)
             if light != 1.0: fr = ImageEnhance.Brightness(fr).enhance(light)
