@@ -2,8 +2,10 @@
 //   GET  /go/:slug?src=tt      tracked redirect to Whop (counts clicks per platform)
 //   POST /lead                 "we call you" / contact form (consent stored with exact wording)
 //   POST /webhooks/whop        Whop sale events (signature checked)
+//   POST /telegram/webhook     Telegram message -> GitHub Actions ops agent (instant, no polling)
 //   GET  /stats?key=...        simple daily numbers for the owner (key = STATS_KEY secret)
-// Secrets: WHOP_WEBHOOK_SECRET, STATS_KEY.  Binding: DB (D1).
+// Secrets: WHOP_WEBHOOK_SECRET, STATS_KEY, TELEGRAM_WEBHOOK_SECRET, GH_DISPATCH_TOKEN.
+// Binding: DB (D1).
 
 const LINKS = {
   // slug -> destination. Fill in the real Whop URLs once the products are live.
@@ -22,6 +24,7 @@ export default {
       if (req.method === "GET" && p.startsWith("/go/")) return goLink(url, req, env);
       if (req.method === "POST" && p === "/lead") return lead(req, env);
       if (req.method === "POST" && p === "/webhooks/whop") return whop(req, env);
+      if (req.method === "POST" && p === "/telegram/webhook") return telegram(req, env);
       if (req.method === "GET" && p === "/stats") return stats(url, env);
       if (req.method === "OPTIONS") return cors(new Response(null, { status: 204 }));
       if (req.method === "GET" && p === "/") return html(HOME);
@@ -99,6 +102,51 @@ async function verifyStandardWebhook(h, body, secret) {
   const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${id}.${ts}.${body}`));
   const expected = btoa(String.fromCharCode(...new Uint8Array(mac)));
   return sigs.split(" ").some((s) => s.split(",")[1] === expected);
+}
+
+// Telegram -> GitHub Actions ops agent. Telegram sets its webhook with a
+// `secret_token`, which it echoes back on every request as the
+// X-Telegram-Bot-Api-Secret-Token header -- that's how we know a request is
+// really from Telegram rather than someone hitting this URL directly.
+async function telegram(req, env) {
+  if (!env.TELEGRAM_WEBHOOK_SECRET ||
+      req.headers.get("x-telegram-bot-api-secret-token") !== env.TELEGRAM_WEBHOOK_SECRET) {
+    return new Response("unauthorized", { status: 401 });
+  }
+  let update;
+  try { update = await req.json(); } catch (e) { return new Response("ok"); } // ignore garbage, still 200
+  const msg = update.message || update.edited_message;
+  const chatId = msg?.chat?.id;
+  const text = (msg?.text || "").trim();
+  // Nothing to act on (a photo, a sticker, a non-text update, etc.) -- just acknowledge.
+  if (!chatId || !text) return new Response("ok");
+
+  // Record it so there's always a trail in GitHub, even if the dispatch below fails.
+  await env.DB.prepare(
+    "INSERT INTO telegram_messages (chat_id, from_user, text, dispatched) VALUES (?, ?, ?, ?)")
+    .bind(String(chatId), msg.from?.username || msg.from?.first_name || null, text.slice(0, 2000), 0)
+    .run().catch(() => {}); // D1 table may not exist yet on first deploy -- don't block the reply on it
+
+  if (env.GH_DISPATCH_TOKEN) {
+    try {
+      await fetch("https://api.github.com/repos/naps-boy/ai-revenue-os/dispatches", {
+        method: "POST",
+        headers: {
+          "authorization": `Bearer ${env.GH_DISPATCH_TOKEN}`,
+          "accept": "application/vnd.github+json",
+          "user-agent": "hollyhop-worker",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          event_type: "telegram-message",
+          client_payload: { chat_id: String(chatId), text, message_id: msg.message_id,
+                             from: msg.from?.username || msg.from?.first_name || null },
+        }),
+      });
+    } catch (e) { /* GitHub hiccup -- the owner will notice no reply and can ask again */ }
+  }
+  // Always 200 fast so Telegram doesn't retry-storm us; the real reply comes later via sendMessage.
+  return new Response("ok");
 }
 
 async function stats(url, env) {

@@ -28,5 +28,12 @@ CREATE TABLE IF NOT EXISTS clicks (
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   slug TEXT, source TEXT, country TEXT
 );
+CREATE TABLE IF NOT EXISTS telegram_messages (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  chat_id TEXT, from_user TEXT, text TEXT,
+  dispatched INTEGER NOT NULL DEFAULT 0  -- 1 once the GH Actions ops agent has been triggered
+);
 CREATE INDEX IF NOT EXISTS idx_leads_brand ON leads(brand, created_at);
 CREATE INDEX IF NOT EXISTS idx_sales_time ON sales(created_at);
+CREATE INDEX IF NOT EXISTS idx_telegram_time ON telegram_messages(created_at);
