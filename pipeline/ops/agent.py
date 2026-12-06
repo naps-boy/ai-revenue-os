@@ -219,7 +219,14 @@ def _call_openai_compatible(url, api_key, model, system_prompt, user_message, ti
     req = urllib.request.Request(
         url,
         data=body,
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            # Groq's Cloudflare bot-protection returns a bare "403 Forbidden" (error 1010)
+            # for Python's default "Python-urllib/3.x" User-Agent -- a real-looking UA
+            # clears it. Harmless to send everywhere.
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) hollyhop-ops-agent/1.0",
+        },
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
