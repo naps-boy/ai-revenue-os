@@ -38,8 +38,17 @@ from datetime import datetime, timezone
 REPO_ROOT = os.environ.get("GITHUB_WORKSPACE", ".")
 MASTER_PLAN = os.path.join(REPO_ROOT, "docs", "MASTER_PLAN.md")
 
-NVIDIA_API_KEY = os.environ["NVIDIA_API_KEY"]
-TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
+
+def _clean_secret(value):
+    """Secrets set through some Windows/PowerShell paths pick up a stray UTF-8
+    BOM (\\ufeff) or trailing whitespace/newline, which breaks latin-1/ascii
+    HTTP header encoding. Strip both defensively at the point of use rather
+    than trusting every upstream path that sets a GitHub secret."""
+    return (value or "").replace("﻿", "").strip()
+
+
+NVIDIA_API_KEY = _clean_secret(os.environ["NVIDIA_API_KEY"])
+TELEGRAM_BOT_TOKEN = _clean_secret(os.environ["TELEGRAM_BOT_TOKEN"])
 NVIDIA_MODEL = os.environ.get("NVIDIA_MODEL", "z-ai/glm-5.3-flash")
 
 # ---- Safety whitelist: the ONLY paths this agent may ever write to. ----
@@ -240,8 +249,8 @@ def send_telegram(chat_id, text):
 
 
 def main():
-    chat_id = os.environ.get("TG_CHAT_ID")
-    text = os.environ.get("TG_TEXT", "")
+    chat_id = _clean_secret(os.environ.get("TG_CHAT_ID"))
+    text = os.environ.get("TG_TEXT", "").replace("﻿", "")
     if not chat_id:
         print("No TG_CHAT_ID provided — nothing to do.", file=sys.stderr)
         return
