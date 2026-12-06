@@ -125,7 +125,7 @@ def read_master_plan(max_chars=9000):
     return head + "\n\n...[truncated]...\n\n" + tail
 
 
-def call_nvidia(system_prompt, user_message):
+def call_nvidia(system_prompt, user_message, attempts=2):
     url = "https://integrate.api.nvidia.com/v1/chat/completions"
     body = json.dumps(
         {
@@ -138,17 +138,27 @@ def call_nvidia(system_prompt, user_message):
             "max_tokens": 3000,
         }
     ).encode("utf-8")
-    req = urllib.request.Request(
-        url,
-        data=body,
-        headers={
-            "Authorization": f"Bearer {NVIDIA_API_KEY}",
-            "Content-Type": "application/json",
-        },
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=110) as resp:
-        data = json.load(resp)
+    last_err = None
+    data = None
+    for attempt in range(1, attempts + 1):
+        req = urllib.request.Request(
+            url,
+            data=body,
+            headers={
+                "Authorization": f"Bearer {NVIDIA_API_KEY}",
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=110) as resp:
+                data = json.load(resp)
+            break
+        except Exception as e:  # noqa: BLE001 — free-tier endpoint is occasionally slow/flaky
+            last_err = e
+            print(f"NVIDIA call attempt {attempt}/{attempts} failed: {e}", file=sys.stderr)
+    if data is None:
+        raise RuntimeError(f"NVIDIA API unreachable after {attempts} attempts: {last_err}")
     msg = data["choices"][0]["message"]
     content = msg.get("content")
     if not content:
@@ -275,7 +285,16 @@ def main():
         raw = call_nvidia(system_prompt, text)
         decision = parse_json_response(raw)
     except Exception as e:  # noqa: BLE001 — top-level safety net, must always reply
-        send_telegram(chat_id, f"⚠️ Ops agent hit an error and couldn't process that: {e}")
+        if "timed out" in str(e).lower() or "unreachable" in str(e).lower():
+            send_telegram(
+                chat_id,
+                "⏱️ The free NVIDIA model was too slow to respond (tried twice, ~4 min total) "
+                "and I gave up rather than leave you hanging. Nothing was changed. "
+                "Try sending your message again — this is usually a transient slowdown on their "
+                "free tier, not a problem with the pipeline itself.",
+            )
+        else:
+            send_telegram(chat_id, f"⚠️ Ops agent hit an error and couldn't process that: {e}")
         raise
 
     reply = decision.get("reply") or "(no reply generated)"
