@@ -135,7 +135,7 @@ def call_nvidia(system_prompt, user_message):
                 {"role": "user", "content": user_message},
             ],
             "temperature": 0.3,
-            "max_tokens": 1500,
+            "max_tokens": 3000,
         }
     ).encode("utf-8")
     req = urllib.request.Request(
@@ -149,7 +149,20 @@ def call_nvidia(system_prompt, user_message):
     )
     with urllib.request.urlopen(req, timeout=60) as resp:
         data = json.load(resp)
-    return data["choices"][0]["message"]["content"]
+    msg = data["choices"][0]["message"]
+    content = msg.get("content")
+    if not content:
+        # Some reasoning models put the answer in reasoning_content and leave
+        # content null/empty when max_tokens cuts off before the final answer,
+        # or when the model front-loads chain-of-thought. Fall back rather
+        # than crashing, and surface the raw response for debugging either way.
+        print("NVIDIA raw response (content was empty):", json.dumps(data)[:4000], file=sys.stderr)
+        content = msg.get("reasoning_content") or ""
+    if not content:
+        raise RuntimeError(
+            f"NVIDIA API returned no usable content. finish_reason={data['choices'][0].get('finish_reason')!r}"
+        )
+    return content
 
 
 def parse_json_response(raw):
