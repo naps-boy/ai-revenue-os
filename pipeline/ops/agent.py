@@ -4,17 +4,17 @@ Hollyhop ops agent — the Claude-usage-independent "always on" brain.
 
 Triggered by a GitHub Actions `repository_dispatch` event (type: telegram-message)
 that a Cloudflare Worker fires the instant the owner sends a Telegram message to
-the bot. Runs entirely on GitHub Actions' free minutes + NVIDIA Build's free
-GLM-5.3-flash model, so it keeps working even when the owner's (or Claude's) own
-usage quota is exhausted.
+the bot. Runs entirely on GitHub Actions' free minutes + free LLM APIs, so it
+keeps working even when the owner's (or Claude's) own usage quota is exhausted.
 
 What it does, each run:
   1. Reads the incoming Telegram message (chat_id, text) from the dispatch payload.
   2. Reads docs/MASTER_PLAN.md for context (so it knows what this project is and
      what's already been done/decided).
-  3. Asks NVIDIA Build's GLM-5.3-flash (free) what to do, constrained to a strict
-     JSON schema and a safe action whitelist (see SAFE_WRITE_PATTERNS / BLOCKED
-     below).
+  3. Asks a free LLM what to do, constrained to a strict JSON schema and a safe
+     action whitelist (see SAFE_WRITE_PATTERNS / BLOCKED below). Tries providers
+     in order — Groq (fast, usually <5s) first, NVIDIA Build GLM-5.3-flash as
+     fallback — rather than depending on a single free endpoint's latency.
   4. Applies any approved file writes, appends a status-log line to
      docs/MASTER_PLAN.md section 8 if asked, commits + pushes everything with a
      clear message, runs any approved operational actions (checking posting
@@ -51,9 +51,11 @@ def _clean_secret(value):
     return (value or "").replace("﻿", "").strip()
 
 
-NVIDIA_API_KEY = _clean_secret(os.environ["NVIDIA_API_KEY"])
+NVIDIA_API_KEY = _clean_secret(os.environ.get("NVIDIA_API_KEY", ""))
+GROQ_API_KEY = _clean_secret(os.environ.get("GROQ_API_KEY", ""))
 TELEGRAM_BOT_TOKEN = _clean_secret(os.environ["TELEGRAM_BOT_TOKEN"])
 NVIDIA_MODEL = os.environ.get("NVIDIA_MODEL", "z-ai/glm-5.3-flash")
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 
 # ---- Safety whitelist: the ONLY paths this agent may ever write to. ----
 # Each pattern is matched with re.match against a path relative to repo root,
@@ -200,40 +202,28 @@ def read_master_plan(max_chars=9000):
     return head + "\n\n...[truncated]...\n\n" + tail
 
 
-def call_nvidia(system_prompt, user_message, attempts=2):
-    url = "https://integrate.api.nvidia.com/v1/chat/completions"
+def _call_openai_compatible(url, api_key, model, system_prompt, user_message, timeout, max_tokens=3000):
+    """One request to any OpenAI-chat-completions-shaped endpoint (Groq, NVIDIA
+    Build, etc.). Returns the message content, or raises."""
     body = json.dumps(
         {
-            "model": NVIDIA_MODEL,
+            "model": model,
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_message},
             ],
             "temperature": 0.3,
-            "max_tokens": 3000,
+            "max_tokens": max_tokens,
         }
     ).encode("utf-8")
-    last_err = None
-    data = None
-    for attempt in range(1, attempts + 1):
-        req = urllib.request.Request(
-            url,
-            data=body,
-            headers={
-                "Authorization": f"Bearer {NVIDIA_API_KEY}",
-                "Content-Type": "application/json",
-            },
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=110) as resp:
-                data = json.load(resp)
-            break
-        except Exception as e:  # noqa: BLE001 — free-tier endpoint is occasionally slow/flaky
-            last_err = e
-            print(f"NVIDIA call attempt {attempt}/{attempts} failed: {e}", file=sys.stderr)
-    if data is None:
-        raise RuntimeError(f"NVIDIA API unreachable after {attempts} attempts: {last_err}")
+    req = urllib.request.Request(
+        url,
+        data=body,
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = json.load(resp)
     msg = data["choices"][0]["message"]
     content = msg.get("content")
     if not content:
@@ -241,13 +231,47 @@ def call_nvidia(system_prompt, user_message, attempts=2):
         # content null/empty when max_tokens cuts off before the final answer,
         # or when the model front-loads chain-of-thought. Fall back rather
         # than crashing, and surface the raw response for debugging either way.
-        print("NVIDIA raw response (content was empty):", json.dumps(data)[:4000], file=sys.stderr)
+        print(f"{model} raw response (content was empty):", json.dumps(data)[:4000], file=sys.stderr)
         content = msg.get("reasoning_content") or ""
     if not content:
         raise RuntimeError(
-            f"NVIDIA API returned no usable content. finish_reason={data['choices'][0].get('finish_reason')!r}"
+            f"{model} returned no usable content. finish_reason={data['choices'][0].get('finish_reason')!r}"
         )
     return content
+
+
+# Provider chain, tried in order: (label, url, api_key, model, per-attempt timeout, attempts).
+# Groq's free tier runs on dedicated low-latency hardware and is typically well
+# under 5s even for this prompt size — it goes first so the common case is fast.
+# NVIDIA Build's free GLM endpoint is kept as a fallback for when Groq's free
+# tier is rate-limited or down, not as the primary path any more.
+def _provider_chain():
+    chain = []
+    if GROQ_API_KEY:
+        chain.append(("Groq", "https://api.groq.com/openai/v1/chat/completions",
+                       GROQ_API_KEY, GROQ_MODEL, 30, 2))
+    if NVIDIA_API_KEY:
+        chain.append(("NVIDIA", "https://integrate.api.nvidia.com/v1/chat/completions",
+                       NVIDIA_API_KEY, NVIDIA_MODEL, 110, 2))
+    return chain
+
+
+def call_llm(system_prompt, user_message):
+    chain = _provider_chain()
+    if not chain:
+        raise RuntimeError("No LLM provider configured (need GROQ_API_KEY and/or NVIDIA_API_KEY)")
+    errors = []
+    for label, url, api_key, model, timeout, attempts in chain:
+        for attempt in range(1, attempts + 1):
+            try:
+                content = _call_openai_compatible(url, api_key, model, system_prompt, user_message, timeout)
+                if attempt > 1 or label != chain[0][0]:
+                    print(f"Succeeded on provider={label} attempt={attempt}", file=sys.stderr)
+                return content
+            except Exception as e:  # noqa: BLE001 — free-tier endpoints are occasionally slow/flaky
+                errors.append(f"{label} attempt {attempt}/{attempts}: {e}")
+                print(f"{label} call attempt {attempt}/{attempts} failed: {e}", file=sys.stderr)
+    raise RuntimeError("All LLM providers failed: " + " | ".join(errors))
 
 
 def parse_json_response(raw):
@@ -357,16 +381,16 @@ def main():
     system_prompt = SYSTEM_PROMPT + plan_context
 
     try:
-        raw = call_nvidia(system_prompt, text)
+        raw = call_llm(system_prompt, text)
         decision = parse_json_response(raw)
     except Exception as e:  # noqa: BLE001 — top-level safety net, must always reply
-        if "timed out" in str(e).lower() or "unreachable" in str(e).lower():
+        if "timed out" in str(e).lower() or "all llm providers failed" in str(e).lower():
             send_telegram(
                 chat_id,
-                "⏱️ The free NVIDIA model was too slow to respond (tried twice, ~4 min total) "
-                "and I gave up rather than leave you hanging. Nothing was changed. "
-                "Try sending your message again — this is usually a transient slowdown on their "
-                "free tier, not a problem with the pipeline itself.",
+                "⏱️ Every free LLM provider (Groq, then NVIDIA fallback) was too slow or "
+                "unreachable just now, so I gave up rather than leave you hanging. Nothing "
+                "was changed. Try sending your message again in a minute — this is usually a "
+                "transient provider slowdown, not a problem with the pipeline itself.",
             )
         else:
             send_telegram(chat_id, f"⚠️ Ops agent hit an error and couldn't process that: {e}")
