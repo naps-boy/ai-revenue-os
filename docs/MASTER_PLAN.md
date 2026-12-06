@@ -1,7 +1,16 @@
 # AI Revenue OS — MASTER PLAN (single source of truth)
 
 Read this first in every session. Tick tasks as they finish. Update the Status Log at the end of each session.
-Last updated: 2026-12-04
+Last updated: 2026-12-06 (reconciled against the original Claude Doc plan + ~36h of untracked work — see section 0)
+
+## 0. Reconciliation note (2026-12-06)
+This file went stale for ~36 hours (last entry was Dec 5 "Instagram connected to FB Page") while a lot happened in chat sessions instead of here. That's exactly the failure mode this file exists to prevent. Going forward: **every session appends to section 8 before it ends, no exceptions.**
+
+Honest gaps found while reconciling:
+- **NVIDIA Build (GLM-5.2) is blocked, not just unused.** Phone OTP never arrived on the Cameroon number after 5+ tries (see 2026-12-05 log). The plan's fallback was "Groq/Gemini/OpenRouter instead" — those API keys exist (verified in GitHub secrets) but **the routing was never built**. Every script, caption and decision since Dec 5 has gone through Claude directly in chat, which is the actual cause of the Claude usage burn, not a GPU or Kaggle cost.
+- **Brand B (Services: WhatsApp booking bot, AI receptionist) has zero progress.** All of Phase 3 is still unchecked. The original plan called this "the fastest route to real revenue" (one client covers the whole month's running cost) — all engineering effort instead went into Brand A's video engine (motion quality, voices, schedule, GPU orchestration). Not wrong, but worth naming as a choice rather than an oversight.
+- **Server plan changed and this file's section 3 hadn't caught up**: Oracle was dropped (needs a card) on Dec 4. Actual stack is GitHub Actions (scheduler/orchestration) + Cloudflare Workers/D1 (link page, click tracking, Whop webhooks) + Kaggle (all GPU work: art, motion, voice, music). Section 3 below is corrected.
+- **Brand A's pipeline ended up on different models than planned**, swapped as benchmarks came in: Wan2.1-T2V-1.3B (not Animagine XL) for art+motion, Kokoro (not MeloTTS) for voice, ACE-Step for AI-sung original music (not YouTube Audio Library/Pixabay stock tracks) for the new 6th daily "celebration" short. These were deliberate benchmark-driven swaps, logged below, not drift to quietly reverse — but they mean section 3's "verified free stack" table was out of date until this edit.
 
 ---
 
@@ -25,23 +34,23 @@ Last updated: 2026-12-04
 9. Our own AI receptionist and WhatsApp bot answer our own leads and customers.
 10. Register the business only after the system earns revenue.
 
-## 3. Verified free stack
+## 3. Verified free stack (corrected 2026-12-06 — see section 0)
 | Need | Tool | Notes |
 |---|---|---|
-| Server | Oracle Cloud Always Free Arm | 2 OCPU / 12 GB |
-| LLM main | NVIDIA Build (GLM-5.2) | 40 req/min, dev use |
-| LLM fallback | Z.ai GLM-4.7-Flash, OpenRouter :free, Groq, Gemini | No client data to Gemini free |
-| GPU | Kaggle 2x T4 | ~30 h/week session time; idle burns quota |
-| GPU overflow | Modal | $30/mo free credits |
-| Video models | Wan 2.2 (Apache 2.0), LTX (free commercial use under $10M revenue) | Benchmark pending |
-| Images | Animagine XL 4.0, FLUX.1 schnell | Never NoobAI |
-| Voice | Kokoro, MeloTTS; Whisper for captions | |
-| Voice agent | LiveKit Agents (self-hosted) | Browser demo, no phone number needed |
-| Music | YouTube Audio Library, Pixabay | Never TikTok sounds |
-| Posting | YouTube Data API, Meta app (dev mode, own accounts), TikTok by hand | |
-| WhatsApp | Cloud API unverified tier | 250 customers/24h, 2 numbers |
-| Sales | Whop | Affiliates on |
-| Business marketplace | HighLevel developer account + sandbox | Free |
+| Server/scheduler | GitHub Actions (naps-boy/ai-revenue-os) | Oracle dropped Dec 4 (needs a card). 2,000 free min/month private repo. |
+| Always-on endpoint + DB | Cloudflare Workers + D1 | TikTok posting link page, `/go/:slug` click tracking, Whop webhook receiver |
+| LLM main | **Blocked**: NVIDIA Build (GLM-5.2) — OTP never arrives on Cameroon number | Not retried since Dec 5; revisit with a different number/VoIP, or drop it |
+| LLM fallback | Groq, Gemini, OpenRouter — **keys exist, routing not yet built** | This is the open task: batch script/caption writing off Claude onto these |
+| GPU | Kaggle 2x T4 | ~30h/week; 2-slot concurrency cap; guarded against silent partial-output saves |
+| GPU overflow | Modal | $30/mo free credits — not yet used |
+| Art + motion | Wan2.1-T2V-1.3B-Diffusers (proven); Wan2.1-Fun-1.3B-InP (image-to-video, under test) | Swapped in after benchmarking beat Animagine XL/LTX for this content; Apache 2.0 |
+| Voice | Kokoro (kokoro-onnx) | Swapped in for narration; per-character voices tried once, reverted (quality) |
+| Music | ACE-Step (Apache 2.0), AI-sung originals (e.g. "Jingle Bells" cover) | Added for the 6th daily "celebration" short; judged by faster-whisper lyric-match % |
+| Captions | faster-whisper (judging), burned-in captions via ffmpeg | |
+| Posting | YouTube Data API (auto), Meta Graph API (IG+FB, auto), TikTok by hand via link page | Dedupe via `.posted` release-asset markers; backup scheduled tasks catch late cron fires |
+| WhatsApp | **Not started** — Cloud API unverified tier was the plan (250 customers/24h, 2 numbers) | Brand B, Phase 3, zero progress |
+| Sales | Whop | Webhook wired (worker/src/index.js), free-pack + family-pack links live, affiliates not yet confirmed on |
+| Business marketplace | HighLevel developer account + sandbox | Not started (Phase 4) |
 
 ## 4. MASTER TASK LIST (in order)
 
@@ -64,29 +73,26 @@ Last updated: 2026-12-04
 - [ ] 0.16 Claude: store all keys in a private `.env` on the server (never in GitHub)
 
 ### Phase 1 — Brand A (Christmas) live (Day 2–4)
-- [ ] 1.1 Claude: brand bible — name, 3 original characters, look, tone, voice
-- [ ] 1.2 Owner approves brand name
-- [ ] 1.3 Brand A Gmail — https://accounts.google.com/signup
-- [ ] 1.4 Brand A YouTube channel — https://www.youtube.com/create_channel
-- [ ] 1.5 Brand A TikTok — https://www.tiktok.com/signup
-- [ ] 1.6 Brand A Instagram (switch to Professional) — https://www.instagram.com/accounts/emailsignup/
-- [ ] 1.7 Brand A Facebook Page — https://www.facebook.com/pages/create
-- [ ] 1.8 Claude: Oracle server setup (FastAPI, Postgres, FFmpeg, n8n)
-- [ ] 1.9 Claude: video pipeline — scripts -> keyframes -> AI video clips (Kaggle) -> voice -> captions -> music -> FFmpeg edit
-- [ ] 1.10 Google Cloud project + YouTube Data API — https://console.cloud.google.com/apis/library/youtube.googleapis.com
-- [ ] 1.11 Meta developer app (dev mode) — https://developers.facebook.com/apps
-- [ ] 1.12 Claude: auto-posting (YouTube + Instagram + Facebook); owner posts TikTok by hand
-- [ ] 1.13 First videos posted (warm-up 1–2/day for 3 days)
+- [x] 1.1 Claude: brand bible — name, 3 original characters, look, tone, voice (Hollyhop Village; Mira, Bramble + cast)
+- [x] 1.2 Owner approves brand name
+- [x] 1.3 Brand A Gmail — hollyhopvillage@gmail.com
+- [x] 1.4 Brand A YouTube channel — @HollyhopVillage
+- [x] 1.5 Brand A TikTok — @hollyhopvillage
+- [x] 1.6 Brand A Instagram — @hollyhopvillage (Creator, connected to Page)
+- [x] 1.7 Brand A Facebook Page — Hollyhop Village (id 61597287628183)
+- [x] 1.8 Server setup — NOT Oracle (dropped); GitHub Actions + Cloudflare Workers/D1 instead, done
+- [x] 1.9 Claude: video pipeline — scripts -> art/motion (Kaggle, Wan2.1) -> voice (Kokoro) -> captions (whisper) -> music -> ffmpeg edit — live, 6 shorts/day
+- [x] 1.10 YouTube Data API wired (auto-upload working; daily-cap + phone-verify still pending, see gaps)
+- [x] 1.11 Meta developer app — wired (Graph API posting to IG+FB; hit and recovered from one anti-abuse block)
+- [x] 1.12 Claude: auto-posting (YouTube + Instagram + Facebook); owner posts TikTok by hand via a link page
+- [x] 1.13 First videos posted and running daily since ~Dec 5
 
 ### Phase 2 — Christmas products on Whop (Day 3–6)
-- [ ] 2.1 Claude: 3 bundles ($15–30) + free sampler
-  - Family Christmas pack: games + coloring + decorations
-  - Christmas Canva kit for small businesses
-  - Printable Christmas wall-art set
-- [ ] 2.2 Whop: KYC + payout method — https://whop.com/dashboard (Balances -> Payout methods)
-- [ ] 2.3 Owner uploads products; Claude writes all product pages
-- [ ] 2.4 Turn on affiliates (Dashboard -> Marketing -> Affiliates, 30%)
-- [ ] 2.5 Claude: tracked link per platform per brand
+- [~] 2.1 Products: free wallpaper sampler live (mini pack PDF); $4/$7/$9 packs from the original plan not yet built as separate Whop listings
+- [ ] 2.2 Whop: KYC + payout method — confirm status with owner
+- [~] 2.3 Free-pack link live (worker/src/index.js); "family-pack" link is still a placeholder
+- [ ] 2.4 Turn on affiliates — not confirmed
+- [x] 2.5 Claude: tracked link per platform (Cloudflare `/go/:slug?src=` with click counts in D1)
 
 ### Phase 3 — Brand B (Services) (Day 4–10)
 - [ ] 3.1 Brand B name + Gmail + YouTube + TikTok + Instagram + Facebook Page (same links as 1.3–1.7)
@@ -168,3 +174,5 @@ Last updated: 2026-12-04
 - 2026-12-05: TikTok account created on owner phone (web blocked: laptop TZ was India, TikTok banned there). Laptop TZ changed India -> W. Central Africa (UTC+1) with owner approval. Windows format still en-IN.
 - 2026-12-05: TikTok username fixed to @hollyhopvillage + bio (display name editable after Dec 12). FB profile (owner real name) created; FB Page "Hollyhop Village" id 61597287628183 (Digital creator, bio, email). Instagram link to Page in progress (needs IG login popup).
 - 2026-12-05: Instagram @hollyhopvillage CONNECTED to FB Page Hollyhop Village. All Brand A accounts done (Gmail, YouTube, IG, TikTok, FB Page).
+- 2026-12-05/06 (untracked in this file until now — reconstructed from chat): Posting live on all 4 platforms (YouTube Shorts, TikTok via hand-posted link page, Instagram, Facebook). Meta API hit an "Account confirmation needed" anti-abuse block; resolved by owner entering the code themselves at developers.facebook.com. YouTube hit its unverified-channel daily upload cap (3/day); owner phone verification at youtube.com/verify still pending. Motion-video quality gate added to wan-motion.yml: backs up the working stills version to a `-stills` release BEFORE attempting to overwrite with motion, only replaces it if the full expected clip count renders — "never compromise what works" made into code, not just a rule. Dec 7 and Dec 8 both converted successfully to real Wan2.1 motion (stills kept as fallback releases). Tried per-character TTS voices (Kokoro, one voice per cast member) — owner rejected it as a quality regression (bad dialogue lines, cheap repeated visuals, narrator lost its role) and it was fully git-reverted, no residual code. Added a 6th daily short: an AI-sung Christmas carol celebration video (ACE-Step generated "Jingle Bells" covers, judged by faster-whisper lyric-match%, best pick 95%), posted to IG+FB only, around local midnight. **Posting schedule was redesigned from WAT-centric to the actual target audience (USA, Canada, Australia, Switzerland, UK)**: 9AM / 2PM / 6PM / 9PM / midnight(celebration) / 3AM UTC-anchored slots, replacing the old WAT 2PM/5PM/8PM/11PM/2AM schedule; TikTok link page labels and all `send_later` backup timers (which catch late-firing GitHub Actions crons) updated to match. Fun-InP (Wan2.1 image-to-video) quality test kicked off repeatedly but kept getting deprioritized/timing out on Kaggle's 2-GPU-slot queue — still no reviewed result as of this entry.
+- 2026-12-06: Owner raised a real concern — Claude usage is approaching its weekly cap (resets Tue ~6pm) — triggered by the realization that this file (and the free-model LLM routing it calls for) had gone stale/unbuilt, so Claude has been doing script/content/orchestration work directly instead of routing it through the free Groq/Gemini/OpenRouter/NVIDIA stack the plan specifies. Decision: (1) stop over-frequent autonomous check-in polling (was waking up every 30-60 min just to check Kaggle job status — cut back to fewer, longer-spaced checks), (2) build the actual LLM-routing layer (Groq/Gemini/OpenRouter, NVIDIA Build still blocked on OTP) so batch script/caption writing stops going through Claude directly — **not yet built, this is the next concrete task**, (3) this file gets reconciled and kept current going forward instead of living in chat memory.
