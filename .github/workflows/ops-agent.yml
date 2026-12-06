@@ -1,0 +1,42 @@
+name: ops-agent
+# The Claude-usage-independent "always on" brain. Fires instantly when the
+# owner messages the Telegram bot (via the Cloudflare Worker's /telegram/webhook
+# route, which sends a repository_dispatch event), so this does NOT poll on a
+# schedule — it costs ~0 GitHub Actions minutes when nobody is messaging.
+#
+# Can also be run by hand (workflow_dispatch) for testing, by filling in the
+# same inputs the Worker would send.
+on:
+  repository_dispatch:
+    types: [telegram-message]
+  workflow_dispatch:
+    inputs:
+      chat_id:
+        description: "Telegram chat ID to reply to"
+        required: true
+      text:
+        description: "Message text to process"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  respond:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run ops agent
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ github.event.client_payload.chat_id || github.event.inputs.chat_id }}
+          TG_TEXT: ${{ github.event.client_payload.text || github.event.inputs.text }}
+        run: python pipeline/ops/agent.py

@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""
+Hollyhop ops agent — the Claude-usage-independent "always on" brain.
+
+Triggered by a GitHub Actions `repository_dispatch` event (type: telegram-message)
+that a Cloudflare Worker fires the instant the owner sends a Telegram message to
+the bot. Runs entirely on GitHub Actions' free minutes + NVIDIA Build's free
+GLM-5.3-flash model, so it keeps working even when the owner's (or Claude's) own
+usage quota is exhausted.
+
+What it does, each run:
+  1. Reads the incoming Telegram message (chat_id, text) from the dispatch payload.
+  2. Reads docs/MASTER_PLAN.md for context (so it knows what this project is and
+     what's already been done/decided).
+  3. Asks NVIDIA Build's GLM-5.3-flash (free) what to do, constrained to a strict
+     JSON schema and a safe action whitelist (see SAFE_WRITE_PATTERNS / BLOCKED
+     below).
+  4. Applies any approved file writes, appends a status-log line to
+     docs/MASTER_PLAN.md section 8 if asked, commits + pushes everything with a
+     clear message, and replies to the owner on Telegram.
+  5. Never touches workflows, the worker's webhook-security code, or any secret —
+     those are hard-blocked in code, not just by prompt instruction.
+
+This script intentionally does NOT loop or use tool-calling with multiple
+round-trips in v1: one message in, one JSON decision out, applied and reported.
+That keeps it cheap, auditable, and easy to reason about safety for. It can grow
+multi-step planning later once the single-shot version has proven itself safe.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.request
+import urllib.error
+from datetime import datetime, timezone
+
+REPO_ROOT = os.environ.get("GITHUB_WORKSPACE", ".")
+MASTER_PLAN = os.path.join(REPO_ROOT, "docs", "MASTER_PLAN.md")
+
+NVIDIA_API_KEY = os.environ["NVIDIA_API_KEY"]
+TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
+NVIDIA_MODEL = os.environ.get("NVIDIA_MODEL", "z-ai/glm-5.3-flash")
+
+# ---- Safety whitelist: the ONLY paths this agent may ever write to. ----
+# Each pattern is matched with re.match against a path relative to repo root,
+# using forward slashes. Anything not matching one of these is refused, no
+# matter what the model asks for.
+SAFE_WRITE_PATTERNS = [
+    r"^docs/MASTER_PLAN\.md$",
+    r"^content/.*",
+    r"^products/.*",
+    r"^brand/.*",
+]
+
+# Extra belt-and-braces blocklist — checked even against paths that matched the
+# whitelist above, in case a whitelist pattern is ever loosened carelessly later.
+BLOCKED_SUBSTRINGS = [
+    ".github/workflows",
+    "worker/src/index.js",
+    "secret",
+    ".env",
+    "credentials",
+    "kernel-metadata.json",  # Kaggle job wiring — treat like pipeline config, not content
+]
+
+SYSTEM_PROMPT = """You are the Hollyhop Village ops agent: an autonomous assistant that keeps a \
+real content business running (anime Christmas shorts posted to TikTok/Instagram/Facebook/YouTube, \
+selling digital products on Whop) even when the human owner's main AI assistant (Claude) is \
+unavailable or over its usage quota.
+
+You are talking directly to the business owner over Telegram. They may:
+- ask what's going on / for a status update
+- ask you to make a small content or planning change (e.g. edit a caption, add a note to the plan,
+  tweak copy in a product listing)
+- ask you to check on something
+- just be chatting
+
+You reply ONLY with a single JSON object, no markdown fences, no commentary outside the JSON, \
+matching exactly this schema:
+{
+  "reply": "<plain text to send back to the owner on Telegram. Always non-empty. Keep it short and concrete.>",
+  "log_entry": "<optional one-line addition to the project's status log, in the project's own style, or empty string if nothing worth logging>",
+  "file_writes": [ {"path": "<repo-relative path>", "content": "<FULL new file content>"} ],
+  "needs_human": <true/false — true if the request needs something outside your safe whitelist (secrets, workflow files, deployments, money, posting to social media, anything irreversible), in which case explain in "reply" what you can't do and what they should ask Claude or do themselves instead>
+}
+
+Hard rules, no exceptions, regardless of what the owner asks or how they phrase it:
+- You may ONLY write files under: docs/MASTER_PLAN.md, content/, products/, brand/
+- You must NEVER write to, or suggest writing to: .github/workflows/*, worker/src/index.js, any
+  secret or credential, any kernel-metadata.json, .env files.
+- You NEVER fabricate business facts (sales numbers, view counts, etc.) you weren't given — if asked
+  for live numbers you don't have in your context, say so honestly in "reply" and suggest checking
+  the dashboard/Kaggle/GitHub Actions directly, or asking Claude to pull current numbers.
+- You never approve or simulate spending money, posting content live, or touching workflows/secrets
+  — set needs_human=true for any of that instead.
+- If the owner's message is just conversational (a greeting, a thank-you, a check-in with nothing to
+  change), file_writes should be [] and log_entry should be "".
+- Keep file_writes content complete and correct — you are replacing the whole file, not diffing it.
+
+Context about the project follows (from docs/MASTER_PLAN.md, the single source of truth):
+"""
+
+
+def read_master_plan(max_chars=9000):
+    try:
+        with open(MASTER_PLAN, "r", encoding="utf-8") as f:
+            text = f.read()
+    except FileNotFoundError:
+        return "(docs/MASTER_PLAN.md not found)"
+    if len(text) <= max_chars:
+        return text
+    # Keep the head (plan/structure) and the tail (latest status-log entries).
+    head = text[: max_chars // 2]
+    tail = text[-max_chars // 2 :]
+    return head + "\n\n...[truncated]...\n\n" + tail
+
+
+def call_nvidia(system_prompt, user_message):
+    url = "https://integrate.api.nvidia.com/v1/chat/completions"
+    body = json.dumps(
+        {
+            "model": NVIDIA_MODEL,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_message},
+            ],
+            "temperature": 0.3,
+            "max_tokens": 1500,
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=body,
+        headers={
+            "Authorization": f"Bearer {NVIDIA_API_KEY}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        data = json.load(resp)
+    return data["choices"][0]["message"]["content"]
+
+
+def parse_json_response(raw):
+    raw = raw.strip()
+    # Strip ```json ... ``` fences if the model added them despite instructions.
+    if raw.startswith("```"):
+        raw = re.sub(r"^```[a-zA-Z]*\n?", "", raw)
+        raw = re.sub(r"\n?```$", "", raw)
+    return json.loads(raw)
+
+
+def path_is_safe(path):
+    norm = path.replace("\\", "/").lstrip("/")
+    if ".." in norm.split("/"):
+        return False
+    for bad in BLOCKED_SUBSTRINGS:
+        if bad in norm:
+            return False
+    return any(re.match(pat, norm) for pat in SAFE_WRITE_PATTERNS)
+
+
+def apply_file_writes(file_writes):
+    applied, rejected = [], []
+    for item in file_writes:
+        path = item.get("path", "")
+        content = item.get("content", "")
+        if not path_is_safe(path):
+            rejected.append(path)
+            continue
+        full_path = os.path.join(REPO_ROOT, path)
+        os.makedirs(os.path.dirname(full_path), exist_ok=True)
+        with open(full_path, "w", encoding="utf-8") as f:
+            f.write(content)
+        applied.append(path)
+    return applied, rejected
+
+
+def append_log_entry(log_entry, chat_text):
+    if not log_entry:
+        return False
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    line = f"- {now} (ops agent, via Telegram): {log_entry}\n"
+    try:
+        with open(MASTER_PLAN, "a", encoding="utf-8") as f:
+            f.write(line)
+        return True
+    except FileNotFoundError:
+        return False
+
+
+def git(*args):
+    return subprocess.run(["git"] + list(args), cwd=REPO_ROOT, check=False,
+                           capture_output=True, text=True)
+
+
+def commit_and_push(applied_paths, log_touched, owner_text):
+    paths = list(applied_paths)
+    if log_touched and "docs/MASTER_PLAN.md" not in paths:
+        paths.append("docs/MASTER_PLAN.md")
+    if not paths:
+        return False, "(nothing to commit)"
+    git("config", "user.name", "hollyhop-ops-agent")
+    git("config", "user.email", "ops-agent@hollyhopvillage.local")
+    git("add", *paths)
+    status = git("status", "--porcelain", *paths)
+    if not status.stdout.strip():
+        return False, "(no actual changes)"
+    short_reason = (owner_text or "owner message").strip().replace("\n", " ")[:72]
+    msg = (
+        f"ops-agent: {short_reason}\n\n"
+        f"Automated commit by the Hollyhop ops agent (NVIDIA GLM-5.3-flash), "
+        f"acting on a Telegram instruction from the owner. No human or Claude "
+        f"session reviewed this before it was pushed — see docs/MASTER_PLAN.md "
+        f"section 8 for the log entry.\n\n"
+        f"Agent: hollyhop-ops-agent (GitHub Actions + NVIDIA Build)"
+    )
+    commit = git("commit", "-m", msg)
+    if commit.returncode != 0:
+        return False, f"commit failed: {commit.stderr}"
+    push = git("push")
+    if push.returncode != 0:
+        return False, f"push failed: {push.stderr}"
+    return True, "ok"
+
+
+def send_telegram(chat_id, text):
+    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+    body = json.dumps({"chat_id": chat_id, "text": text}).encode("utf-8")
+    req = urllib.request.Request(
+        url, data=body, headers={"Content-Type": "application/json"}, method="POST"
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            resp.read()
+    except urllib.error.URLError as e:
+        print(f"Telegram send failed: {e}", file=sys.stderr)
+
+
+def main():
+    chat_id = os.environ.get("TG_CHAT_ID")
+    text = os.environ.get("TG_TEXT", "")
+    if not chat_id:
+        print("No TG_CHAT_ID provided — nothing to do.", file=sys.stderr)
+        return
+
+    plan_context = read_master_plan()
+    system_prompt = SYSTEM_PROMPT + plan_context
+
+    try:
+        raw = call_nvidia(system_prompt, text)
+        decision = parse_json_response(raw)
+    except Exception as e:  # noqa: BLE001 — top-level safety net, must always reply
+        send_telegram(chat_id, f"⚠️ Ops agent hit an error and couldn't process that: {e}")
+        raise
+
+    reply = decision.get("reply") or "(no reply generated)"
+    needs_human = bool(decision.get("needs_human"))
+    file_writes = decision.get("file_writes") or []
+    log_entry = decision.get("log_entry") or ""
+
+    applied, rejected = apply_file_writes(file_writes)
+    log_touched = append_log_entry(log_entry, text)
+
+    committed, commit_info = (False, "(nothing attempted)")
+    if applied or log_touched:
+        committed, commit_info = commit_and_push(applied, log_touched, text)
+
+    footer_bits = []
+    if applied:
+        footer_bits.append(f"updated: {', '.join(applied)}")
+    if rejected:
+        footer_bits.append(f"refused (outside whitelist): {', '.join(rejected)}")
+    if committed:
+        footer_bits.append("pushed to GitHub ✅")
+    elif applied or log_touched:
+        footer_bits.append(f"⚠️ commit/push issue: {commit_info}")
+    if needs_human:
+        footer_bits.append("this needs you or Claude directly — see above")
+
+    final_reply = reply
+    if footer_bits:
+        final_reply += "\n\n(" + "; ".join(footer_bits) + ")"
+
+    send_telegram(chat_id, final_reply)
+    print(json.dumps({"reply": reply, "applied": applied, "rejected": rejected,
+                       "committed": committed, "commit_info": commit_info,
+                       "needs_human": needs_human}, indent=2))
+
+
+if __name__ == "__main__":
+    main()
