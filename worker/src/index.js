@@ -113,7 +113,7 @@ async function stats(url, env) {
 
 // ---- Owner's posting page: today's videos + captions, for posting TikTok by hand from any device ----
 const VIDEO_REPO = "naps-boy/hollyhop-videos";
-const SLOT_TIME = { 1: "2:00 PM", 2: "5:00 PM", 3: "8:00 PM", 4: "11:00 PM", 5: "2:00 AM (next day)" };
+const SLOT_TIME = { 1: "9:00 AM", 2: "2:00 PM", 3: "6:00 PM", 4: "9:00 PM", 5: "3:00 AM (next day)", 6: "12:00 midnight" };
 async function tiktokPage() {
   const r = await fetch(`https://api.github.com/repos/${VIDEO_REPO}/releases?per_page=5`, {
     headers: { "user-agent": "hollyhop-worker", accept: "application/vnd.github+json" }, cf: { cacheTtl: 300, cacheEverything: true } });

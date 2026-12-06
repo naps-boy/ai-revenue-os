@@ -1,13 +1,14 @@
-# Posts the day's videos at five time slots (UTC chosen for US/UK evening + AU morning).
-# slot 1 13:00, slot 2 16:00, slot 3 19:00, slot 4 22:00, slot 5 01:00 (next day UTC)
+# Posts the day's videos at five time slots chosen for US/Canada, UK, Switzerland and Australia.
+# UTC: slot 1 08:00 (AU evening), 2 13:00 (US morning, UK lunch), 3 17:00 (US lunch, UK/CH after work),
+#      4 20:00 (UK/EU prime, AU breakfast), 5 02:00 next day (US prime). Celebration short: post-celebrate.yml 23:00.
 name: post-videos
 on:
   schedule:
+    - cron: "0 8 * * *"
     - cron: "0 13 * * *"
-    - cron: "0 16 * * *"
-    - cron: "0 19 * * *"
-    - cron: "0 22 * * *"
-    - cron: "0 1 * * *"
+    - cron: "0 17 * * *"
+    - cron: "0 20 * * *"
+    - cron: "0 2 * * *"
   workflow_dispatch:
     inputs:
       video_id: { description: "Post one video id now (e.g. A-W1-01)", required: false }
@@ -38,8 +39,8 @@ jobs:
       - name: Pick video for this slot and download it
         run: |
           H=$(date -u +%H)
-          case "$H" in 13) S=1;; 16) S=2;; 19) S=3;; 22) S=4;; 01) S=5;; *) S=0;; esac
-          D=$(date -u +%F); [ "$H" = "01" ] && D=$(date -u -d yesterday +%F)
+          case "$H" in 08|09|10|11|12) S=1;; 13|14|15|16) S=2;; 17|18|19) S=3;; 20|21|22) S=4;; 02|03|04|05|06|07) S=5;; *) S=0;; esac
+          D=$(date -u +%F); [ "$S" = "5" ] && D=$(date -u -d yesterday +%F)
           ID="${{ github.event.inputs.video_id }}"
           if [ -z "$ID" ]; then ID=$(python pipeline/make_jobs.py "$D" --slot "$S" --id-only); fi
           [ -z "$ID" ] && { echo "nothing to post"; echo "SKIP=1" >> $GITHUB_ENV; exit 0; }

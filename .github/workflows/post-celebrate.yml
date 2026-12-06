@@ -24,7 +24,7 @@ jobs:
       - run: pip install -q requests
       - name: Post
         run: |
-          D="${{ github.event.inputs.date }}"; [ -z "$D" ] && D=$(date -u +%F)
+          D="${{ github.event.inputs.date }}"; [ -z "$D" ] && { D=$(date -u +%F); [ "$(date -u +%H)" -lt 6 ] && D=$(date -u -d yesterday +%F); }
           ID="C-$(date -d $D +%m%d)"; TAG="celebrate-$D"
           mkdir -p dist && gh release download "$TAG" -p "$ID.*" -D dist || { echo "no celebration video for $D - skipping"; exit 0; }
           if [ -f "dist/$ID.posted" ]; then echo "$ID already posted - skip"; exit 0; fi
