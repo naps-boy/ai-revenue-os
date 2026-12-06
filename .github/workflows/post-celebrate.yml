@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       date: { description: "Date of the video (YYYY-MM-DD); empty = today UTC", required: false }
+      only: { description: "Platforms, e.g. instagram,facebook (manual retries only)", required: false, default: "instagram,facebook" }
 permissions:
   contents: write
 jobs:
@@ -26,9 +27,10 @@ jobs:
         run: |
           D="${{ github.event.inputs.date }}"; [ -z "$D" ] && { D=$(date -u +%F); [ "$(date -u +%H)" -lt 6 ] && D=$(date -u -d yesterday +%F); }
           ID="C-$(date -d $D +%m%d)"; TAG="celebrate-$D"
+          ONLY="${{ github.event.inputs.only }}"; [ -z "$ONLY" ] && ONLY="instagram,facebook"
           mkdir -p dist && gh release download "$TAG" -p "$ID.*" -D dist || { echo "no celebration video for $D - skipping"; exit 0; }
           if [ -f "dist/$ID.posted" ]; then echo "$ID already posted - skip"; exit 0; fi
-          python pipeline/posting/post.py "dist/$ID.json" --only instagram,facebook
+          python pipeline/posting/post.py "dist/$ID.json" --only "$ONLY"
           cat "dist/$ID.posted.json"
           if grep -q ERROR "dist/$ID.posted.json"; then echo "::error::posting failed"; exit 1; fi
           cp "dist/$ID.posted.json" "$ID.posted" && gh release upload "$TAG" "$ID.posted" --clobber
