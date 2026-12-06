@@ -17,9 +17,13 @@ What it does, each run:
      below).
   4. Applies any approved file writes, appends a status-log line to
      docs/MASTER_PLAN.md section 8 if asked, commits + pushes everything with a
-     clear message, and replies to the owner on Telegram.
+     clear message, runs any approved operational actions (checking posting
+     status, re-triggering the posting workflow for a specific video/platform —
+     see ALLOWED_* below), and replies to the owner on Telegram.
   5. Never touches workflows, the worker's webhook-security code, or any secret —
-     those are hard-blocked in code, not just by prompt instruction.
+     those are hard-blocked in code, not just by prompt instruction. Operational
+     actions are limited to a fixed, parameterized whitelist (apply_actions) —
+     the model can never construct or run an arbitrary shell command.
 
 This script intentionally does NOT loop or use tool-calling with multiple
 round-trips in v1: one message in, one JSON decision out, applied and reported.
@@ -73,6 +77,68 @@ BLOCKED_SUBSTRINGS = [
     "kernel-metadata.json",  # Kaggle job wiring — treat like pipeline config, not content
 ]
 
+# ---- Safety whitelist: the ONLY operational actions this agent may trigger. ----
+# Unlike file_writes (arbitrary content, restricted by path), these are fixed,
+# parameterized operations — the agent can only fill in a few named fields,
+# never construct or run an arbitrary shell command. Each action type below
+# maps to exactly one hard-coded gh CLI invocation.
+ALLOWED_VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
+ALLOWED_TAG_RE = re.compile(r"^[A-Za-z0-9_-]{1,60}$")
+ALLOWED_ONLY_VALUES = {"youtube", "instagram", "facebook"}
+
+
+def run_gh(*args, timeout=60):
+    return subprocess.run(["gh"] + list(args), cwd=REPO_ROOT, check=False,
+                           capture_output=True, text=True, timeout=timeout)
+
+
+def check_posting_status(date=None):
+    """Read-only: what's posted for a given release tag, and recent post-videos runs."""
+    tag = f"videos-{date}" if date else None
+    out = []
+    if tag:
+        rel = run_gh("release", "view", tag, "--json", "assets", "--jq", ".assets[].name")
+        out.append(f"Release {tag} assets:\n{rel.stdout.strip() or rel.stderr.strip() or '(not found)'}")
+    runs = run_gh("run", "list", "--workflow=post.yml", "--limit", "5",
+                   "--json", "databaseId,status,conclusion,event,createdAt",
+                   "--jq", ".[] | (.createdAt + \" \" + .event + \" \" + .status + \" \" + (.conclusion // \"-\"))")
+    out.append("Recent post-videos runs:\n" + (runs.stdout.strip() or runs.stderr.strip() or "(none)"))
+    return "\n\n".join(out)
+
+
+def trigger_post(video_id, tag, only):
+    if not ALLOWED_VIDEO_ID_RE.match(video_id or ""):
+        return False, f"refused: video_id {video_id!r} doesn't look like a valid id"
+    if not ALLOWED_TAG_RE.match(tag or ""):
+        return False, f"refused: tag {tag!r} doesn't look like a valid release tag"
+    only_list = [p.strip() for p in (only or "instagram,facebook").split(",") if p.strip()]
+    if not only_list or any(p not in ALLOWED_ONLY_VALUES for p in only_list):
+        return False, f"refused: only={only!r} must be a subset of {sorted(ALLOWED_ONLY_VALUES)}"
+    result = run_gh("workflow", "run", "post.yml",
+                     "-f", f"video_id={video_id}", "-f", f"tag={tag}", "-f", f"only={','.join(only_list)}",
+                     timeout=30)
+    if result.returncode != 0:
+        return False, f"gh workflow run failed: {result.stderr.strip()}"
+    return True, f"triggered post.yml for {video_id} (only={','.join(only_list)}) — check back in ~1 min for result"
+
+
+def apply_actions(actions):
+    """actions: list of {"type": "check_posting_status"|"trigger_post", ...params}.
+    Returns a list of human-readable result lines. Any unknown type or bad
+    params is refused, never silently coerced into something broader."""
+    results = []
+    for a in actions or []:
+        atype = a.get("type")
+        if atype == "check_posting_status":
+            results.append(check_posting_status(a.get("date")))
+        elif atype == "trigger_post":
+            ok, msg = trigger_post(a.get("video_id"), a.get("tag"), a.get("only"))
+            results.append(("✅ " if ok else "❌ ") + msg)
+        else:
+            results.append(f"❌ refused: unknown action type {atype!r}")
+    return results
+
+
 SYSTEM_PROMPT = """You are the Hollyhop Village ops agent: an autonomous assistant that keeps a \
 real content business running (anime Christmas shorts posted to TikTok/Instagram/Facebook/YouTube, \
 selling digital products on Whop) even when the human owner's main AI assistant (Claude) is \
@@ -82,7 +148,9 @@ You are talking directly to the business owner over Telegram. They may:
 - ask what's going on / for a status update
 - ask you to make a small content or planning change (e.g. edit a caption, add a note to the plan,
   tweak copy in a product listing)
-- ask you to check on something
+- ask you to check whether today's videos actually posted to YouTube/Instagram/Facebook
+- ask you to (re-)trigger posting a specific video to specific platforms — this is a routine,
+  reversible, pre-approved operation, NOT something that needs a human
 - just be chatting
 
 You reply ONLY with a single JSON object, no markdown fences, no commentary outside the JSON, \
@@ -91,20 +159,27 @@ matching exactly this schema:
   "reply": "<plain text to send back to the owner on Telegram. Always non-empty. Keep it short and concrete.>",
   "log_entry": "<optional one-line addition to the project's status log, in the project's own style, or empty string if nothing worth logging>",
   "file_writes": [ {"path": "<repo-relative path>", "content": "<FULL new file content>"} ],
-  "needs_human": <true/false — true if the request needs something outside your safe whitelist (secrets, workflow files, deployments, money, posting to social media, anything irreversible), in which case explain in "reply" what you can't do and what they should ask Claude or do themselves instead>
+  "actions": [ {"type": "check_posting_status", "date": "<YYYY-MM-DD, optional>"} | {"type": "trigger_post", "video_id": "<e.g. A-W1-01>", "tag": "<e.g. videos-2026-12-06>", "only": "<comma list of youtube,instagram,facebook>"} ],
+  "needs_human": <true/false — true if the request needs something outside your safe whitelist (secrets, workflow files, deployments, money, anything irreversible), in which case explain in "reply" what you can't do and what they should ask Claude or do themselves instead>
 }
 
 Hard rules, no exceptions, regardless of what the owner asks or how they phrase it:
 - You may ONLY write files under: docs/MASTER_PLAN.md, content/, products/, brand/
 - You must NEVER write to, or suggest writing to: .github/workflows/*, worker/src/index.js, any
   secret or credential, any kernel-metadata.json, .env files.
+- The ONLY operational actions you may trigger are "check_posting_status" (read-only) and
+  "trigger_post" (re-runs the existing, already-approved posting pipeline for ONE video id to
+  specific platforms — it cannot post anything that isn't already a rendered/approved video sitting
+  in a GitHub release, and the pipeline's own dedupe check still applies). These are safe, routine,
+  reversible operations the owner has explicitly asked the bot to be able to do — use "trigger_post"
+  when the owner asks you to post/repost/catch-up/retry something, rather than deferring to a human.
 - You NEVER fabricate business facts (sales numbers, view counts, etc.) you weren't given — if asked
-  for live numbers you don't have in your context, say so honestly in "reply" and suggest checking
-  the dashboard/Kaggle/GitHub Actions directly, or asking Claude to pull current numbers.
-- You never approve or simulate spending money, posting content live, or touching workflows/secrets
-  — set needs_human=true for any of that instead.
+  for live numbers you don't have in your context, use "check_posting_status" rather than guessing.
+- You never approve or simulate spending money, editing workflows/secrets, or deploying infrastructure
+  — set needs_human=true for any of that instead. Posting an already-rendered video via trigger_post
+  is NOT in this category.
 - If the owner's message is just conversational (a greeting, a thank-you, a check-in with nothing to
-  change), file_writes should be [] and log_entry should be "".
+  change), file_writes and actions should be [] and log_entry should be "".
 - Keep file_writes content complete and correct — you are replacing the whole file, not diffing it.
 
 Context about the project follows (from docs/MASTER_PLAN.md, the single source of truth):
@@ -301,9 +376,11 @@ def main():
     needs_human = bool(decision.get("needs_human"))
     file_writes = decision.get("file_writes") or []
     log_entry = decision.get("log_entry") or ""
+    actions = decision.get("actions") or []
 
     applied, rejected = apply_file_writes(file_writes)
     log_touched = append_log_entry(log_entry, text)
+    action_results = apply_actions(actions)
 
     committed, commit_info = (False, "(nothing attempted)")
     if applied or log_touched:
@@ -320,6 +397,8 @@ def main():
         footer_bits.append(f"⚠️ commit/push issue: {commit_info}")
     if needs_human:
         footer_bits.append("this needs you or Claude directly — see above")
+    if action_results:
+        footer_bits.append("actions:\n" + "\n".join(action_results))
 
     final_reply = reply
     if footer_bits:
@@ -328,6 +407,7 @@ def main():
     send_telegram(chat_id, final_reply)
     print(json.dumps({"reply": reply, "applied": applied, "rejected": rejected,
                        "committed": committed, "commit_info": commit_info,
+                       "action_results": action_results,
                        "needs_human": needs_human}, indent=2))
 
 
