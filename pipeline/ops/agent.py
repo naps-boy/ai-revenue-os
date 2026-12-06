@@ -147,7 +147,7 @@ def call_nvidia(system_prompt, user_message):
         },
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    with urllib.request.urlopen(req, timeout=110) as resp:
         data = json.load(resp)
     msg = data["choices"][0]["message"]
     content = msg.get("content")
