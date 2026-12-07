@@ -219,3 +219,4 @@ Honest gaps found while reconciling:
 - 2026-12-06 13:19 UTC (ops agent, via Telegram): Checked posting status for Instagram and Facebook on 2026-12-06
 - 2026-12-07 16:10 UTC (ops agent, via Telegram): Added creative guidelines doc (CREATIVE_GUIDELINES.md).
 - 2026-12-07 16:12 UTC (ops agent, via Telegram): Checked posting status for 2026-12-07
+- 2026-12-07 16:16 UTC (ops agent, via Telegram): ✅ Updated posting schedule: all future videos will be cross‑posted to Facebook, Instagram, and YouTube using the current caption (slight tweak applied).
