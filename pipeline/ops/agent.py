@@ -342,7 +342,8 @@ def _load_bot_videos():
 
 CAT_ALIAS = {"biblical": "bible", "bible story": "bible", "emotion": "emotional", "what if": "whatif", "what-if": "whatif",
              "what_if": "whatif", "2027": "whatif", "flexible": "flex", "comedy": "flex", "romance": "flex", "quiz": "flex",
-             "dilemma": "flex", "scary": "horror", "mystery": "horror", "santa wish": "wish", "santa": "wish", "wishes": "wish"}
+             "dilemma": "flex", "scary": "horror", "mystery": "horror", "santa wish": "wish", "santa": "wish", "wishes": "wish",
+             "hollyhop village": "hollyhop", "hollyhop": "hollyhop", "mira": "hollyhop", "village": "hollyhop"}
 
 
 def t_add_videos(a):

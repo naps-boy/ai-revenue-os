@@ -35,6 +35,10 @@ TikTok, so the content changes significantly.
 - Later: expand the anime character pack with more characters; make the store games
   more complex.
 
+**Owner rules added Dec 8 (evening):**
+- **Slot 4 (21:00 WAT) is now a daily Hollyhop Village story** in place of the flexible slot: our own characters Mira, Bramble and Grandpa Otto (see brand/brand_a_hollyhop.md), cozy anime look, one complete story with a clear ending, same length, tension and Santa rules as the other stories.
+- **Santa midnight wishes are always 3D** (Pixar-style CGI look, rendered on a 3D-capable model with extra steps and motion frames). Take the time to make them look great.
+
 **Owner rules added Dec 8, after watching the first new videos:**
 - **Every story must END clearly.** Say plainly what happened and what it means, so
   someone watching for the first time understands. No vague cliffhangers, no "you
