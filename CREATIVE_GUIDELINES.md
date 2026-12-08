@@ -45,8 +45,8 @@ TikTok, so the content changes significantly.
   saying the story is fiction or a what-if ("This is a fictional what-if…" is banned
   in the narration). The title/hook can still say "What if…".
 - **Length (updated after watching, Dec 8):** most videos 35-55 seconds (about
-  90-125 words over 7-9 scenes). Go longer only when a story truly needs it, at most
-  one or two long ones a day. Keep the clear ending: tighten the middle, never the end.
+  90-125 words over 7-9 scenes). Go longer only when a story truly needs it (up to 90 seconds,
+  about 200 words), at most one or two long ones a day. Keep the clear ending: tighten the middle, never the end.
 - **Tension between scenes:** before a reveal, hold a short silent beat (the music
   dips), let a soft heartbeat or rising tone build underneath, and use short punchy
   lines ("Then, someone knocked."). In the content file a scene can set

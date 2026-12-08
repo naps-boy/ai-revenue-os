@@ -509,7 +509,7 @@ DOING THE WORK WELL
   most captivating hook, straight into the story (never say "this is fiction" or "this is a what-if" in the narration);
   build, escalate, twist; and the ENDING must say plainly what happened and what it means, so a first-time viewer
   understands (no vague cliffhangers); then the comment question. LENGTH: most videos 35-55 s = about 90-125 words
-  over 7-9 shots; longer only when the story truly needs it (max 1-2 long ones a day) - tighten the middle, never the
+  over 7-9 shots; longer only when the story truly needs it (never over 90 s / ~200 words, max 1-2 long ones a day) - tighten the middle, never the
   ending. TENSION: before a reveal give the shot "beat": 0.4-0.8 (a held breath, music dips) and soft tension sounds
   "sfx": ["heartbeat@0"] or ["riser@0"] or ["drone@0"]; use short punchy lines before reveals. Santa in most non-bible
   videos; American English; bible stories respectful and accurate. Image prompts: anime tags style, start with who is in it (1boy, 1girl, 2girls, crowd,
