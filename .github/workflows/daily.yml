@@ -13,6 +13,9 @@ on:
       reuse_art: { description: "true = reuse the last Kaggle art (re-render only)", required: false, default: "false" }
 permissions:
   contents: write
+concurrency:  # one Kaggle day-job at a time: a second build waits instead of overwriting the first's art
+  group: kaggle-hollyhop-day
+  cancel-in-progress: false
 jobs:
   generate:
     runs-on: ubuntu-latest

@@ -193,6 +193,105 @@ V.append(video("B-W2-05", "2026-12-08", "horror", "The 3:33 Christmas Train",
     hl=("1946", "3:33", "train", "staring", "ticket", "missing", "face")))
 
 
+# ============================ DEC 9 (slots 2-5) ============================
+D = "2026-12-09"
+
+V.append(video("B-W2-06", D, "emotional", "Two Plates",
+    "She set the table for two. He'd been gone a year.",
+    "Do you know someone spending Christmas alone?",
+    [
+        S("1girl, old woman, grey hair in a bun, knitted cardigan, setting a small kitchen table for two with plates and candles on christmas eve, snow outside the window, warm lamp",
+          "Every Christmas Eve for fifty-one years, Martha set the table for two."),
+        S("old framed wedding photo of a young couple on a kitchen shelf, candle light, christmas decorations, no humans",
+          "Two plates. Two candles. Two glasses. Even this year. Even though Harold was gone."),
+        S("1girl, old woman, grey hair in a bun, knitted cardigan, sitting alone at a table looking at an empty chair across from her, tears, a small santa claus figurine on the table, snow outside, dim light",
+          "She sat down. She looked at his empty chair. And for the first time, she let herself cry.", light=0.85),
+        S("close-up of an old wooden front door with a christmas wreath, someone knocking from outside, warm light under the door, no humans",
+          "Then, at seven o'clock, someone knocked.", sfx=["thump@0.2", "thump@0.6"]),
+        S("1boy, child, 8 years old boy, red santa hat, puffy jacket, holding a plate of burnt cookies, standing at a snowy doorstep at night, shy smile",
+          "It was the boy from next door. Eight years old. In a Santa hat. Holding a plate of burnt cookies."),
+        S("1boy, child, 8 years old boy, red santa hat, looking up shyly, snow falling, porch light, close-up",
+          "My mom works tonight, he said. I saw two plates through your window. Is someone coming?"),
+        S("1girl, old woman, grey hair in a bun, knitted cardigan, smiling through tears at the doorway, gesturing inside, warm light from the house",
+          "Martha looked back at the empty chair. Then at him. Yes, she said. You are.", warm=True),
+        S("1girl and 1boy, old woman and little boy in a santa hat sitting at a candlelit table eating cookies and laughing, christmas tree, warm golden light",
+          "That night, the second plate wasn't empty. For the first time in a year.", sfx=["glow@0.2"]),
+    ],
+    "Fifty-one Christmases. One empty chair. One knock."))
+
+V.append(video("B-W2-07", D, "whatif", "What If Every Christmas Wish Came True?",
+    "What if every Christmas wish came true at once?",
+    "What would your one wish be?",
+    [
+        S("crowd, huge city square at night on christmas eve, giant clock tower showing almost midnight, thousands of people looking up, snow, christmas lights",
+          "This is a fictional what-if. Christmas Eve, 11:59. Every person on Earth makes one wish."),
+        S("night sky over a city, a wave of golden light sweeping across the sky, silhouette of santa claus and his sleigh flying across the full moon, no humans",
+          "At midnight, a light sweeps across the sky. And every single wish comes true.", flash=True, sfx=["glow@0.1"]),
+        S("1girl, child, hugging a puppy in a bedroom full of new toys and wrapped presents, christmas tree, joyful, warm light",
+          "At first it's beautiful. Kids get their puppies. Families get their lost ones back home.", warm=True),
+        S("city street completely jammed with hundreds of identical orange sports cars, snow, christmas lights, overhead view, no humans",
+          "Then it gets weird. Two million people wished for a Lamborghini. The roads are gone.", sfx=["thump@0.3"]),
+        S("1boy, man in a suit standing in a grocery store staring at a sandwich price tag in shock, bundles of cash in his arms, santa hat on the shop worker behind him",
+          "Everyone wished to be rich. So by breakfast, money is worthless. A sandwich costs a million dollars."),
+        S("tropical beach city with palm trees buried under deep snow, people in swimsuits shivering, giant snowman, comedic, wide shot, crowd",
+          "Millions wished for a white Christmas. Miami is under nine feet of snow."),
+        S("1girl, child, little girl sitting beside a hospital bed holding her sleeping mother's hand, small christmas tree on the table, dim blue light",
+          "But in a hospital room, one little girl didn't wish for anything for herself.", tint="blue", light=0.85),
+        S("2girls, mother waking up in a hospital bed hugging her little daughter, tears of joy, golden sunlight through the window, christmas",
+          "She wished for her mom to wake up. In a world gone crazy, it was the only wish that really mattered.",
+          warm=True, sfx=["glow@0.2"]),
+    ],
+    "Be careful what the whole world wishes for. A fictional what-if."))
+
+V.append(video("B-W2-08", D, "flex", "Santa's Performance Review",
+    "Santa got called into a meeting with HR…",
+    "What would you write to Santa this year?",
+    [
+        S("1boy, santa claus sitting nervously in an office chair across a desk from a stern elf manager with glasses and a laptop, modern office, christmas decorations, comedic",
+          "This year, Santa got called into a meeting with HR."),
+        S("1boy, stern elf manager with glasses pointing at a chart on a screen, office, comedic, christmas",
+          "Mister Claus. You worked one night last year. One. Then took eleven months of vacation."),
+        S("1boy, santa claus caught eating a cookie, cookie crumbs on his beard, embarrassed face, office, comedic",
+          "You ate four hundred million cookies on the job. That's a health and safety violation."),
+        S("group of reindeer holding protest signs in the snow outside a workshop, angry faces, comedic, no humans",
+          "The reindeer have joined a union. They want dental."),
+        S("1boy, stern elf manager holding up a smartphone showing a delivery drone, raised eyebrow, office, comedic",
+          "And people get packages in one day now. You deliver once a year. Explain that."),
+        S("1boy, santa claus calmly sliding a single folded handwritten letter across a desk, gentle smile, warm light",
+          "Santa didn't argue. He just slid one letter across the table."),
+        S("close-up of a child's handwritten letter with a crayon drawing of a family, tear drop stain, christmas, no humans",
+          "Dear Santa. I don't need toys. Can you just make my daddy come home for Christmas?"),
+        S("1boy, stern elf manager wiping a tear, closing his laptop, santa claus smiling beside him, office, warm light",
+          "The meeting ended early. HR approved the overtime.", warm=True, sfx=["glow@0.3"]),
+    ],
+    "Even Santa has a boss. Turns out the boss has a heart."))
+
+V.append(video("B-W2-09", D, "horror", "The Tree in the Attic",
+    "The Christmas tree came with the house…",
+    "Would you keep the tree or burn it?",
+    [
+        S("dusty old attic with a single decorated christmas tree standing in a beam of moonlight, old vintage ornaments, cobwebs, no humans",
+          "The Millers bought an old house in November. In the attic, they found a Christmas tree. Already decorated.", light=0.85),
+        S("close-up of vintage christmas ornaments, each a tiny old family photograph with the faces scratched out, dusty branches, no humans",
+          "Every ornament was a tiny photo of a family of four. Every face was scratched out.", sfx=["sting@0.4"]),
+        S("1boy, father in a winter coat dragging a decorated christmas tree to a trash bin outside a house at night, snow",
+          "Dad threw it in the trash that night."),
+        S("dark living room at dawn, the same old christmas tree standing in the corner fully lit, its plug lying on the floor unconnected, no humans",
+          "The next morning, it was standing in the living room. Lights on. Plugged into nothing.", sfx=["thump@0.2"]),
+        S("1girl, child, young girl in pajamas holding a small photo ornament in shaking hands, staring at it in fear, dark room, tree lights",
+          "Their daughter Emma found a new ornament. A photo of her family. Taken last night. From inside her room.", light=0.8),
+        S("a small vintage santa claus figure sitting on top of a christmas tree in a dark room, its head turned to the side, smiling, glowing eyes, no humans",
+          "At the top, where the star should be, sat a little Santa. Every night, its head turned a little more toward the stairs.",
+          light=0.75),
+        S("dark staircase at night, christmas lights glowing faintly at the bottom, pine needles scattered on the steps, no humans",
+          "On Christmas Eve, Emma heard the ornaments jingling. Coming up the stairs.", tint="blue", sfx=["bell@0.3", "gasp@1.5"]),
+        S("dusty attic at morning, the old christmas tree back in its corner, one new ornament with a photo of a young girl with her face scratched out, no humans",
+          "In the morning, the tree was back in the attic. With one new ornament. Emma's face. Scratched out.",
+          light=0.75, sfx=["sting@0.6"]),
+    ],
+    "Some decorations come with the house. A fictional Christmas horror story."))
+
+
 if __name__ == "__main__":
     ids = [v["id"] for v in V]
     assert len(ids) == len(set(ids)), "duplicate id"

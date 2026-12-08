@@ -439,5 +439,325 @@
     "cta": "none",
     "ai_label": true,
     "made_for_kids": false
+  },
+  {
+    "id": "B-W2-06",
+    "date": "2026-12-09",
+    "slot": 2,
+    "format": "Emotional",
+    "category": "emotional",
+    "title": "Two Plates",
+    "hook": "She set the table for two. He'd been gone a year.",
+    "question": "Do you know someone spending Christmas alone?",
+    "look": "anime screencap, cinematic lighting, emotional atmosphere, soft bokeh, christmas, highly detailed",
+    "voice": "af_heart",
+    "music": "heartfelt",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1girl, old woman, grey hair in a bun, knitted cardigan, setting a small kitchen table for two with plates and candles on christmas eve, snow outside the window, warm lamp",
+        "narration": "Every Christmas Eve for fifty-one years, Martha set the table for two."
+      },
+      {
+        "type": "V",
+        "prompt": "old framed wedding photo of a young couple on a kitchen shelf, candle light, christmas decorations, no humans",
+        "narration": "Two plates. Two candles. Two glasses. Even this year. Even though Harold was gone."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, old woman, grey hair in a bun, knitted cardigan, sitting alone at a table looking at an empty chair across from her, tears, a small santa claus figurine on the table, snow outside, dim light",
+        "narration": "She sat down. She looked at his empty chair. And for the first time, she let herself cry.",
+        "light": 0.85
+      },
+      {
+        "type": "V",
+        "prompt": "close-up of an old wooden front door with a christmas wreath, someone knocking from outside, warm light under the door, no humans",
+        "narration": "Then, at seven o'clock, someone knocked.",
+        "sfx": [
+          "thump@0.2",
+          "thump@0.6"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, child, 8 years old boy, red santa hat, puffy jacket, holding a plate of burnt cookies, standing at a snowy doorstep at night, shy smile",
+        "narration": "It was the boy from next door. Eight years old. In a Santa hat. Holding a plate of burnt cookies."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, child, 8 years old boy, red santa hat, looking up shyly, snow falling, porch light, close-up",
+        "narration": "My mom works tonight, he said. I saw two plates through your window. Is someone coming?"
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, old woman, grey hair in a bun, knitted cardigan, smiling through tears at the doorway, gesturing inside, warm light from the house",
+        "narration": "Martha looked back at the empty chair. Then at him. Yes, she said. You are.",
+        "warm": true
+      },
+      {
+        "type": "V",
+        "prompt": "1girl and 1boy, old woman and little boy in a santa hat sitting at a candlelit table eating cookies and laughing, christmas tree, warm golden light",
+        "narration": "That night, the second plate wasn't empty. For the first time in a year.",
+        "sfx": [
+          "glow@0.2"
+        ]
+      }
+    ],
+    "caption": "Fifty-one Christmases. One empty chair. One knock.\n\nDo you know someone spending Christmas alone?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#christmas",
+      "#christmasstory",
+      "#emotional",
+      "#family",
+      "#storytime",
+      "#animation",
+      "#shortdrama"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  },
+  {
+    "id": "B-W2-07",
+    "date": "2026-12-09",
+    "slot": 3,
+    "format": "What If",
+    "category": "whatif",
+    "title": "What If Every Christmas Wish Came True?",
+    "hook": "What if every Christmas wish came true at once?",
+    "question": "What would your one wish be?",
+    "look": "anime screencap, cinematic lighting, epic scale, dramatic sky, volumetric lighting, highly detailed",
+    "voice": "am_michael",
+    "music": "tension_build",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "crowd, huge city square at night on christmas eve, giant clock tower showing almost midnight, thousands of people looking up, snow, christmas lights",
+        "narration": "This is a fictional what-if. Christmas Eve, 11:59. Every person on Earth makes one wish."
+      },
+      {
+        "type": "V",
+        "prompt": "night sky over a city, a wave of golden light sweeping across the sky, silhouette of santa claus and his sleigh flying across the full moon, no humans",
+        "narration": "At midnight, a light sweeps across the sky. And every single wish comes true.",
+        "flash": true,
+        "sfx": [
+          "glow@0.1"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, hugging a puppy in a bedroom full of new toys and wrapped presents, christmas tree, joyful, warm light",
+        "narration": "At first it's beautiful. Kids get their puppies. Families get their lost ones back home.",
+        "warm": true
+      },
+      {
+        "type": "V",
+        "prompt": "city street completely jammed with hundreds of identical orange sports cars, snow, christmas lights, overhead view, no humans",
+        "narration": "Then it gets weird. Two million people wished for a Lamborghini. The roads are gone.",
+        "sfx": [
+          "thump@0.3"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, man in a suit standing in a grocery store staring at a sandwich price tag in shock, bundles of cash in his arms, santa hat on the shop worker behind him",
+        "narration": "Everyone wished to be rich. So by breakfast, money is worthless. A sandwich costs a million dollars."
+      },
+      {
+        "type": "V",
+        "prompt": "tropical beach city with palm trees buried under deep snow, people in swimsuits shivering, giant snowman, comedic, wide shot, crowd",
+        "narration": "Millions wished for a white Christmas. Miami is under nine feet of snow."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, little girl sitting beside a hospital bed holding her sleeping mother's hand, small christmas tree on the table, dim blue light",
+        "narration": "But in a hospital room, one little girl didn't wish for anything for herself.",
+        "tint": "blue",
+        "light": 0.85
+      },
+      {
+        "type": "V",
+        "prompt": "2girls, mother waking up in a hospital bed hugging her little daughter, tears of joy, golden sunlight through the window, christmas",
+        "narration": "She wished for her mom to wake up. In a world gone crazy, it was the only wish that really mattered.",
+        "warm": true,
+        "sfx": [
+          "glow@0.2"
+        ]
+      }
+    ],
+    "caption": "Be careful what the whole world wishes for. A fictional what-if.\n\nWhat would your one wish be?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#christmas",
+      "#whatif",
+      "#jesus",
+      "#2027",
+      "#storytime",
+      "#animation",
+      "#fiction"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  },
+  {
+    "id": "B-W2-08",
+    "date": "2026-12-09",
+    "slot": 4,
+    "format": "Flexible",
+    "category": "flex",
+    "title": "Santa's Performance Review",
+    "hook": "Santa got called into a meeting with HR…",
+    "question": "What would you write to Santa this year?",
+    "look": "anime screencap, cinematic lighting, vibrant colors, christmas, highly detailed",
+    "voice": "af_bella",
+    "music": "cozy_village",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus sitting nervously in an office chair across a desk from a stern elf manager with glasses and a laptop, modern office, christmas decorations, comedic",
+        "narration": "This year, Santa got called into a meeting with HR."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, stern elf manager with glasses pointing at a chart on a screen, office, comedic, christmas",
+        "narration": "Mister Claus. You worked one night last year. One. Then took eleven months of vacation."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus caught eating a cookie, cookie crumbs on his beard, embarrassed face, office, comedic",
+        "narration": "You ate four hundred million cookies on the job. That's a health and safety violation."
+      },
+      {
+        "type": "V",
+        "prompt": "group of reindeer holding protest signs in the snow outside a workshop, angry faces, comedic, no humans",
+        "narration": "The reindeer have joined a union. They want dental."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, stern elf manager holding up a smartphone showing a delivery drone, raised eyebrow, office, comedic",
+        "narration": "And people get packages in one day now. You deliver once a year. Explain that."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus calmly sliding a single folded handwritten letter across a desk, gentle smile, warm light",
+        "narration": "Santa didn't argue. He just slid one letter across the table."
+      },
+      {
+        "type": "V",
+        "prompt": "close-up of a child's handwritten letter with a crayon drawing of a family, tear drop stain, christmas, no humans",
+        "narration": "Dear Santa. I don't need toys. Can you just make my daddy come home for Christmas?"
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, stern elf manager wiping a tear, closing his laptop, santa claus smiling beside him, office, warm light",
+        "narration": "The meeting ended early. HR approved the overtime.",
+        "warm": true,
+        "sfx": [
+          "glow@0.3"
+        ]
+      }
+    ],
+    "caption": "Even Santa has a boss. Turns out the boss has a heart.\n\nWhat would you write to Santa this year?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#christmas",
+      "#wouldyou",
+      "#moraldilemma",
+      "#storytime",
+      "#animation",
+      "#shortdrama"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  },
+  {
+    "id": "B-W2-09",
+    "date": "2026-12-09",
+    "slot": 5,
+    "format": "Horror",
+    "category": "horror",
+    "title": "The Tree in the Attic",
+    "hook": "The Christmas tree came with the house…",
+    "question": "Would you keep the tree or burn it?",
+    "look": "anime screencap, horror (theme), dark, eerie atmosphere, fog, cold moonlight, desaturated, cinematic lighting, highly detailed",
+    "voice": "am_fenrir",
+    "music": "mystery_musicbox",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "dusty old attic with a single decorated christmas tree standing in a beam of moonlight, old vintage ornaments, cobwebs, no humans",
+        "narration": "The Millers bought an old house in November. In the attic, they found a Christmas tree. Already decorated.",
+        "light": 0.85
+      },
+      {
+        "type": "V",
+        "prompt": "close-up of vintage christmas ornaments, each a tiny old family photograph with the faces scratched out, dusty branches, no humans",
+        "narration": "Every ornament was a tiny photo of a family of four. Every face was scratched out.",
+        "sfx": [
+          "sting@0.4"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, father in a winter coat dragging a decorated christmas tree to a trash bin outside a house at night, snow",
+        "narration": "Dad threw it in the trash that night."
+      },
+      {
+        "type": "V",
+        "prompt": "dark living room at dawn, the same old christmas tree standing in the corner fully lit, its plug lying on the floor unconnected, no humans",
+        "narration": "The next morning, it was standing in the living room. Lights on. Plugged into nothing.",
+        "sfx": [
+          "thump@0.2"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, young girl in pajamas holding a small photo ornament in shaking hands, staring at it in fear, dark room, tree lights",
+        "narration": "Their daughter Emma found a new ornament. A photo of her family. Taken last night. From inside her room.",
+        "light": 0.8
+      },
+      {
+        "type": "V",
+        "prompt": "a small vintage santa claus figure sitting on top of a christmas tree in a dark room, its head turned to the side, smiling, glowing eyes, no humans",
+        "narration": "At the top, where the star should be, sat a little Santa. Every night, its head turned a little more toward the stairs.",
+        "light": 0.75
+      },
+      {
+        "type": "V",
+        "prompt": "dark staircase at night, christmas lights glowing faintly at the bottom, pine needles scattered on the steps, no humans",
+        "narration": "On Christmas Eve, Emma heard the ornaments jingling. Coming up the stairs.",
+        "tint": "blue",
+        "sfx": [
+          "bell@0.3",
+          "gasp@1.5"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "dusty attic at morning, the old christmas tree back in its corner, one new ornament with a photo of a young girl with her face scratched out, no humans",
+        "narration": "In the morning, the tree was back in the attic. With one new ornament. Emma's face. Scratched out.",
+        "light": 0.75,
+        "sfx": [
+          "sting@0.6"
+        ]
+      }
+    ],
+    "caption": "Some decorations come with the house. A fictional Christmas horror story.\n\nWould you keep the tree or burn it?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#christmas",
+      "#christmashorror",
+      "#scarystories",
+      "#creepy",
+      "#horrortok",
+      "#animation",
+      "#fiction"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
   }
 ]
