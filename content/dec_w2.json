@@ -1,0 +1,443 @@
+[
+  {
+    "id": "B-W2-01",
+    "date": "2026-12-09",
+    "slot": 1,
+    "format": "Biblical",
+    "category": "bible",
+    "title": "The Night an Angel Came",
+    "hook": "An angel appeared to a young girl at night…",
+    "question": "Would you have said yes?",
+    "look": "anime screencap, cinematic lighting, dramatic composition, depth of field, ancient middle east, biblical era, highly detailed",
+    "voice": "am_fenrir",
+    "music": "tension_build",
+    "hl": [
+      "angel",
+      "gabriel",
+      "afraid",
+      "jesus",
+      "virgin",
+      "impossible",
+      "life",
+      "yes"
+    ],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1girl, young woman, long dark brown hair, simple pale blue head covering, plain beige robe, gentle face, alone in a small stone house at night, sitting by a flickering oil lamp, sudden bright light filling the room, looking up startled",
+        "narration": "In a tiny town called Nazareth, a young girl named Mary was alone. Then the lamp flickered, and the whole room filled with light.",
+        "flash": true,
+        "sfx": [
+          "glow@0.1"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, angel, huge white feathered wings, glowing halo, flowing white robes, radiant light, light rays, standing inside a small stone room at night, towering, wings spread wide, blinding holy light, low angle",
+        "narration": "Someone was standing there. Not a man. An angel. His name was Gabriel.",
+        "sfx": [
+          "thump@0.2"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, young woman, long dark brown hair, simple pale blue head covering, plain beige robe, gentle face, kneeling on the floor, frightened, hands over her mouth, wide eyes, divine light on her face, close-up",
+        "narration": "She was terrified. But his first words were: do not be afraid. You have found favour with God."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, angel, huge white feathered wings, glowing halo, flowing white robes, radiant light, light rays, gentle expression, reaching out one hand, golden light, soft glow, upper body",
+        "narration": "You will have a son. And you will name him Jesus. He will be great, and his kingdom will never end."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, young woman, long dark brown hair, simple pale blue head covering, plain beige robe, gentle face, confused and overwhelmed, looking up, tears in eyes, holding her robe, dramatic shadows",
+        "narration": "Mary asked the only question that mattered. How can this be? I am a virgin."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, angel, huge white feathered wings, glowing halo, flowing white robes, radiant light, light rays, raising his arm toward the sky, beams of light breaking through the roof, glowing particles",
+        "narration": "The angel answered. The Holy Spirit will come upon you. For nothing is impossible with God.",
+        "sfx": [
+          "glow@0.3"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, young woman, long dark brown hair, simple pale blue head covering, plain beige robe, gentle face, standing in a dark doorway at night, looking at a sleeping village, worried, alone, moonlight",
+        "narration": "She knew what this could cost her. Her engagement. Her reputation. In her world, even her life.",
+        "light": 0.75
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, young woman, long dark brown hair, simple pale blue head covering, plain beige robe, gentle face, bowing her head, hands on her heart, calm determined face, soft golden light around her, peaceful",
+        "narration": "And still, she said yes. I am the Lord's servant. Let it be to me as you have said.",
+        "warm": true,
+        "sfx": [
+          "sting@1.2"
+        ]
+      }
+    ],
+    "caption": "The night everything changed. Luke 1:26–38.\n\nWould you have said yes?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#christmas",
+      "#biblestory",
+      "#nativity",
+      "#jesus",
+      "#christmasstory",
+      "#faith",
+      "#animation"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  },
+  {
+    "id": "B-W2-02",
+    "date": "2026-12-08",
+    "slot": 2,
+    "format": "Emotional",
+    "category": "emotional",
+    "title": "He Sold It For Her",
+    "hook": "He sold the one thing he loved… for her.",
+    "question": "What's the best gift you never expected?",
+    "look": "anime screencap, cinematic lighting, emotional atmosphere, soft bokeh, christmas, highly detailed",
+    "voice": "af_heart",
+    "music": "heartfelt",
+    "hl": [
+      "job",
+      "eighty",
+      "twelve",
+      "guitar",
+      "ninety",
+      "box",
+      "daddy",
+      "back"
+    ],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1boy, adult man, short black hair, stubble, tired eyes, grey hoodie, sitting alone at a small kitchen table at night, unpaid bills spread out, head in hands, dim lamp",
+        "narration": "In November, Daniel lost his job. He didn't tell his daughter. He just quietly stopped buying things.",
+        "light": 0.85
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 7 years old, curly brown hair, pink pajamas, pressing her face against a toy shop window, looking at a doll in a red dress, a santa claus figure waving in the shop window display, snowy street, christmas lights",
+        "narration": "Lily was seven. All she wanted for Christmas was the doll in the shop window."
+      },
+      {
+        "type": "V",
+        "prompt": "close-up of a price tag hanging from a doll box in a toy shop, christmas decorations, no humans",
+        "narration": "Eighty dollars. Daniel had twelve.",
+        "sfx": [
+          "thump@0.1"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, adult man, short black hair, stubble, grey hoodie, holding an old worn acoustic guitar, sitting on a bed, sad eyes, window with snow, night",
+        "narration": "So one night he took down the only thing he still owned that was worth anything. His late father's guitar."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, adult man, short black hair, stubble, grey hoodie, handing an acoustic guitar across a pawn shop counter, dim shop, looking away",
+        "narration": "He sold it for ninety dollars. He told himself it was just wood and strings."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 7 years old, curly brown hair, pink pajamas, christmas morning, opening a gift box with a doll in a red dress, screaming with joy, small christmas tree with a santa claus ornament, warm light",
+        "narration": "On Christmas morning, Lily screamed when she saw the doll. Daniel smiled like nothing had happened.",
+        "warm": true
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 7 years old, curly brown hair, pink pajamas, holding out a tiny badly wrapped gift box with both hands, shy smile, christmas tree lights",
+        "narration": "Then she handed him a tiny box. Inside was a guitar pick, and four dollars in coins."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy and 1girl, father hugging daughter, adult man with short black hair and stubble crying, girl with curly brown hair in pink pajamas, christmas tree glow, emotional, close-up",
+        "narration": "I saw you sell it, Daddy. I'm saving my lunch money to buy it back.",
+        "sfx": [
+          "glow@0.2"
+        ]
+      }
+    ],
+    "caption": "He thought she didn't know.\n\nWhat's the best gift you never expected?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#christmas",
+      "#christmasstory",
+      "#emotional",
+      "#family",
+      "#storytime",
+      "#animation",
+      "#shortdrama"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  },
+  {
+    "id": "B-W2-03",
+    "date": "2026-12-08",
+    "slot": 3,
+    "format": "What If",
+    "category": "whatif",
+    "title": "What If Jesus Came Back… Homeless?",
+    "hook": "What if Jesus came back… and nobody noticed?",
+    "question": "Would you have stopped?",
+    "look": "anime screencap, cinematic lighting, epic scale, dramatic sky, volumetric lighting, highly detailed",
+    "voice": "am_michael",
+    "music": "tension_build",
+    "hl": [
+      "barefoot",
+      "nobody",
+      "likes",
+      "adore",
+      "stops",
+      "scarf",
+      "empty",
+      "stranger"
+    ],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "crowd, huge gothic cathedral at night in a modern snowy city, hundreds of people in winter coats walking up the steps, christmas lights, wide shot",
+        "narration": "This is a fictional what-if. Christmas Eve. Thousands of people crowd into the biggest church in the city."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, man, long brown hair, short beard, thin worn coat, barefoot, sitting alone on snowy church steps, face partly hidden in shadow, people walking past",
+        "narration": "On the steps sits a man in a thin coat. Barefoot. In the snow.",
+        "tint": "blue"
+      },
+      {
+        "type": "V",
+        "prompt": "crowd, people with shopping bags walking past a man sitting on church steps, nobody looking at him, a street santa claus ringing a bell in the background, snow falling, motion blur",
+        "narration": "Hundreds walk past him. Some step over his feet. Nobody looks at his face."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, young man, trendy jacket, laughing, filming with a smartphone pointed at a man sitting on snowy steps, smartphone screen glow",
+        "narration": "One guy films him for views. Homeless guy on Christmas, he laughs. Eleven likes."
+      },
+      {
+        "type": "V",
+        "prompt": "crowd, inside a grand cathedral, people holding candles singing, golden light, choir, christmas tree at the altar",
+        "narration": "Inside, they sing: O come, let us adore him. Louder than ever."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, little girl, red coat, kneeling in snow, wrapping her scarf around a barefoot man's shoulders, offering half a sandwich, kind face",
+        "narration": "Only one person stops. A little girl. She gives him her scarf, and half her sandwich.",
+        "warm": true
+      },
+      {
+        "type": "V",
+        "prompt": "empty snowy church steps at midnight, a red scarf folded neatly on the steps, bare footprints in the snow stopping in the middle of a square, no humans, bells",
+        "narration": "At midnight the bells ring. The steps are empty. The scarf is folded. The footprints stop in the middle of the square.",
+        "light": 0.8,
+        "sfx": [
+          "bell@0.4",
+          "sting@2.0"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, little girl, red coat, holding a small handwritten note, glowing soft light around her, snow, amazed face, close-up",
+        "narration": "Pinned to the scarf is one line. I was a stranger, and you took me in.",
+        "sfx": [
+          "glow@0.2"
+        ]
+      }
+    ],
+    "caption": "A fictional what-if story for Christmas. Matthew 25:35.\n\nWould you have stopped?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#christmas",
+      "#whatif",
+      "#jesus",
+      "#2027",
+      "#storytime",
+      "#animation",
+      "#fiction"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  },
+  {
+    "id": "B-W2-04",
+    "date": "2026-12-08",
+    "slot": 4,
+    "format": "Flexible",
+    "category": "flex",
+    "title": "The Wallet on Christmas Eve",
+    "hook": "You find $3,000 on Christmas Eve. But…",
+    "question": "Do you return it? Yes or no?",
+    "look": "anime screencap, cinematic lighting, vibrant colors, christmas, highly detailed",
+    "voice": "af_bella",
+    "music": "cozy_village",
+    "hl": [
+      "broke",
+      "wallet",
+      "three",
+      "thousand",
+      "fired",
+      "nobody",
+      "know"
+    ],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "pov, hands, picking up a black leather wallet from the snow on a city sidewalk at night, a santa claus decoration on a shop window, christmas lights reflected in the snow",
+        "narration": "Christmas Eve. You're broke. And there's a wallet lying in the snow."
+      },
+      {
+        "type": "V",
+        "prompt": "close-up, open leather wallet stuffed with hundred dollar bills, snowflakes falling on it, no humans",
+        "narration": "Inside, three thousand dollars. In cash.",
+        "sfx": [
+          "sparkle@0.2"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "2girls, two small children sitting next to a tiny bare christmas tree in a small apartment, no presents, looking at the door, warm lamp",
+        "narration": "That's rent. That's presents. That's a real Christmas for your kids."
+      },
+      {
+        "type": "V",
+        "prompt": "close-up, id card inside an open leather wallet, snow, dramatic lighting, no humans",
+        "narration": "Then you see the name on the ID.",
+        "sfx": [
+          "thump@0.1"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, middle-aged man, expensive suit, slicked back hair, cold smile, sitting in a glass office, smartphone in hand, city view",
+        "narration": "It's the man who fired you last month. Two weeks before Christmas. By text message."
+      },
+      {
+        "type": "V",
+        "prompt": "huge mansion with giant christmas light display at night, giant glowing santa claus and reindeer on the roof, snow, luxury cars in the driveway, no humans",
+        "narration": "His address is right there. Ten minutes away. Big house. Bigger lights."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, man in a cheap winter coat seen from behind, standing at the door of a mansion, hand raised to knock, holding a wallet, snow, dramatic lighting",
+        "narration": "Nobody saw you pick it up. Nobody would ever know.",
+        "light": 0.8
+      }
+    ],
+    "caption": "No right answers. Only your answer.\n\nDo you return it? Yes or no?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#christmas",
+      "#wouldyou",
+      "#moraldilemma",
+      "#storytime",
+      "#animation",
+      "#shortdrama"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  },
+  {
+    "id": "B-W2-05",
+    "date": "2026-12-08",
+    "slot": 5,
+    "format": "Horror",
+    "category": "horror",
+    "title": "The 3:33 Christmas Train",
+    "hook": "A train that stopped running in 1946… came back.",
+    "question": "Would you go to that station?",
+    "look": "anime screencap, horror (theme), dark, eerie atmosphere, fog, cold moonlight, desaturated, cinematic lighting, highly detailed",
+    "voice": "am_fenrir",
+    "music": "mystery_musicbox",
+    "hl": [
+      "1946",
+      "3:33",
+      "train",
+      "staring",
+      "ticket",
+      "missing",
+      "face"
+    ],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "abandoned old train station in a snowy forest at night, old clock showing 3:33, broken lamps, fog, no humans",
+        "narration": "There's an old station outside town. It closed in 1946. But every Christmas Eve, at 3:33 a.m., a train stops there.",
+        "tint": "blue",
+        "light": 0.8
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, teenage boy, messy blond hair, red puffer jacket, holding up a smartphone filming, standing alone on a snowy train platform at night, breath visible",
+        "narration": "Jake didn't believe it. He went there to film it for his followers."
+      },
+      {
+        "type": "V",
+        "prompt": "old black steam train emerging from thick fog at night, headlight beam cutting through the fog, snowy tracks, no humans",
+        "narration": "At exactly 3:33, the fog lit up. No sound. No shaking tracks. Just a train.",
+        "sfx": [
+          "whoosh@0.2",
+          "thump@0.8"
+        ],
+        "shake": 4
+      },
+      {
+        "type": "V",
+        "prompt": "crowd, inside an old 1940s train carriage, silent passengers in 1940s coats and hats, pale faces, all staring at the viewer, dim yellow light",
+        "narration": "The doors opened. Every passenger was dressed like it was 1946. And every one of them was staring at him.",
+        "light": 0.8,
+        "sfx": [
+          "gasp@0.4"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, tall train conductor in an old uniform and cap, face hidden in deep shadow, holding out a gloved hand, dark carriage",
+        "narration": "The conductor held out his hand. Ticket, please."
+      },
+      {
+        "type": "V",
+        "prompt": "close-up of a glitching smartphone screen at night, cracked glass, static, snow, no humans",
+        "narration": "Jake looked at his phone. The date had changed. December 24th. 1946.",
+        "sfx": [
+          "sting@0.3"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "solo, empty snowy train platform at dawn, a smartphone lying in the snow, a dark silhouette of santa claus standing far away at the end of the platform watching, no footprints",
+        "narration": "The next morning, the platform was empty. Only his phone was lying in the snow.",
+        "tint": "blue"
+      },
+      {
+        "type": "V",
+        "prompt": "old yellowed missing person poster pinned on a station wall, black and white photo of a teenage boy with messy hair, dim light, no humans",
+        "narration": "Inside the station, an old poster had appeared. Missing since Christmas Eve, 1946. It was Jake's face.",
+        "light": 0.75,
+        "sfx": [
+          "sting@0.6"
+        ]
+      }
+    ],
+    "caption": "Some trains should never be caught. A fictional Christmas horror story.\n\nWould you go to that station?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#christmas",
+      "#christmashorror",
+      "#scarystories",
+      "#creepy",
+      "#horrortok",
+      "#animation",
+      "#fiction"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  }
+]

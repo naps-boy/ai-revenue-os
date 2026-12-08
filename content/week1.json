@@ -429,7 +429,8 @@
     ],
     "cta": "free",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-12",
@@ -464,7 +465,8 @@
     ],
     "cta": "free",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-13",
@@ -492,7 +494,8 @@
     ],
     "cta": "free",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-14",
@@ -528,7 +531,8 @@
     ],
     "cta": "otto",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-15",
@@ -563,7 +567,8 @@
     ],
     "cta": "free",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-16",
@@ -616,7 +621,8 @@
     ],
     "cta": "free",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-17",
@@ -651,7 +657,8 @@
     ],
     "cta": "free",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-18",
@@ -679,7 +686,8 @@
     ],
     "cta": "free",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-19",
@@ -714,7 +722,8 @@
     ],
     "cta": "otto",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-20",
@@ -749,7 +758,8 @@
     ],
     "cta": "free",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-21",
@@ -803,7 +813,8 @@
     ],
     "cta": "free",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-22",
@@ -837,7 +848,8 @@
     ],
     "cta": "free",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-23",
@@ -865,7 +877,8 @@
     ],
     "cta": "free",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-24",
@@ -907,7 +920,8 @@
     ],
     "cta": "otto",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-25",
@@ -942,7 +956,8 @@
     ],
     "cta": "free",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-26",
@@ -996,7 +1011,8 @@
     ],
     "cta": "shop",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-27",
@@ -1030,7 +1046,8 @@
     ],
     "cta": "free",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-28",
@@ -1058,7 +1075,8 @@
     ],
     "cta": "free",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-29",
@@ -1093,7 +1111,8 @@
     ],
     "cta": "otto",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-30",
@@ -1128,7 +1147,8 @@
     ],
     "cta": "free",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-31",
@@ -1175,7 +1195,8 @@
     ],
     "cta": "shop",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-32",
@@ -1210,7 +1231,8 @@
     ],
     "cta": "free",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-33",
@@ -1239,7 +1261,8 @@
     ],
     "cta": "free",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-34",
@@ -1274,7 +1297,8 @@
     ],
     "cta": "shop",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   },
   {
     "id": "A-W1-35",
@@ -1308,6 +1332,7 @@
     ],
     "cta": "shop",
     "ai_label": true,
-    "made_for_kids": false
+    "made_for_kids": false,
+    "retired": true
   }
 ]

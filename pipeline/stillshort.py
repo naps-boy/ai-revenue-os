@@ -229,6 +229,7 @@ def render(spec, out):
     for si, s in enumerate(shots):
         img = load(os.path.join(art, s["img"]))
         frames = load_clip(os.path.join(art, s["clip"])) if s.get("clip") and os.path.exists(os.path.join(art, s["clip"])) else None
+        seq = [load(os.path.join(art, x)) for x in s.get("seq", []) if os.path.exists(os.path.join(art, x))] if not frames else []
         n = int(round(s["dur"] * FPS))
         caps = chunks(plain(s.get("cap", s.get("say", ""))), s.get("words", 3)) if (s.get("cap", s.get("say"))) else []
         for fi in range(n):
@@ -238,6 +239,11 @@ def render(spec, out):
                 cb = [src.width / 2, src.height / 2, src.width]
                 b = box_at(src, cb, s.get("zoom", (1, 1.05)), (0, 0), s.get("shake", 0) if fi % 2 == 0 else 0, u, rng)
                 fr = src.transform((W, H), Image.EXTENT, b, Image.BICUBIC)
+            elif len(seq) > 1:  # flipbook: drift through the drawn frames with soft crossfades, camera keeps moving
+                b = box_at(img, s["box"], s.get("zoom", (1, 1.08)), s.get("pan", (0, 0)), s.get("shake", 0) if fi % 2 == 0 else 0, u, rng)
+                x = u * (len(seq) - 1); i = min(int(x), len(seq) - 2); a = ease(min(1, max(0, (x - i - .25) / .5)))
+                f1 = seq[i].transform((W, H), Image.EXTENT, b, Image.BICUBIC)
+                fr = f1 if a <= 0 else Image.blend(f1, seq[i + 1].transform((W, H), Image.EXTENT, b, Image.BICUBIC), a)
             else:
                 b = box_at(img, s["box"], s.get("zoom", (1, 1.08)), s.get("pan", (0, 0)), s.get("shake", 0) if fi % 2 == 0 else 0, u, rng)
                 fr = img.transform((W, H), Image.EXTENT, b, Image.BICUBIC)

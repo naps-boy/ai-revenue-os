@@ -14,19 +14,37 @@ import os, subprocess, sys, time, torch
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers", "transformers", "accelerate"], check=False)
 from diffusers import StableDiffusionXLPipeline, AutoencoderKL, EulerAncestralDiscreteScheduler
 OUT = "/kaggle/working/day"; os.makedirs(OUT, exist_ok=True)
-QUAL = "masterpiece, high score, great score, absurdres, cozy storybook anime illustration, soft painterly shading"
-NEG = ("lowres, bad anatomy, bad hands, extra fingers, missing fingers, text, watermark, logo, signature, "
-       "blurry, jpeg artifacts, worst quality, low quality, nsfw, scary, horror, gore")
+QUAL = "masterpiece, high score, great score, absurdres"
 vae = AutoencoderKL.from_pretrained("madebyollin/sdxl-vae-fp16-fix", torch_dtype=torch.float16)
 pipe = StableDiffusionXLPipeline.from_pretrained("cagliostrolab/animagine-xl-4.0", vae=vae, torch_dtype=torch.float16).to("cuda:0")
 pipe.scheduler = EulerAncestralDiscreteScheduler.from_config(pipe.scheduler.config)
 t0 = time.time()
-for name, prompt, seed in JOBS:
+for name, prompt, seed, neg in JOBS:
     g = torch.Generator("cuda").manual_seed(seed)
-    img = pipe(f"{prompt}, {QUAL}", negative_prompt=NEG, width=768, height=1344,
+    img = pipe(f"{prompt}, {QUAL}", negative_prompt=neg, width=768, height=1344,
                num_inference_steps=26, guidance_scale=5.0, generator=g).images[0]
     img.save(f"{OUT}/{name}.png"); print("saved", name, round(time.time() - t0), "s", flush=True)
 print("art done", round((time.time() - t0) / 60, 1), "min", flush=True)
+
+# ---------- flipbook: chain small img2img changes from each keyframe so the shot looks like it moves ----------
+try:
+    from PIL import Image
+    from diffusers import StableDiffusionXLImg2ImgPipeline
+    i2i = StableDiffusionXLImg2ImgPipeline(**pipe.components)
+    for name, prompt, seed, neg, moves in FLIP:
+        if time.time() - t0 > FLIP_BUDGET_S:
+            print("flipbook time budget reached; remaining shots keep one frame", flush=True); break
+        base = Image.open(f"{OUT}/{name}.png").convert("RGB")
+        for k, mv in enumerate(moves, 1):
+            g = torch.Generator("cuda").manual_seed(seed + 100 * k)
+            p = f"{prompt}, {mv}, {QUAL}" if mv else f"{prompt}, {QUAL}"
+            base = i2i(p, image=base, strength=0.42, negative_prompt=neg, num_inference_steps=26,
+                       guidance_scale=5.0, generator=g).images[0]
+            base.save(f"{OUT}/{name}_f{k}.png")
+        print("flipbook", name, len(moves), "frames", round(time.time() - t0), "s", flush=True)
+    del i2i
+except Exception as e:
+    print("FLIPBOOK FAILED", repr(e)[:300], flush=True)
 
 # ---------- motion: animate the key shots with LTX-Video image-to-video ----------
 import gc
@@ -70,8 +88,18 @@ print("all done", round((time.time() - t0) / 60, 1), "min")
 '''
 
 
+COZY_LOOK = "cozy storybook anime illustration, soft painterly shading"
+COZY_NEG = ("lowres, bad anatomy, bad hands, extra fingers, missing fingers, text, watermark, logo, signature, "
+            "blurry, jpeg artifacts, worst quality, low quality, nsfw, scary, horror, gore")
+BASE_NEG = ("lowres, bad anatomy, bad hands, extra fingers, missing fingers, text, watermark, logo, signature, "
+            "blurry, jpeg artifacts, worst quality, low quality, nsfw, gore, blood, nude")
+WHO = re.compile(r"\b(1girl|1boy|2girls|2boys|3boys|1other|multiple (girls|boys|others)|no humans|solo|crowd|pov|6\+boys)\b")
+
+
 def clean(p):
     p = p.replace(", vertical 9:16", "").replace("vertical 9:16", "")
+    if WHO.search(p):  # new-style prompts name their subjects themselves
+        return re.sub(r"\s+", " ", p).strip(" ,")
     tags = []
     if "9-year-old girl" in p: tags.append("1girl, child")
     if "fox" in p: tags.append("fox")
@@ -81,13 +109,15 @@ def clean(p):
 
 
 def plan(videos):
-    """Return [(image_name, prompt, seed, video_id, shot_index, part)]"""
+    """Return [(image_name, prompt, seed, video_id, shot_index, part, negative)]"""
     out = []
     for v in videos:
         n = len(v["shots"]); reps = 3 if n < 3 else 1
         for si, s in enumerate(v["shots"]):
             for r in range(reps):
-                out.append((f"{v['id']}_{si}_{r}", clean(s["prompt"]), 2000 + si * 10 + r, v["id"], si, r))
+                look = v.get("look", COZY_LOOK)
+                neg = s.get("neg") or v.get("neg") or (COZY_NEG if "look" not in v else BASE_NEG)
+                out.append((f"{v['id']}_{si}_{r}", clean(s["prompt"]) + ", " + look, 2000 + si * 10 + r, v["id"], si, r, neg))
     return out
 
 
@@ -98,7 +128,7 @@ MOTION_BUDGET_MIN = int(os.environ.get("MOTION_BUDGET_MIN", "150"))
 def motion_plan(vids, pl):
     """Pick which shots move: every video's opening shot first (the hook), then the other 'V' shots, round-robin."""
     by_vid = {}
-    for n, p, sd, vid, si, r in pl:
+    for n, p, sd, vid, si, r, _neg in pl:
         v = next(x for x in vids if x["id"] == vid)
         if r == 0 and v["shots"][si]["type"] == "V":
             by_vid.setdefault(vid, []).append((n, p))
@@ -111,13 +141,29 @@ def motion_plan(vids, pl):
     return order
 
 
+FLIP_BUDGET_MIN = int(os.environ.get("FLIP_BUDGET_MIN", "150"))
+
+
+def flip_plan(vids, pl):
+    """New-style videos: every shot gets follow-up frames (shot "moves", default 2 subtle ones)."""
+    out = []
+    for n, p, sd, vid, si, r, neg in pl:
+        v = next(x for x in vids if x["id"] == vid)
+        if "look" in v and r == 0:
+            out.append((n, p, sd, neg, v["shots"][si].get("moves", v.get("moves", ["", ""]))))
+    return out
+
+
 def prepare(jobs, kdir):
     vids = json.load(open(jobs)); os.makedirs(kdir, exist_ok=True)
     pl = plan(vids)
-    jl = [(n, p, sd) for n, p, sd, *_ in pl]
+    jl = [(n, p, sd, neg) for n, p, sd, _v, _s, _r, neg in pl]
     mo = [(n, p) for n, p in motion_plan(vids, pl)]
+    fl = flip_plan(vids, pl)
     open(os.path.join(kdir, "gen_day.py"), "w").write("JOBS = " + json.dumps(jl, ensure_ascii=False) + "\nMOTION = " +
-        json.dumps(mo, ensure_ascii=False) + f"\nBUDGET_S = {MOTION_BUDGET_MIN * 60}\n" + GPU_TEMPLATE)
+        json.dumps(mo, ensure_ascii=False) + "\nFLIP = " + json.dumps(fl, ensure_ascii=False) +
+        f"\nBUDGET_S = {MOTION_BUDGET_MIN * 60}\nFLIP_BUDGET_S = {FLIP_BUDGET_MIN * 60}\n" + GPU_TEMPLATE)
+    print(sum(len(f[4]) for f in fl), "flipbook frames")
     print(len(mo), "shots to animate")
     json.dump({"id": f"{KUSER}/hollyhop-day", "title": "hollyhop-day", "code_file": "gen_day.py", "language": "python",
                "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
@@ -131,6 +177,16 @@ HL = {"key", "keys", "brass", "gone", "thief", "stole", "ruined", "danger", "sto
 ZOOMS = [(1.0, 1.18), (1.18, 1.0), (1.05, 1.22), (1.2, 1.04)]
 END = {"free": [["FREE Christmas pack", 70, [255, 214, 64]], ["link in bio", 62, [255, 255, 255]]],
        "shop": [["The full Christmas pack", 66, [255, 214, 64]], ["link in bio", 62, [255, 255, 255]]]}
+
+
+def wrap(t, n):
+    lines, cur = [], ""
+    for w in t.split():
+        if len(cur) + len(w) + 1 > n and cur:
+            lines.append(cur); cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    return lines + [cur] if cur else lines
 
 
 def split_sentences(t, k):
@@ -165,7 +221,7 @@ def clip_ok(path):
 def spec_for(v, imgdir):
     shots, items = [], [x for x in plan([v])]
     reps = 3 if len(v["shots"]) < 3 else 1
-    for idx, (name, prompt, _, _, si, r) in enumerate(items):
+    for idx, (name, prompt, _, _, si, r, _neg) in enumerate(items):
         nar = v["shots"][si]["narration"] or ""
         say = split_sentences(nar, reps)[r] if reps > 1 else nar
         low = prompt.lower() + " " + say.lower()
@@ -173,29 +229,40 @@ def spec_for(v, imgdir):
         if "key" in low: sfx.append("sparkle@0.8")
         if "fox" in low and r == 0: sfx.append("bell@0.3")
         if any(w in low for w in ("glow", "light", "cheer", "burst")): sfx.append("glow@0.2")
-        sh = {"img": f"{name}.png", "box": [384, 672, 768], "zoom": list(ZOOMS[idx % 4]), "pan": [0, 30 if idx % 2 else -30]}
+        sh = {"img": f"{name}.png", "box": [384, 672, 768], "zoom": list(ZOOMS[idx % 4]), "pan": [0, 30 if idx % 2 else -30], "sfx": sfx}
         if os.path.exists(os.path.join(imgdir, f"{name}.mp4")) and clip_ok(os.path.join(imgdir, f"{name}.mp4")):
             sh["clip"] = f"{name}.mp4"; sh["zoom"] = [1.0, 1.06]; sh["pan"] = [0, 0]
+        seq = [f"{name}.png"] + [f"{name}_f{k}.png" for k in range(1, 9) if os.path.exists(os.path.join(imgdir, f"{name}_f{k}.png"))]
+        if len(seq) > 1 and "clip" not in sh:
+            sh["seq"] = seq
         if say:
             sh["say"] = say
         else:
             sh["dur"] = 2.6
         if any(w in low for w in ("night", "dark", "silhouette", "watching")): sh["light"] = 0.8
+        src = v["shots"][si]
+        if "sfx" in src and r == 0: sh["sfx"] = sh.get("sfx", []) + list(src["sfx"])
+        for k in ("light", "tint", "flash", "shake", "warm"):
+            if k in src: sh[k] = src[k]
         shots.append(sh)
     if v["title"].lower().startswith(("ep ", "ep")) and "finale" not in v["title"].lower():
         shots[-1].setdefault("sfx", []).append("sting@1.0")
     shots[-1].setdefault("sfx", [])
     m = re.match(r"Ep (\d+)", v["title"])
-    card = ([[f"Episode {int(m.group(1)) + 1}", 96, [255, 214, 64]], ["tomorrow", 80, [255, 255, 255]]] if m and "FINALE" not in v["title"] else []) \
-        + END.get(v.get("cta"), END["free"])
+    if v.get("question"):
+        card = [[ln, 70, [255, 255, 255]] for ln in wrap(v["question"], 24)] + [["Comment below", 54, [255, 255, 255]]]
+    else:
+        card = ([[f"Episode {int(m.group(1)) + 1}", 96, [255, 214, 64]], ["tomorrow", 80, [255, 255, 255]]] if m and "FINALE" not in v["title"] else []) \
+            + END.get(v.get("cta"), END["free"])
     last = shots[-1]
-    shots.append({"img": last["img"], "box": [384, 672, 768], "zoom": [1.2, 1.25], "light": 0.55, "dur": 3.0, "card": card})
+    shots.append({"img": last["img"], "box": [384, 672, 768], "zoom": [1.2, 1.25], "light": 0.55, "dur": 3.6 if v.get("question") else 3.0, "card": card})
     for s in shots:
         s["sfx"] = s.get("sfx", [])
-    spec = {"art_dir": imgdir, "voice": "bf_emma", "hook": v["hook"], "hook_secs": 2.6, "hl": sorted(HL), "shots": shots}
+    spec = {"art_dir": imgdir, "voice": v.get("voice", "bf_emma"), "hook": v["hook"], "hook_secs": 2.6,
+            "hl": [] if "look" in v else sorted(HL), "shots": shots}
     mdir = os.environ.get("MUSIC_DIR", os.path.join(os.path.dirname(HERE), "assets", "music"))
     t, f = v["title"].lower(), v.get("format", "").lower()
-    pick = ("joyful_payoff" if "finale" in t else "tension_build" if t.startswith("ep") and int(re.sub(r"\D", "", t[:5]) or 0) % 2 else
+    pick = v.get("music") or ("joyful_payoff" if "finale" in t else "tension_build" if t.startswith("ep") and int(re.sub(r"\D", "", t[:5]) or 0) % 2 else
             "mystery_musicbox" if t.startswith("ep") else "countdown_pop" if "countdown" in f or "days" in t else
             "funny_bramble" if "bramble" in t else "craft_time" if "otto" in f or "craft" in f or "fold" in t else "cozy_village")
     for ext in (".mp3", ".ogg", ".wav"):

@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def all_videos():
     vids = []
     for f in sorted(glob.glob(os.path.join(ROOT, "content", "*.json"))):
-        vids += json.load(open(f))
+        vids += [v for v in json.load(open(f)) if not v.get("retired")]
     return vids
 
 
