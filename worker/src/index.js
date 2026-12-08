@@ -108,6 +108,8 @@ async function verifyStandardWebhook(h, body, secret) {
 // `secret_token`, which it echoes back on every request as the
 // X-Telegram-Bot-Api-Secret-Token header -- that's how we know a request is
 // really from Telegram rather than someone hitting this URL directly.
+const OWNER_CHAT_ID = "6056952793";
+
 async function telegram(req, env) {
   if (!env.TELEGRAM_WEBHOOK_SECRET ||
       req.headers.get("x-telegram-bot-api-secret-token") !== env.TELEGRAM_WEBHOOK_SECRET) {
@@ -120,12 +122,15 @@ async function telegram(req, env) {
   const text = (msg?.text || "").trim();
   // Nothing to act on (a photo, a sticker, a non-text update, etc.) -- just acknowledge.
   if (!chatId || !text) return new Response("ok");
+  // Private bot: only the owner's chat can command it. Everyone else is ignored (no reply, no dispatch).
+  if (String(chatId) !== String(env.OWNER_CHAT_ID || OWNER_CHAT_ID)) return new Response("ok");
 
-  // Record it so there's always a trail in GitHub, even if the dispatch below fails.
-  await env.DB.prepare(
+  // Store the full message here (private). GitHub only gets the row id: its run logs are public.
+  const ins = await env.DB.prepare(
     "INSERT INTO telegram_messages (chat_id, from_user, text, dispatched) VALUES (?, ?, ?, ?)")
-    .bind(String(chatId), msg.from?.username || msg.from?.first_name || null, text.slice(0, 2000), 0)
-    .run().catch(() => {}); // D1 table may not exist yet on first deploy -- don't block the reply on it
+    .bind(String(chatId), msg.from?.username || msg.from?.first_name || null, text.slice(0, 8000), 0)
+    .run().catch(() => null);
+  const rowId = ins?.meta?.last_row_id || null;
 
   if (env.GH_DISPATCH_TOKEN) {
     try {
@@ -139,8 +144,9 @@ async function telegram(req, env) {
         },
         body: JSON.stringify({
           event_type: "telegram-message",
-          client_payload: { chat_id: String(chatId), text, message_id: msg.message_id,
-                             from: msg.from?.username || msg.from?.first_name || null },
+          // text only travels if the D1 insert failed (fallback), so the bot still answers
+          client_payload: rowId ? { chat_id: String(chatId), msg_id: rowId }
+                                : { chat_id: String(chatId), text },
         }),
       });
     } catch (e) { /* GitHub hiccup -- the owner will notice no reply and can ask again */ }

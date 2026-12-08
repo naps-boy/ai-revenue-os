@@ -1,45 +1,53 @@
 name: ops-agent
-# The Claude-usage-independent "always on" brain. Fires instantly when the
-# owner messages the Telegram bot (via the Cloudflare Worker's /telegram/webhook
-# route, which sends a repository_dispatch event), so this does NOT poll on a
-# schedule — it costs ~0 GitHub Actions minutes when nobody is messaging.
-#
-# Can also be run by hand (workflow_dispatch) for testing, by filling in the
-# same inputs the Worker would send.
+# The owner's Telegram bot. The Cloudflare Worker stores each owner message in D1 and fires
+# repository_dispatch with only the row id (this repo is public, so run logs must not contain
+# the message). pipeline/ops/agent.py reads the message + recent chat from D1, looks at the
+# real state of the system, uses its whitelisted tools, and replies on Telegram.
+# Costs nothing when nobody is messaging. Messages are handled one at a time, in order.
 on:
   repository_dispatch:
     types: [telegram-message]
   workflow_dispatch:
     inputs:
       chat_id:
-        description: "Telegram chat ID to reply to"
+        description: "Telegram chat ID to reply to (owner only)"
         required: true
       text:
-        description: "Message text to process"
+        description: "Message text (testing only - visible in this run's public log)"
         required: true
 
+concurrency:
+  group: ops-agent
+  cancel-in-progress: false
+
 permissions:
-  contents: write
-  actions: write   # lets the agent run `gh workflow run post.yml` for the whitelisted trigger_post action
+  contents: write   # commit content/guide changes
+  actions: write    # start/cancel builds and posts, turn the daily build on/off
 
 jobs:
   respond:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Run ops agent
+      - name: Run ops bot
         env:
           GH_TOKEN: ${{ github.token }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          TG_MSG_ID: ${{ github.event.client_payload.msg_id }}
           TG_CHAT_ID: ${{ github.event.client_payload.chat_id || github.event.inputs.chat_id }}
           TG_TEXT: ${{ github.event.client_payload.text || github.event.inputs.text }}
         run: python pipeline/ops/agent.py

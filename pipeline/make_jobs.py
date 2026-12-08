@@ -3,6 +3,10 @@
   python make_jobs.py 2026-12-06                 -> JSON list of that day's videos
   python make_jobs.py 2026-12-06 --slot 2 --id-only  -> the id for slot 2
   python make_jobs.py --date-of A-W1-07          -> the date of a video id
+
+Rules: videos marked "retired", or listed in content/bot_retired.txt, are skipped. Each (date, slot)
+has one video; the Telegram bot's file content/bot_videos.json wins over the other plans, so the
+owner can replace any planned video by chatting with the bot.
 """
 import glob, json, os, sys
 
@@ -10,9 +14,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def all_videos():
-    vids = []
-    for f in sorted(glob.glob(os.path.join(ROOT, "content", "*.json"))):
-        vids += [v for v in json.load(open(f)) if not v.get("retired")]
+    rp = os.path.join(ROOT, "content", "bot_retired.txt")
+    retired = set(open(rp).read().split()) if os.path.exists(rp) else set()
+    files = sorted(glob.glob(os.path.join(ROOT, "content", "*.json")),
+                   key=lambda f: (not os.path.basename(f).startswith("bot_"), f))
+    vids, taken = [], set()
+    for f in files:
+        for v in json.load(open(f, encoding="utf-8")):
+            if not isinstance(v, dict) or v.get("retired") or v.get("id") in retired:
+                continue
+            key = (v["date"], v["slot"])
+            if key in taken:
+                continue
+            taken.add(key); vids.append(v)
     return vids
 
 

@@ -1,445 +1,656 @@
 #!/usr/bin/env python3
 """
-Hollyhop ops agent — the Claude-usage-independent "always on" brain.
+Hollyhop ops agent v2 -- the owner runs the business by chatting with this Telegram bot.
 
-Triggered by a GitHub Actions `repository_dispatch` event (type: telegram-message)
-that a Cloudflare Worker fires the instant the owner sends a Telegram message to
-the bot. Runs entirely on GitHub Actions' free minutes + free LLM APIs, so it
-keeps working even when the owner's (or Claude's) own usage quota is exhausted.
+Flow for every Telegram message (fired by the Cloudflare Worker -> repository_dispatch):
+  1. Owner-only: messages from any other chat are ignored.
+  2. The message text is read from Cloudflare D1 by row id (never passed through GitHub,
+     whose run logs are public on this repo). Recent conversation is read from D1 too.
+  3. Fresh FACTS are computed in code (time, today's/tomorrow's schedule with built/posted
+     status, recent workflow runs, daily build on/off) -- the model is told to trust these.
+  4. Tool loop (max ROUNDS): the model asks for tools (read or act), we run them with strict
+     validation, feed back the real results, and only then does it write the reply.
+  5. The reply always ends with a "Done in this message" list generated from the actual tool
+     results (not by the model), so the bot cannot claim things it did not do.
+  6. File changes are committed and pushed; the reply is stored back in D1.
 
-What it does, each run:
-  1. Reads the incoming Telegram message (chat_id, text) from the dispatch payload.
-  2. Reads docs/MASTER_PLAN.md for context (so it knows what this project is and
-     what's already been done/decided).
-  3. Asks a free LLM what to do, constrained to a strict JSON schema and a safe
-     action whitelist (see SAFE_WRITE_PATTERNS / BLOCKED below). Tries providers
-     in order — Groq (fast, usually <5s) first, NVIDIA Build GLM-5.3-flash as
-     fallback — rather than depending on a single free endpoint's latency.
-  4. Applies any approved file writes, appends a status-log line to
-     docs/MASTER_PLAN.md section 8 if asked, commits + pushes everything with a
-     clear message, runs any approved operational actions (checking posting
-     status, re-triggering the posting workflow for a specific video/platform —
-     see ALLOWED_* below), and replies to the owner on Telegram.
-  5. Never touches workflows, the worker's webhook-security code, or any secret —
-     those are hard-blocked in code, not just by prompt instruction. Operational
-     actions are limited to a fixed, parameterized whitelist (apply_actions) —
-     the model can never construct or run an arbitrary shell command.
-
-This script intentionally does NOT loop or use tool-calling with multiple
-round-trips in v1: one message in, one JSON decision out, applied and reported.
-That keeps it cheap, auditable, and easy to reason about safety for. It can grow
-multi-step planning later once the single-shot version has proven itself safe.
+Safety: tools are a fixed list with validated arguments. No shell, no workflow/secret edits,
+no money, no deletions. Video content goes through the same video() builder as Claude's
+content (content/build_dec.py), into content/bot_videos.json.
 """
-import json
-import os
-import re
-import subprocess
-import sys
-import urllib.request
-import urllib.error
-from datetime import datetime, timezone
+import json, os, re, subprocess, sys, time, urllib.request, urllib.error
+from datetime import datetime, timedelta, timezone
 
-REPO_ROOT = os.environ.get("GITHUB_WORKSPACE", ".")
-MASTER_PLAN = os.path.join(REPO_ROOT, "docs", "MASTER_PLAN.md")
+ROOT = os.environ.get("GITHUB_WORKSPACE") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+REPO = os.environ.get("GITHUB_REPOSITORY", "naps-boy/ai-revenue-os")
+DRY = os.environ.get("DRY_RUN") == "1"          # local testing: no Telegram, no writes, no commits
+ROUNDS = 4
 
 
-def _clean_secret(value):
-    """Secrets set through some Windows/PowerShell paths pick up a stray UTF-8
-    BOM (\\ufeff) or trailing whitespace/newline, which breaks latin-1/ascii
-    HTTP header encoding. Strip both defensively at the point of use rather
-    than trusting every upstream path that sets a GitHub secret."""
-    return (value or "").replace("﻿", "").strip()
+def env(name, default=""):
+    return (os.environ.get(name) or default).replace("﻿", "").strip()
 
 
-NVIDIA_API_KEY = _clean_secret(os.environ.get("NVIDIA_API_KEY", ""))
-GROQ_API_KEY = _clean_secret(os.environ.get("GROQ_API_KEY", ""))
-TELEGRAM_BOT_TOKEN = _clean_secret(os.environ["TELEGRAM_BOT_TOKEN"])
-NVIDIA_MODEL = os.environ.get("NVIDIA_MODEL", "z-ai/glm-5.3-flash")
-GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
-
-# ---- Safety whitelist: the ONLY paths this agent may ever write to. ----
-# Each pattern is matched with re.match against a path relative to repo root,
-# using forward slashes. Anything not matching one of these is refused, no
-# matter what the model asks for.
-SAFE_WRITE_PATTERNS = [
-    r"^docs/MASTER_PLAN\.md$",
-    r"^content/.*",
-    r"^products/.*",
-    r"^brand/.*",
-]
-
-# Extra belt-and-braces blocklist — checked even against paths that matched the
-# whitelist above, in case a whitelist pattern is ever loosened carelessly later.
-BLOCKED_SUBSTRINGS = [
-    ".github/workflows",
-    "worker/src/index.js",
-    "secret",
-    ".env",
-    "credentials",
-    "kernel-metadata.json",  # Kaggle job wiring — treat like pipeline config, not content
-]
-
-# ---- Safety whitelist: the ONLY operational actions this agent may trigger. ----
-# Unlike file_writes (arbitrary content, restricted by path), these are fixed,
-# parameterized operations — the agent can only fill in a few named fields,
-# never construct or run an arbitrary shell command. Each action type below
-# maps to exactly one hard-coded gh CLI invocation.
-ALLOWED_VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
-ALLOWED_TAG_RE = re.compile(r"^[A-Za-z0-9_-]{1,60}$")
-ALLOWED_ONLY_VALUES = {"youtube", "instagram", "facebook"}
+OWNER = env("OWNER_CHAT_ID", "6056952793")
+TG_TOKEN = env("TELEGRAM_BOT_TOKEN")
+GROQ_KEY, GEMINI_KEY, NVIDIA_KEY = env("GROQ_API_KEY"), env("GEMINI_API_KEY"), env("NVIDIA_API_KEY")
+CF_ACCOUNT, CF_TOKEN = env("CF_ACCOUNT_ID"), env("CF_API_TOKEN")
+D1_ID = env("D1_DATABASE_ID", "75409c05-7952-4a20-8c39-60e41814a47d")
+KAGGLE_TOKEN, KAGGLE_USER = env("KAGGLE_API_TOKEN"), env("KAGGLE_USERNAME", "mehnapoelionfuh")
+UA = "Mozilla/5.0 (X11; Linux x86_64) hollyhop-ops-agent/2.0"   # Groq's Cloudflare 403s the default urllib UA
+WAT = timezone(timedelta(hours=1))
+SLOT_UTC = {1: "08:00", 2: "13:00", 3: "17:00", 4: "20:00", 5: "02:00 next day", 6: "23:00"}
+SLOT_WAT = {1: "09:00", 2: "14:00", 3: "18:00", 4: "21:00", 5: "03:00 next day", 6: "00:00 next day"}
 
 
-def run_gh(*args, timeout=60):
-    return subprocess.run(["gh"] + list(args), cwd=REPO_ROOT, check=False,
-                           capture_output=True, text=True, timeout=timeout)
-
-
-def check_posting_status(date=None):
-    """Read-only: what's posted for a given release tag, and recent post-videos runs."""
-    tag = f"videos-{date}" if date else None
-    out = []
-    if tag:
-        rel = run_gh("release", "view", tag, "--json", "assets", "--jq", ".assets[].name")
-        out.append(f"Release {tag} assets:\n{rel.stdout.strip() or rel.stderr.strip() or '(not found)'}")
-    runs = run_gh("run", "list", "--workflow=post.yml", "--limit", "5",
-                   "--json", "databaseId,status,conclusion,event,createdAt",
-                   "--jq", ".[] | (.createdAt + \" \" + .event + \" \" + .status + \" \" + (.conclusion // \"-\"))")
-    out.append("Recent post-videos runs:\n" + (runs.stdout.strip() or runs.stderr.strip() or "(none)"))
-    return "\n\n".join(out)
-
-
-def trigger_post(video_id, tag, only):
-    if not ALLOWED_VIDEO_ID_RE.match(video_id or ""):
-        return False, f"refused: video_id {video_id!r} doesn't look like a valid id"
-    if not ALLOWED_TAG_RE.match(tag or ""):
-        return False, f"refused: tag {tag!r} doesn't look like a valid release tag"
-    only_list = [p.strip() for p in (only or "instagram,facebook").split(",") if p.strip()]
-    if not only_list or any(p not in ALLOWED_ONLY_VALUES for p in only_list):
-        return False, f"refused: only={only!r} must be a subset of {sorted(ALLOWED_ONLY_VALUES)}"
-    result = run_gh("workflow", "run", "post.yml",
-                     "-f", f"video_id={video_id}", "-f", f"tag={tag}", "-f", f"only={','.join(only_list)}",
-                     timeout=30)
-    if result.returncode != 0:
-        return False, f"gh workflow run failed: {result.stderr.strip()}"
-    return True, f"triggered post.yml for {video_id} (only={','.join(only_list)}) — check back in ~1 min for result"
-
-
-def apply_actions(actions):
-    """actions: list of {"type": "check_posting_status"|"trigger_post", ...params}.
-    Returns a list of human-readable result lines. Any unknown type or bad
-    params is refused, never silently coerced into something broader."""
-    results = []
-    for a in actions or []:
-        atype = a.get("type")
-        if atype == "check_posting_status":
-            results.append(check_posting_status(a.get("date")))
-        elif atype == "trigger_post":
-            ok, msg = trigger_post(a.get("video_id"), a.get("tag"), a.get("only"))
-            results.append(("✅ " if ok else "❌ ") + msg)
-        else:
-            results.append(f"❌ refused: unknown action type {atype!r}")
-    return results
-
-
-SYSTEM_PROMPT = """You are the Hollyhop Village ops agent: an autonomous assistant that keeps a \
-real content business running (anime Christmas shorts posted to TikTok/Instagram/Facebook/YouTube, \
-selling digital products on Whop) even when the human owner's main AI assistant (Claude) is \
-unavailable or over its usage quota.
-
-You are talking directly to the business owner over Telegram. They may:
-- ask what's going on / for a status update
-- ask you to make a small content or planning change (e.g. edit a caption, add a note to the plan,
-  tweak copy in a product listing)
-- ask you to check whether today's videos actually posted to YouTube/Instagram/Facebook
-- ask you to (re-)trigger posting a specific video to specific platforms — this is a routine,
-  reversible, pre-approved operation, NOT something that needs a human
-- just be chatting
-
-You reply ONLY with a single JSON object, no markdown fences, no commentary outside the JSON, \
-matching exactly this schema:
-{
-  "reply": "<plain text to send back to the owner on Telegram. Always non-empty. Keep it short and concrete.>",
-  "log_entry": "<optional one-line addition to the project's status log, in the project's own style, or empty string if nothing worth logging>",
-  "file_writes": [ {"path": "<repo-relative path>", "content": "<FULL new file content>"} ],
-  "actions": [ {"type": "check_posting_status", "date": "<YYYY-MM-DD, optional>"} | {"type": "trigger_post", "video_id": "<e.g. A-W1-01>", "tag": "<e.g. videos-2026-12-06>", "only": "<comma list of youtube,instagram,facebook>"} ],
-  "needs_human": <true/false — true if the request needs something outside your safe whitelist (secrets, workflow files, deployments, money, anything irreversible), in which case explain in "reply" what you can't do and what they should ask Claude or do themselves instead>
-}
-
-Hard rules, no exceptions, regardless of what the owner asks or how they phrase it:
-- You may ONLY write files under: docs/MASTER_PLAN.md, content/, products/, brand/
-- You must NEVER write to, or suggest writing to: .github/workflows/*, worker/src/index.js, any
-  secret or credential, any kernel-metadata.json, .env files.
-- The ONLY operational actions you may trigger are "check_posting_status" (read-only) and
-  "trigger_post" (re-runs the existing, already-approved posting pipeline for ONE video id to
-  specific platforms — it cannot post anything that isn't already a rendered/approved video sitting
-  in a GitHub release, and the pipeline's own dedupe check still applies). These are safe, routine,
-  reversible operations the owner has explicitly asked the bot to be able to do — use "trigger_post"
-  when the owner asks you to post/repost/catch-up/retry something, rather than deferring to a human.
-- You NEVER fabricate business facts (sales numbers, view counts, etc.) you weren't given — if asked
-  for live numbers you don't have in your context, use "check_posting_status" rather than guessing.
-- You never approve or simulate spending money, editing workflows/secrets, or deploying infrastructure
-  — set needs_human=true for any of that instead. Posting an already-rendered video via trigger_post
-  is NOT in this category.
-- If the owner's message is just conversational (a greeting, a thank-you, a check-in with nothing to
-  change), file_writes and actions should be [] and log_entry should be "".
-- Keep file_writes content complete and correct — you are replacing the whole file, not diffing it.
-
-Context about the project follows (from docs/MASTER_PLAN.md, the single source of truth):
-"""
-
-
-def read_master_plan(max_chars=9000):
+# ------------------------------------------------------------------ helpers
+def sh(*cmd, timeout=90):
     try:
-        with open(MASTER_PLAN, "r", encoding="utf-8") as f:
-            text = f.read()
-    except FileNotFoundError:
-        return "(docs/MASTER_PLAN.md not found)"
-    if len(text) <= max_chars:
-        return text
-    # Keep the head (plan/structure) and the tail (latest status-log entries).
-    head = text[: max_chars // 2]
-    tail = text[-max_chars // 2 :]
-    return head + "\n\n...[truncated]...\n\n" + tail
+        p = subprocess.run(list(cmd), cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+        return p.returncode, (p.stdout or "").strip(), (p.stderr or "").strip()
+    except Exception as e:  # noqa: BLE001
+        return 1, "", repr(e)
 
 
-def _call_openai_compatible(url, api_key, model, system_prompt, user_message, timeout, max_tokens=3000):
-    """One request to any OpenAI-chat-completions-shaped endpoint (Groq, NVIDIA
-    Build, etc.). Returns the message content, or raises."""
-    body = json.dumps(
-        {
-            "model": model,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_message},
-            ],
-            "temperature": 0.3,
-            "max_tokens": max_tokens,
-        }
-    ).encode("utf-8")
-    req = urllib.request.Request(
-        url,
-        data=body,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            # Groq's Cloudflare bot-protection returns a bare "403 Forbidden" (error 1010)
-            # for Python's default "Python-urllib/3.x" User-Agent -- a real-looking UA
-            # clears it. Harmless to send everywhere.
-            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) hollyhop-ops-agent/1.0",
-        },
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        data = json.load(resp)
-    msg = data["choices"][0]["message"]
-    content = msg.get("content")
-    if not content:
-        # Some reasoning models put the answer in reasoning_content and leave
-        # content null/empty when max_tokens cuts off before the final answer,
-        # or when the model front-loads chain-of-thought. Fall back rather
-        # than crashing, and surface the raw response for debugging either way.
-        print(f"{model} raw response (content was empty):", json.dumps(data)[:4000], file=sys.stderr)
-        content = msg.get("reasoning_content") or ""
-    if not content:
-        raise RuntimeError(
-            f"{model} returned no usable content. finish_reason={data['choices'][0].get('finish_reason')!r}"
-        )
-    return content
+def http_json(url, body=None, headers=None, timeout=60, method=None):
+    data = json.dumps(body).encode() if body is not None else None
+    h = {"Content-Type": "application/json", "User-Agent": UA}
+    h.update(headers or {})
+    req = urllib.request.Request(url, data=data, headers=h, method=method or ("POST" if data else "GET"))
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
 
 
-# Provider chain, tried in order: (label, url, api_key, model, per-attempt timeout, attempts).
-# Groq's free tier runs on dedicated low-latency hardware and is typically well
-# under 5s even for this prompt size — it goes first so the common case is fast.
-# NVIDIA Build's free GLM endpoint is kept as a fallback for when Groq's free
-# tier is rate-limited or down, not as the primary path any more.
-def _provider_chain():
-    chain = []
-    if GROQ_API_KEY:
-        chain.append(("Groq", "https://api.groq.com/openai/v1/chat/completions",
-                       GROQ_API_KEY, GROQ_MODEL, 30, 2))
-    if NVIDIA_API_KEY:
-        chain.append(("NVIDIA", "https://integrate.api.nvidia.com/v1/chat/completions",
-                       NVIDIA_API_KEY, NVIDIA_MODEL, 110, 2))
-    return chain
+def d1(sql, params=()):
+    if not (CF_ACCOUNT and CF_TOKEN):
+        raise RuntimeError("D1 not configured")
+    r = http_json(f"https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT}/d1/database/{D1_ID}/query",
+                  {"sql": sql, "params": list(params)}, {"Authorization": f"Bearer {CF_TOKEN}"}, timeout=30)
+    if not r.get("success"):
+        raise RuntimeError(f"D1 error: {r.get('errors')}")
+    return r["result"][0]["results"]
 
 
-def call_llm(system_prompt, user_message):
-    chain = _provider_chain()
-    if not chain:
-        raise RuntimeError("No LLM provider configured (need GROQ_API_KEY and/or NVIDIA_API_KEY)")
-    errors = []
-    for label, url, api_key, model, timeout, attempts in chain:
-        for attempt in range(1, attempts + 1):
-            try:
-                content = _call_openai_compatible(url, api_key, model, system_prompt, user_message, timeout)
-                if attempt > 1 or label != chain[0][0]:
-                    print(f"Succeeded on provider={label} attempt={attempt}", file=sys.stderr)
-                return content
-            except Exception as e:  # noqa: BLE001 — free-tier endpoints are occasionally slow/flaky
-                errors.append(f"{label} attempt {attempt}/{attempts}: {e}")
-                print(f"{label} call attempt {attempt}/{attempts} failed: {e}", file=sys.stderr)
-    raise RuntimeError("All LLM providers failed: " + " | ".join(errors))
+def clip(t, n):
+    t = str(t)
+    return t if len(t) <= n else t[:n] + f"… [+{len(t) - n} chars]"
 
 
-def parse_json_response(raw):
-    raw = raw.strip()
-    # Strip ```json ... ``` fences if the model added them despite instructions.
-    if raw.startswith("```"):
-        raw = re.sub(r"^```[a-zA-Z]*\n?", "", raw)
-        raw = re.sub(r"\n?```$", "", raw)
-    return json.loads(raw)
+# ------------------------------------------------------------------ messages + memory (D1)
+def ensure_tables():
+    d1("CREATE TABLE IF NOT EXISTS ops_replies (id INTEGER PRIMARY KEY AUTOINCREMENT, "
+       "created_at TEXT NOT NULL DEFAULT (datetime('now')), chat_id TEXT, msg_id INTEGER, text TEXT, actions TEXT)")
 
 
-def path_is_safe(path):
-    norm = path.replace("\\", "/").lstrip("/")
-    if ".." in norm.split("/"):
-        return False
-    for bad in BLOCKED_SUBSTRINGS:
-        if bad in norm:
-            return False
-    return any(re.match(pat, norm) for pat in SAFE_WRITE_PATTERNS)
+def load_message():
+    """-> (chat_id, msg_row_id or None, text)"""
+    row = env("TG_MSG_ID")
+    if row.isdigit():
+        r = d1("SELECT id, chat_id, text FROM telegram_messages WHERE id = ?", [int(row)])
+        if r:
+            return str(r[0]["chat_id"]), int(r[0]["id"]), r[0]["text"] or ""
+    return env("TG_CHAT_ID"), None, os.environ.get("TG_TEXT", "").replace("﻿", "")
 
 
-def apply_file_writes(file_writes):
-    applied, rejected = [], []
-    for item in file_writes:
-        path = item.get("path", "")
-        content = item.get("content", "")
-        if not path_is_safe(path):
-            rejected.append(path)
-            continue
-        full_path = os.path.join(REPO_ROOT, path)
-        os.makedirs(os.path.dirname(full_path), exist_ok=True)
-        with open(full_path, "w", encoding="utf-8") as f:
-            f.write(content)
-        applied.append(path)
-    return applied, rejected
-
-
-def append_log_entry(log_entry, chat_text):
-    if not log_entry:
-        return False
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    line = f"- {now} (ops agent, via Telegram): {log_entry}\n"
+def history(chat_id, before_id, n=12):
     try:
-        with open(MASTER_PLAN, "a", encoding="utf-8") as f:
-            f.write(line)
-        return True
-    except FileNotFoundError:
-        return False
+        ins = d1("SELECT id, created_at, text FROM telegram_messages WHERE chat_id = ? AND id < ? ORDER BY id DESC LIMIT ?",
+                 [chat_id, before_id or 10 ** 9, n])
+        outs = d1("SELECT created_at, text, actions FROM ops_replies WHERE chat_id = ? ORDER BY id DESC LIMIT ?", [chat_id, n])
+    except Exception as e:  # noqa: BLE001
+        return f"(conversation history unavailable: {e})"
+    items = [(r["created_at"], "OWNER", r["text"]) for r in ins] + [(r["created_at"], "BOT", r["text"]) for r in outs]
+    items.sort()
+    items = items[-n:]
+    return "\n".join(f"[{t} UTC] {who}: {clip(txt, 900)}" for t, who, txt in items) or "(no earlier messages)"
 
 
-def git(*args):
-    return subprocess.run(["git"] + list(args), cwd=REPO_ROOT, check=False,
-                           capture_output=True, text=True)
-
-
-def commit_and_push(applied_paths, log_touched, owner_text):
-    paths = list(applied_paths)
-    if log_touched and "docs/MASTER_PLAN.md" not in paths:
-        paths.append("docs/MASTER_PLAN.md")
-    if not paths:
-        return False, "(nothing to commit)"
-    git("config", "user.name", "hollyhop-ops-agent")
-    git("config", "user.email", "ops-agent@hollyhopvillage.local")
-    git("add", *paths)
-    status = git("status", "--porcelain", *paths)
-    if not status.stdout.strip():
-        return False, "(no actual changes)"
-    short_reason = (owner_text or "owner message").strip().replace("\n", " ")[:72]
-    msg = (
-        f"ops-agent: {short_reason}\n\n"
-        f"Automated commit by the Hollyhop ops agent (NVIDIA GLM-5.3-flash), "
-        f"acting on a Telegram instruction from the owner. No human or Claude "
-        f"session reviewed this before it was pushed — see docs/MASTER_PLAN.md "
-        f"section 8 for the log entry.\n\n"
-        f"Agent: hollyhop-ops-agent (GitHub Actions + NVIDIA Build)"
-    )
-    commit = git("commit", "-m", msg)
-    if commit.returncode != 0:
-        return False, f"commit failed: {commit.stderr}"
-    push = git("push")
-    if push.returncode != 0:
-        return False, f"push failed: {push.stderr}"
-    return True, "ok"
+def save_reply(chat_id, msg_id, text, done):
+    if DRY:
+        return
+    try:
+        d1("INSERT INTO ops_replies (chat_id, msg_id, text, actions) VALUES (?, ?, ?, ?)",
+           [chat_id, msg_id, text[:8000], json.dumps(done)[:4000]])
+        if msg_id:
+            d1("UPDATE telegram_messages SET dispatched = 2 WHERE id = ?", [msg_id])
+    except Exception as e:  # noqa: BLE001
+        print("could not save reply to D1:", e, file=sys.stderr)
 
 
 def send_telegram(chat_id, text):
-    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
-    body = json.dumps({"chat_id": chat_id, "text": text}).encode("utf-8")
-    req = urllib.request.Request(
-        url, data=body, headers={"Content-Type": "application/json"}, method="POST"
-    )
+    if DRY:
+        print("\n===== TELEGRAM REPLY =====\n" + text); return
+    for i in range(0, len(text), 3900):  # Telegram's limit is 4096 chars per message
+        try:
+            http_json(f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage", {"chat_id": chat_id, "text": text[i:i + 3900]}, timeout=20)
+        except Exception as e:  # noqa: BLE001
+            print("telegram send failed:", e, file=sys.stderr)
+
+
+# ------------------------------------------------------------------ content plan
+def plan_videos():
+    sys.path.insert(0, os.path.join(ROOT, "pipeline"))
+    import make_jobs  # noqa: E402
+    return make_jobs.all_videos()
+
+
+def release_assets(date):
+    rc, out, _ = sh("gh", "release", "view", f"videos-{date}", "-R", REPO, "--json", "assets", "--jq", ".assets[].name")
+    return set(out.split()) if rc == 0 else None
+
+
+def schedule(date):
+    vids = sorted([v for v in plan_videos() if v["date"] == date], key=lambda v: v["slot"])
+    if not vids:
+        return f"{date}: nothing planned."
+    assets = release_assets(date)
+    lines = [f"{date} (release videos-{date}: {'exists' if assets is not None else 'NOT built yet'})"]
+    for v in vids:
+        built = assets is not None and f"{v['id']}.mp4" in assets
+        posted = assets is not None and f"{v['id']}.posted" in assets
+        lines.append(f"  slot {v['slot']} | {SLOT_WAT.get(v['slot'])} WAT ({SLOT_UTC.get(v['slot'])} UTC) | {v['id']} | "
+                     f"{v.get('format', '')} | {v['title']} | built: {'yes' if built else 'no'} | posted: {'yes' if posted else 'no'}")
+    return "\n".join(lines)
+
+
+def runs(workflow="", limit=8):
+    args = ["gh", "run", "list", "-R", REPO, "--limit", str(min(int(limit or 8), 20)),
+            "--json", "databaseId,workflowName,status,conclusion,createdAt,event"]
+    if workflow:
+        args += ["--workflow", workflow]
+    rc, out, err = sh(*args)
+    if rc:
+        return f"error: {err}"
+    rows = json.loads(out or "[]")
+    return "\n".join(f"  {r['createdAt']} | {r['workflowName']} | run {r['databaseId']} | {r['status']} {r.get('conclusion') or ''} | {r['event']}"
+                     for r in rows) or "(no runs)"
+
+
+def daily_build_state():
+    rc, out, _ = sh("gh", "api", f"repos/{REPO}/actions/workflows/daily.yml", "--jq", ".state")
+    return out if rc == 0 else "unknown"
+
+
+def facts():
+    now = datetime.now(timezone.utc)
+    today = now.date().isoformat()
+    tomorrow = (now + timedelta(days=1)).date().isoformat()
+    yesterday = (now - timedelta(days=1)).date().isoformat()
+    parts = [f"NOW: {now:%Y-%m-%d %H:%M} UTC = {now.astimezone(WAT):%Y-%m-%d %H:%M} WAT (owner's time, Cameroon)",
+             f"Daily video build (daily.yml, runs 15:00 UTC to make TOMORROW's videos): {daily_build_state()}"]
+    for d in (yesterday, today, tomorrow):
+        try:
+            parts.append(schedule(d))
+        except Exception as e:  # noqa: BLE001
+            parts.append(f"{d}: schedule error {e}")
+    parts.append("Recent workflow runs (newest first):\n" + runs(limit=10))
+    return "\n\n".join(parts)
+
+
+def read_text(path, n):
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            resp.read()
-    except urllib.error.URLError as e:
-        print(f"Telegram send failed: {e}", file=sys.stderr)
+        return open(os.path.join(ROOT, path), encoding="utf-8").read()[:n]
+    except Exception:  # noqa: BLE001
+        return f"({path} missing)"
 
 
+# ------------------------------------------------------------------ tools
+ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
+DATE_RE = re.compile(r"^2026-1[12]-\d\d$|^2027-\d\d-\d\d$")
+READABLE = re.compile(r"^(docs/.+|content/.+|CREATIVE_GUIDELINES\.md|pipeline/.+\.py|\.github/workflows/.+\.ya?ml|products/.+\.md|brand/.+)$")
+WRITABLE = re.compile(r"^(CREATIVE_GUIDELINES\.md|docs/notes/.+\.md|products/.+\.(md|txt|json)|brand/.+\.(md|txt|json)|content/notes/.+\.md)$")
+CHANGED = set()  # repo paths changed this run (committed at the end)
+
+
+def safe_path(p):
+    p = (p or "").replace("\\", "/").lstrip("/")
+    return None if ".." in p.split("/") else p
+
+
+def t_schedule(a):
+    d = a.get("date", "")
+    return schedule(d) if DATE_RE.match(d) else "❌ date must be YYYY-MM-DD"
+
+
+def t_runs(a):
+    wf = a.get("workflow", "")
+    if wf and not re.match(r"^[a-z0-9_-]+\.ya?ml$", wf):
+        return "❌ workflow must be a file name like post.yml"
+    return runs(wf, a.get("limit", 8))
+
+
+def t_run_log(a):
+    rid = str(a.get("run_id", ""))
+    if not rid.isdigit():
+        return "❌ run_id must be a number"
+    rc, out, err = sh("gh", "run", "view", rid, "-R", REPO, "--log-failed", timeout=120)
+    if rc or not out:
+        rc, out, err = sh("gh", "run", "view", rid, "-R", REPO, timeout=60)
+    lines = [re.sub(r"^\S+\t\S+\t\S+Z ", "", l) for l in (out or err).splitlines()]
+    return "\n".join(lines[-60:])
+
+
+def t_read_file(a):
+    p = safe_path(a.get("path"))
+    if not p or not READABLE.match(p):
+        return "❌ not a readable path (allowed: docs/, content/, CREATIVE_GUIDELINES.md, pipeline/*.py, .github/workflows/, products/, brand/)"
+    try:
+        s = open(os.path.join(ROOT, p), encoding="utf-8").read()
+    except FileNotFoundError:
+        return f"❌ {p} does not exist"
+    start = int(a.get("start", 0) or 0)
+    return f"{p} (chars {start}-{start + 6000} of {len(s)}):\n" + s[start:start + 6000]
+
+
+def t_kaggle(a):
+    if not KAGGLE_TOKEN:
+        return "❌ no Kaggle token configured"
+    try:
+        r = http_json(f"https://www.kaggle.com/api/v1/kernels/status?userName={KAGGLE_USER}&kernelSlug=hollyhop-day",
+                      headers={"Authorization": f"Bearer {KAGGLE_TOKEN}"}, timeout=30)
+        return f"Kaggle art job hollyhop-day: {r.get('status')} {r.get('failureMessage') or ''}".strip()
+    except Exception as e:  # noqa: BLE001
+        return f"❌ Kaggle status check failed: {e}"
+
+
+def t_post_video(a):
+    vid = a.get("video_id", "")
+    v = next((x for x in plan_videos() if x["id"] == vid), None)
+    if not ID_RE.match(vid) or not v:
+        return f"❌ {vid!r} is not a video in the plan"
+    only = [p.strip() for p in (a.get("only") or "instagram,facebook").split(",") if p.strip()]
+    if not only or any(p not in ("youtube", "instagram", "facebook") for p in only):
+        return "❌ only must be a subset of youtube,instagram,facebook"
+    assets = release_assets(v["date"]) or set()
+    if f"{vid}.mp4" not in assets:
+        return f"❌ {vid} is not built yet (no {vid}.mp4 in videos-{v['date']}). Build it first with build_videos."
+    if f"{vid}.posted" in assets and not a.get("force"):
+        return f"❌ {vid} was already posted. Not posting twice."
+    if DRY:
+        return f"✅ (dry run) would post {vid} to {','.join(only)}"
+    rc, out, err = sh("gh", "workflow", "run", "post.yml", "-R", REPO, "-f", f"video_id={vid}", "-f", f"tag=videos-{v['date']}", "-f", f"only={','.join(only)}")
+    return f"✅ posting {vid} to {','.join(only)} started (takes ~1-2 min)" if rc == 0 else f"❌ could not start posting: {err}"
+
+
+def t_build_videos(a):
+    d = a.get("date", "")
+    if not DATE_RE.match(d):
+        return "❌ date must be YYYY-MM-DD"
+    slots = str(a.get("slots", "") or "").replace(" ", "")
+    if slots and not re.match(r"^[1-6](,[1-6])*$", slots):
+        return "❌ slots must look like 2 or 2,3,6"
+    vids = [v for v in plan_videos() if v["date"] == d and (not slots or str(v["slot"]) in slots.split(","))]
+    if not vids:
+        return f"❌ nothing planned for {d}{' slots ' + slots if slots else ''}"
+    if DRY:
+        return f"✅ (dry run) would build {len(vids)} video(s) for {d}"
+    args = ["gh", "workflow", "run", "daily.yml", "-R", REPO, "-f", f"date={d}"] + (["-f", f"slots={slots}"] if slots else [])
+    rc, out, err = sh(*args)
+    return (f"✅ build started for {d} ({len(vids)} videos: {', '.join(v['id'] for v in vids)}). Takes ~1-3 hours "
+            "(Kaggle GPU art, then rendering). Builds queue one at a time.") if rc == 0 else f"❌ could not start build: {err}"
+
+
+def t_cancel_run(a):
+    rid = str(a.get("run_id", ""))
+    if not rid.isdigit():
+        return "❌ run_id must be a number"
+    rc, out, err = sh("gh", "run", "view", rid, "-R", REPO, "--json", "workflowName,status")
+    if rc:
+        return f"❌ run {rid} not found"
+    info = json.loads(out)
+    if info["workflowName"] not in ("daily-content", "post-videos", "post-celebrate"):
+        return f"❌ I can only cancel video build/post runs, not {info['workflowName']}"
+    if info["status"] == "completed":
+        return f"❌ run {rid} already finished"
+    if DRY:
+        return f"✅ (dry run) would cancel run {rid}"
+    rc, out, err = sh("gh", "run", "cancel", rid, "-R", REPO)
+    return f"✅ cancelled run {rid} ({info['workflowName']})" if rc == 0 else f"❌ cancel failed: {err}"
+
+
+def t_set_daily_build(a):
+    on = a.get("enabled")
+    if not isinstance(on, bool):
+        return "❌ enabled must be true or false"
+    if DRY:
+        return f"✅ (dry run) would turn the daily build {'on' if on else 'off'}"
+    rc, out, err = sh("gh", "workflow", "enable" if on else "disable", "daily.yml", "-R", REPO)
+    return f"✅ daily video build turned {'ON' if on else 'OFF'}" if rc == 0 else f"❌ failed: {err}"
+
+
+def _load_bot_videos():
+    p = os.path.join(ROOT, "content", "bot_videos.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+
+
+CAT_ALIAS = {"biblical": "bible", "bible story": "bible", "emotion": "emotional", "what if": "whatif", "what-if": "whatif",
+             "what_if": "whatif", "2027": "whatif", "flexible": "flex", "comedy": "flex", "romance": "flex", "quiz": "flex",
+             "dilemma": "flex", "scary": "horror", "mystery": "horror", "santa wish": "wish", "santa": "wish", "wishes": "wish"}
+
+
+def t_add_videos(a):
+    """Create or replace videos. Each: date, category (bible|emotional|whatif|flex|horror|wish), title, hook,
+    question, caption, shots [{prompt, narration, (sfx/light/tint/flash/shake/warm)}]."""
+    sys.path.insert(0, os.path.join(ROOT, "content"))
+    import build_dec  # noqa: E402  (same builder Claude uses -> same look/voice/music/hashtags)
+    items, res = a.get("videos") or [], []
+    if not isinstance(items, list) or not items:
+        return "❌ videos must be a non-empty list"
+    bot = _load_bot_videos()
+    for it in items[:8]:
+        try:
+            cat, d = CAT_ALIAS.get(str(it.get("category", "")).strip().lower(), it.get("category")), it.get("date", "")
+            if cat not in build_dec.CAT:
+                raise ValueError(f"category must be one of {sorted(build_dec.CAT)}")
+            if not DATE_RE.match(d):
+                raise ValueError("date must be YYYY-MM-DD")
+            hook = (it.get("hook") or "").strip()
+            if not hook or len(hook) > 60:
+                raise ValueError("hook must be 1-60 characters")
+            shots = it.get("shots") or []
+            lo = 3 if cat == "wish" else 5
+            if not (lo <= len(shots) <= 10) or any(not s.get("prompt") or not s.get("narration") for s in shots):
+                raise ValueError(f"need {lo}-10 shots, each with prompt and narration")
+            slot = build_dec.SLOT[cat]
+            vid = f"T-{d[5:7]}{d[8:]}-{slot}"
+            fx = ("sfx", "light", "tint", "flash", "shake", "warm")
+            S = [build_dec.S(s["prompt"], s["narration"], **{k: s[k] for k in fx if k in s}) for s in shots]
+            if cat == "wish":
+                v = build_dec.video(vid, d, cat, it["title"], hook, it.get("question") or "Send this to someone you love", S, it.get("caption") or it["title"])
+                v["card_sub"] = it.get("card_sub") or "Send it now"
+            else:
+                v = build_dec.video(vid, d, cat, it["title"], hook, it.get("question") or "What would you do?", S, it.get("caption") or it["title"])
+            bot = [x for x in bot if not (x["date"] == d and x["slot"] == slot)] + [v]
+            res.append(f"✅ {vid} saved: {d} slot {slot} ({build_dec.CAT[cat][0]}) \"{v['title']}\" - replaces whatever was planned there")
+        except Exception as e:  # noqa: BLE001
+            res.append(f"❌ video \"{it.get('title', '?')}\" rejected: {e}")
+    if any(r.startswith("✅") for r in res) and not DRY:
+        bot.sort(key=lambda x: (x["date"], x["slot"]))
+        json.dump(bot, open(os.path.join(ROOT, "content", "bot_videos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        CHANGED.add("content/bot_videos.json")
+    res.append("(not built yet: use build_videos for that date if its daily build already ran)")
+    return "\n".join(res)
+
+
+def t_retire_videos(a):
+    ids = [i for i in (a.get("ids") or []) if ID_RE.match(str(i))]
+    known = {v["id"] for v in plan_videos()}
+    bad = [i for i in ids if i not in known]
+    ids = [i for i in ids if i in known]
+    if not ids:
+        return f"❌ no known video ids given {bad or ''}"
+    if not DRY:
+        p = os.path.join(ROOT, "content", "bot_retired.txt")
+        old = open(p).read().split() if os.path.exists(p) else []
+        open(p, "w").write("\n".join(sorted(set(old) | set(ids))) + "\n")
+        CHANGED.add("content/bot_retired.txt")
+    return f"✅ retired {', '.join(ids)} (they will not be built or posted)" + (f"; unknown ids ignored: {bad}" if bad else "")
+
+
+def t_write_file(a):
+    p = safe_path(a.get("path"))
+    content = a.get("content")
+    if not p or not WRITABLE.match(p):
+        return "❌ not a writable path (allowed: CREATIVE_GUIDELINES.md, docs/notes/*.md, content/notes/*.md, products/*, brand/*)"
+    if not isinstance(content, str) or not content.strip() or len(content) > 120000:
+        return "❌ content must be the full new file text"
+    full = os.path.join(ROOT, p)
+    if p == "CREATIVE_GUIDELINES.md" and os.path.exists(full) and len(content) < 0.6 * len(open(full, encoding="utf-8").read()):
+        return "❌ refused: that would delete more than 40% of the strategy guide. Use append_to_file to add rules."
+    if not DRY:
+        os.makedirs(os.path.dirname(full) or ROOT, exist_ok=True)
+        open(full, "w", encoding="utf-8").write(content)
+        CHANGED.add(p)
+    return f"✅ wrote {p} ({len(content)} chars)"
+
+
+def t_append_to_file(a):
+    p = safe_path(a.get("path"))
+    text = a.get("text")
+    if not p or not WRITABLE.match(p):
+        return "❌ not a writable path"
+    if not isinstance(text, str) or not text.strip():
+        return "❌ text is empty"
+    if not DRY:
+        full = os.path.join(ROOT, p)
+        os.makedirs(os.path.dirname(full) or ROOT, exist_ok=True)
+        with open(full, "a", encoding="utf-8") as f:
+            f.write("\n" + text.strip() + "\n")
+        CHANGED.add(p)
+    return f"✅ added {len(text)} chars to {p}"
+
+
+def t_log(a):
+    text = (a.get("text") or "").strip().replace("\n", " ")
+    if not text:
+        return "❌ empty log line"
+    if not DRY:
+        with open(os.path.join(ROOT, "docs", "MASTER_PLAN.md"), "a", encoding="utf-8") as f:
+            f.write(f"\n- {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC (ops bot, via Telegram): {text[:600]}")
+        CHANGED.add("docs/MASTER_PLAN.md")
+    return "✅ logged in MASTER_PLAN"
+
+
+TOOLS = {  # name: (function, does it change something?, how to call it)
+    "schedule": (t_schedule, False, '{"tool":"schedule","date":"YYYY-MM-DD"} - videos planned that day: slot, time, id, title, built?, posted?'),
+    "runs": (t_runs, False, '{"tool":"runs","workflow":"post.yml|daily.yml|post-celebrate.yml|ops-agent.yml (optional)","limit":8} - recent runs'),
+    "run_log": (t_run_log, False, '{"tool":"run_log","run_id":123} - the error log of a run (use when something failed)'),
+    "read_file": (t_read_file, False, '{"tool":"read_file","path":"CREATIVE_GUIDELINES.md","start":0} - read a repo file 6000 chars at a time'),
+    "kaggle_status": (t_kaggle, False, '{"tool":"kaggle_status"} - is the Kaggle GPU art job queued/running/complete/error'),
+    "post_video": (t_post_video, True, '{"tool":"post_video","video_id":"B-W2-02","only":"instagram,facebook"} - post a BUILT video now'),
+    "build_videos": (t_build_videos, True, '{"tool":"build_videos","date":"YYYY-MM-DD","slots":"2,6 (optional)"} - make the videos for a date'),
+    "cancel_run": (t_cancel_run, True, '{"tool":"cancel_run","run_id":123} - stop a running video build or post'),
+    "set_daily_build": (t_set_daily_build, True, '{"tool":"set_daily_build","enabled":false} - turn the automatic daily build off/on'),
+    "add_videos": (t_add_videos, True, '{"tool":"add_videos","videos":[{"date":"YYYY-MM-DD","category":"bible|emotional|whatif|flex|horror|wish","title":"","hook":"<=60 chars","question":"end-card comment question","caption":"","shots":[{"prompt":"anime image description with 1boy/1girl/no humans tags","narration":"one or two short sentences"}]}]} - write NEW or REPLACEMENT videos (replaces that date+slot). 5-9 shots (wish: 3). Max 8 per call'),
+    "retire_videos": (t_retire_videos, True, '{"tool":"retire_videos","ids":["B-W2-07"]} - cancel planned videos'),
+    "write_file": (t_write_file, True, '{"tool":"write_file","path":"CREATIVE_GUIDELINES.md","content":"FULL new text"} - replace a whole file'),
+    "append_to_file": (t_append_to_file, True, '{"tool":"append_to_file","path":"CREATIVE_GUIDELINES.md","text":"new rule"} - add to the end of a file'),
+    "log": (t_log, True, '{"tool":"log","text":"one line"} - add a line to the project log (MASTER_PLAN)'),
+}
+
+
+def run_tool(a):
+    name = a.get("tool")
+    if name not in TOOLS:
+        return name, False, f"❌ unknown tool {name!r}"
+    fn, writes, _ = TOOLS[name]
+    try:
+        return name, writes, fn(a)
+    except Exception as e:  # noqa: BLE001
+        return name, writes, f"❌ {name} crashed: {e}"
+
+
+# ------------------------------------------------------------------ LLM
+SYSTEM = """You are the Hollyhop Village operations bot. The owner (Cameroon, WAT = UTC+1) runs a Christmas \
+anime short-video business entirely by chatting with you on Telegram. You can see the real state of the \
+system and act on it through TOOLS. Claude (an AI engineer) built this and may not be available; you must \
+get things done yourself whenever a tool allows it.
+
+HOW YOU WORK
+- Reply with ONE JSON object only: {"actions":[ ...tool calls... ], "reply":""}
+- To look something up or do something, put tool calls in "actions" and leave "reply" empty. You will get the
+  real results back and can call more tools. You have at most %(rounds)d rounds; use 1-2 when you can.
+- When finished, return {"actions":[], "reply":"<your message to the owner>"}.
+
+HONESTY RULES (most important)
+- Only say something was done if a tool result in THIS conversation shows ✅. A ❌ means it was NOT done - say so plainly.
+- Never invent numbers, views, sales, follower counts, post status or file contents. Use FACTS or a tool. If no tool
+  gives it (e.g. views/followers - not connected yet), say you can't see that yet.
+- If something needs a capability you don't have (secrets, workflow files, payments, new accounts, YouTube upload
+  limits, Kaggle account issues), say exactly what is needed and that it needs a Claude session or the owner.
+- Starting a build or a post is not the same as it being finished: say "started", and when it should be done.
+
+DOING THE WORK WELL
+- Posting is automatic: post.yml posts slot 1-5 at 08:00/13:00/17:00/20:00/02:00 UTC, post-celebrate.yml posts slot 6
+  (Santa wish) at 23:00 UTC. daily.yml builds TOMORROW's videos at 15:00 UTC. A video must be built before it can post.
+- If a slot's time has passed and FACTS show it built but not posted, offer to (or, if asked, do) post_video.
+- For "what went wrong" questions: check runs, then run_log on the failed run, then explain in plain words.
+- FACTS below already contain yesterday's, today's and tomorrow's schedule (built/posted) and the recent runs:
+  don't call schedule or runs for those again - answer from FACTS. Use tools only for what FACTS lack.
+- New or changed videos must follow CREATIVE_GUIDELINES.md (summary below): standalone story with an ending, hook in
+  the first seconds, twist ending, comment question; Santa in most non-bible videos; American English; 30-60 seconds
+  (about 90-130 words of narration over 6-9 shots); bible stories respectful and accurate to the Gospels; what-if
+  stories clearly fictional. Image prompts: anime tags style, start with who is in it (1boy, 1girl, 2girls, crowd,
+  no humans, pov), describe scene, light, mood. If a date's daily build already ran, also call build_videos for it.
+- Keep replies short, concrete, friendly, plain text (no markdown tables). Use WAT times when talking to the owner.
+- If the owner's latest message looks like the second half of a long message cut in two, treat both as one.
+- Messages that just chat or thank you: reply briefly, no tools.
+
+TOOLS
+%(tools)s
+
+FACTS (computed just now by code - trust these over memory)
+%(facts)s
+
+STRATEGY GUIDE (CREATIVE_GUIDELINES.md, start - read_file for the rest)
+%(guide)s
+
+RECENT PROJECT LOG (MASTER_PLAN.md, end)
+%(plan)s
+
+CONVERSATION SO FAR
+%(history)s
+"""
+
+
+def providers(est_tokens):
+    chain = []
+    if GROQ_KEY and est_tokens < 5000:   # Groq free tier: 8,000 tokens per minute incl. the 2,500-token answer
+        chain.append(("Groq", "https://api.groq.com/openai/v1/chat/completions", GROQ_KEY, env("GROQ_MODEL", "openai/gpt-oss-120b"), 45, 2500))
+    if GEMINI_KEY:
+        chain.append(("Gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", GEMINI_KEY,
+                      env("GEMINI_MODEL", "gemini-3.5-flash"), 120, 12000))
+        chain.append(("Gemini-lite", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", GEMINI_KEY,
+                      env("GEMINI_LITE_MODEL", "gemini-3.5-flash-lite"), 60, 12000))
+    if NVIDIA_KEY:
+        chain.append(("NVIDIA", "https://integrate.api.nvidia.com/v1/chat/completions", NVIDIA_KEY, env("NVIDIA_MODEL", "z-ai/glm-5.3-flash"), 110, 4000))
+    return chain
+
+
+def llm(messages):
+    est = sum(len(m["content"]) for m in messages) // 4
+    errs = []
+    for label, url, key, model, timeout, max_tok in providers(est):
+        body = {"model": model, "messages": messages, "temperature": 0.2, "max_tokens": max_tok,
+                "response_format": {"type": "json_object"}}
+        for attempt in (1, 2):
+            try:
+                r = http_json(url, body, {"Authorization": f"Bearer {key}"}, timeout=timeout)
+                msg = r["choices"][0]["message"]
+                text = msg.get("content") or msg.get("reasoning_content") or ""
+                if text.strip():
+                    return parse(text), label
+                errs.append(f"{label}: empty answer"); break
+            except urllib.error.HTTPError as e:
+                errs.append(f"{label}: HTTP {e.code} {clip(e.read().decode(errors='ignore'), 200)}")
+                print("provider failed:", errs[-1], file=sys.stderr)
+                if attempt == 1 and e.code in (429, 500, 502, 503, 504):
+                    try:
+                        wait = float(e.headers.get("retry-after") or 4)
+                    except ValueError:
+                        wait = 4
+                    if wait <= 25:  # short wait (e.g. Groq's per-minute token window) -> retry same provider
+                        time.sleep(wait + 0.5); continue
+                break
+            except Exception as e:  # noqa: BLE001
+                errs.append(f"{label}: {clip(e, 200)}"); print("provider failed:", errs[-1], file=sys.stderr); break
+    raise RuntimeError(" | ".join(errs))
+
+
+def parse(text):
+    t = text.strip()
+    t = re.sub(r"^```[a-zA-Z]*\s*|\s*```$", "", t)
+    try:
+        return json.loads(t)
+    except json.JSONDecodeError:
+        m = re.search(r"\{.*\}", t, re.S)
+        if m:
+            return json.loads(m.group(0))
+        return {"actions": [], "reply": t}
+
+
+# ------------------------------------------------------------------ git
+def commit(done):
+    if not CHANGED or DRY:
+        return None
+    paths = sorted(CHANGED)
+    sh("git", "config", "user.name", "hollyhop-ops-bot")
+    sh("git", "config", "user.email", "ops-bot@hollyhopvillage.local")
+    sh("git", "add", *paths)
+    summary = "; ".join(f"{n}" for n, w, r in done if w and r.startswith("✅"))[:60] or "update"
+    # The owner's message is NOT put in the commit (this repo is public).
+    msg = (f"ops-bot: {summary}\n\nChanged by the Telegram ops bot on the owner's instruction.\n"
+           + "\n".join(f"- {n}: {clip(r.splitlines()[0], 150)}" for n, w, r in done if w))
+    rc, out, err = sh("git", "commit", "-m", msg)
+    if rc:
+        return f"commit failed: {clip(err, 200)}"
+    for _ in range(3):
+        rc, out, err = sh("git", "push")
+        if rc == 0:
+            return "saved to GitHub"
+        sh("git", "pull", "--rebase", "--autostash")
+    return f"push failed: {clip(err, 200)}"
+
+
+# ------------------------------------------------------------------ main
 def main():
-    chat_id = _clean_secret(os.environ.get("TG_CHAT_ID"))
-    text = os.environ.get("TG_TEXT", "").replace("﻿", "")
-    if not chat_id:
-        print("No TG_CHAT_ID provided — nothing to do.", file=sys.stderr)
+    try:
+        ensure_tables()
+    except Exception as e:  # noqa: BLE001
+        print("D1 setup skipped:", e, file=sys.stderr)
+    chat_id, msg_id, text = load_message()
+    if chat_id != OWNER:
+        print(f"ignoring message from non-owner chat {chat_id!r}", file=sys.stderr)
+        return
+    if not text.strip():
         return
 
-    plan_context = read_master_plan()
-    system_prompt = SYSTEM_PROMPT + plan_context
+    tool_help = "\n".join(f"- {name}: {h}" for name, (_, _, h) in TOOLS.items())
+    system = SYSTEM % {"rounds": ROUNDS, "tools": tool_help, "facts": facts(),
+                       "guide": read_text("CREATIVE_GUIDELINES.md", 3200),
+                       "plan": read_text("docs/MASTER_PLAN.md", 10 ** 7)[-1800:],
+                       "history": history(chat_id, msg_id)}
+    messages = [{"role": "system", "content": system}, {"role": "user", "content": text}]
+    done, reply, used = [], "", []
+    for rnd in range(ROUNDS):
+        last = rnd == ROUNDS - 1
+        try:
+            out, label = llm(messages)
+        except Exception as e:  # noqa: BLE001
+            print("all providers failed:", e, file=sys.stderr)
+            reply = ("Sorry - the free AI services are busy right now and I couldn't finish. "
+                     + ("Nothing was changed. " if not any(w and r.startswith("✅") for _, w, r in done) else "")
+                     + "Please send your message again in a minute.")
+            break
+        used.append(label)
+        actions = out.get("actions") or []
+        if not actions or last:
+            reply = (out.get("reply") or "").strip()
+            if actions and last:
+                reply += "\n\n(I ran out of steps before doing: " + ", ".join(a.get("tool", "?") for a in actions) + ". Ask me again to continue.)"
+            break
+        results = []
+        for a in actions[:6]:
+            name, writes, res = run_tool(a)
+            done.append((name, writes, res))
+            results.append(f"[{name}] {clip(res, 2500)}")
+        messages.append({"role": "assistant", "content": json.dumps(out, ensure_ascii=False)[:6000]})
+        messages.append({"role": "user", "content": "TOOL RESULTS (real):\n" + "\n\n".join(results)
+                         + "\n\nContinue: more actions, or the final reply. Remember the honesty rules."})
+    if not reply:
+        reply = "I couldn't put together an answer. Please try again."
 
-    try:
-        raw = call_llm(system_prompt, text)
-        decision = parse_json_response(raw)
-    except Exception as e:  # noqa: BLE001 — top-level safety net, must always reply
-        if "timed out" in str(e).lower() or "all llm providers failed" in str(e).lower():
-            send_telegram(
-                chat_id,
-                "⏱️ Every free LLM provider (Groq, then NVIDIA fallback) was too slow or "
-                "unreachable just now, so I gave up rather than leave you hanging. Nothing "
-                "was changed. Try sending your message again in a minute — this is usually a "
-                "transient provider slowdown, not a problem with the pipeline itself.",
-            )
-        else:
-            send_telegram(chat_id, f"⚠️ Ops agent hit an error and couldn't process that: {e}")
-        raise
-
-    reply = decision.get("reply") or "(no reply generated)"
-    needs_human = bool(decision.get("needs_human"))
-    file_writes = decision.get("file_writes") or []
-    log_entry = decision.get("log_entry") or ""
-    actions = decision.get("actions") or []
-
-    applied, rejected = apply_file_writes(file_writes)
-    log_touched = append_log_entry(log_entry, text)
-    action_results = apply_actions(actions)
-
-    committed, commit_info = (False, "(nothing attempted)")
-    if applied or log_touched:
-        committed, commit_info = commit_and_push(applied, log_touched, text)
-
-    footer_bits = []
-    if applied:
-        footer_bits.append(f"updated: {', '.join(applied)}")
-    if rejected:
-        footer_bits.append(f"refused (outside whitelist): {', '.join(rejected)}")
-    if committed:
-        footer_bits.append("pushed to GitHub ✅")
-    elif applied or log_touched:
-        footer_bits.append(f"⚠️ commit/push issue: {commit_info}")
-    if needs_human:
-        footer_bits.append("this needs you or Claude directly — see above")
-    if action_results:
-        footer_bits.append("actions:\n" + "\n".join(action_results))
-
-    final_reply = reply
-    if footer_bits:
-        final_reply += "\n\n(" + "; ".join(footer_bits) + ")"
-
-    send_telegram(chat_id, final_reply)
-    print(json.dumps({"reply": reply, "applied": applied, "rejected": rejected,
-                       "committed": committed, "commit_info": commit_info,
-                       "action_results": action_results,
-                       "needs_human": needs_human}, indent=2))
+    saved = commit(done)
+    acts = [(n, r) for n, w, r in done if w]
+    if acts:
+        reply += "\n\nDone in this message:\n" + "\n".join(f"{r.splitlines()[0]}" for n, r in acts)
+        if saved:
+            reply += f"\n({saved})"
+    elif re.search(r"\b(i('ve| have)?|we('ve| have)?) (just )?(updated|added|changed|created|posted|triggered|started|fixed|scheduled|saved|written|wrote|deleted|retired)\b", reply, re.I):
+        reply += "\n\n⚠️ Note: nothing was changed in this message - no action ran."
+    send_telegram(chat_id, reply)
+    save_reply(chat_id, msg_id, reply, [(n, r[:300]) for n, _, r in done])
+    print(json.dumps({"providers": used, "tools": [(n, r[:200]) for n, _, r in done], "committed": saved}, indent=1))
 
 
 if __name__ == "__main__":
