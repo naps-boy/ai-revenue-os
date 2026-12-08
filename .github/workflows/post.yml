@@ -60,6 +60,7 @@ jobs:
       - name: Make the file meet Instagram/Facebook Reels specs
         if: env.SKIP != '1'
         run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
           # H.264 High 4.0, 30 fps closed GOP, AAC 128k 48 kHz stereo, moov first, no extra metadata boxes
           ffmpeg -v error -y -i "dist/$ID.mp4" -map 0:v:0 -map 0:a:0 -c:v libx264 -preset veryfast -profile:v high -level 4.0 \
             -pix_fmt yuv420p -r 30 -g 60 -keyint_min 60 -sc_threshold 0 -b:v 5M -maxrate 6M -bufsize 12M \
