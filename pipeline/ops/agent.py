@@ -171,13 +171,30 @@ def daily_build_state():
     return out if rc == 0 else "unknown"
 
 
+SLOT_HOUR = {1: 8, 2: 13, 3: 17, 4: 20, 5: 26, 6: 23}  # UTC hour on the video's date (5 = 02:00 next day)
+
+
+def next_posts(now, n=3):
+    """The next n scheduled posts, worked out in code (so the model never guesses)."""
+    out = []
+    for v in plan_videos():
+        d = datetime.fromisoformat(v["date"]).replace(tzinfo=timezone.utc)
+        t = d + timedelta(hours=SLOT_HOUR.get(v["slot"], 0))
+        if t > now:
+            out.append((t, v))
+    out.sort(key=lambda x: x[0])
+    return "\n".join(f"  {t.astimezone(WAT):%a %d %b %H:%M} WAT | {v['id']} | slot {v['slot']} {v.get('format', '')} | {v['title']}"
+                     for t, v in out[:n]) or "  (nothing scheduled)"
+
+
 def facts():
     now = datetime.now(timezone.utc)
     today = now.date().isoformat()
     tomorrow = (now + timedelta(days=1)).date().isoformat()
     yesterday = (now - timedelta(days=1)).date().isoformat()
     parts = [f"NOW: {now:%Y-%m-%d %H:%M} UTC = {now.astimezone(WAT):%Y-%m-%d %H:%M} WAT (owner's time, Cameroon)",
-             f"Daily video build (daily.yml, runs 15:00 UTC to make TOMORROW's videos): {daily_build_state()}"]
+             f"Daily video build (daily.yml, runs 15:00 UTC to make TOMORROW's videos): {daily_build_state()}",
+             "NEXT SCHEDULED POSTS (computed):\n" + next_posts(now)]
     for d in (yesterday, today, tomorrow):
         try:
             parts.append(schedule(d))
@@ -483,6 +500,7 @@ HONESTY RULES (most important)
 DOING THE WORK WELL
 - Posting is automatic: post.yml posts slot 1-5 at 08:00/13:00/17:00/20:00/02:00 UTC, post-celebrate.yml posts slot 6
   (Santa wish) at 23:00 UTC. daily.yml builds TOMORROW's videos at 15:00 UTC. A video must be built before it can post.
+- "What posts next" = NEXT SCHEDULED POSTS in FACTS. Videos from earlier days that never posted are missed, not next.
 - If a slot's time has passed and FACTS show it built but not posted, offer to (or, if asked, do) post_video.
 - For "what went wrong" questions: check runs, then run_log on the failed run, then explain in plain words.
 - FACTS below already contain yesterday's, today's and tomorrow's schedule (built/posted) and the recent runs:
