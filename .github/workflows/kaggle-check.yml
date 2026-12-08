@@ -1,0 +1,39 @@
+# Shows which of our Kaggle notebooks are running (each holds one of the 2 free GPU slots)
+# and can stop one. Kaggle keeps running a notebook even after the GitHub run that started it is cancelled.
+name: kaggle-check
+on:
+  workflow_dispatch:
+    inputs:
+      stop: { description: "Notebook slug to stop (e.g. hollyhop-day), empty = only list", required: false, default: "" }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      KAGGLE_USERNAME: mehnapoelionfuh
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - run: pip install -q kaggle
+      - name: List notebooks and their status
+        run: |
+          kaggle --version
+          kaggle kernels list --mine --page-size 50 --sort-by dateRun || true
+          for k in $(kaggle kernels list --mine --page-size 50 --csv 2>/dev/null | tail -n +2 | cut -d, -f1); do
+            echo "$k => $(kaggle kernels status "$k" 2>&1 | tail -1)"
+          done
+      - name: Stop a notebook
+        if: github.event.inputs.stop != ''
+        run: |
+          K="$KAGGLE_USERNAME/${{ github.event.inputs.stop }}"
+          kaggle kernels -h | head -30
+          python - "$K" <<'PY'
+          import os, sys, requests
+          k = sys.argv[1]; user, slug = k.split("/")
+          h = {"Authorization": f"Bearer {os.environ['KAGGLE_API_TOKEN']}"}
+          st = requests.get("https://www.kaggle.com/api/v1/kernels/status", params={"userName": user, "kernelSlug": slug}, headers=h)
+          print("status", st.status_code, st.text[:300])
+          for path in ("kernels/cancel", "kernels/session/cancel"):
+              r = requests.post(f"https://www.kaggle.com/api/v1/{path}", json={"userName": user, "kernelSlug": slug}, headers=h)
+              print(path, r.status_code, r.text[:300])
+          PY
+          kaggle kernels status "$K" || true
