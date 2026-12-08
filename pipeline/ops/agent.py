@@ -370,7 +370,7 @@ def t_add_videos(a):
                 raise ValueError(f"need {lo}-10 shots, each with prompt and narration")
             slot = build_dec.SLOT[cat]
             vid = f"T-{d[5:7]}{d[8:]}-{slot}"
-            fx = ("sfx", "light", "tint", "flash", "shake", "warm")
+            fx = ("sfx", "light", "tint", "flash", "shake", "warm", "beat")
             S = [build_dec.S(s["prompt"], s["narration"], **{k: s[k] for k in fx if k in s}) for s in shots]
             if cat == "wish":
                 v = build_dec.video(vid, d, cat, it["title"], hook, it.get("question") or "Send this to someone you love", S, it.get("caption") or it["title"])
@@ -458,7 +458,7 @@ TOOLS = {  # name: (function, does it change something?, how to call it)
     "build_videos": (t_build_videos, True, '{"tool":"build_videos","date":"YYYY-MM-DD","slots":"2,6 (optional)"} - make the videos for a date'),
     "cancel_run": (t_cancel_run, True, '{"tool":"cancel_run","run_id":123} - stop a running video build or post'),
     "set_daily_build": (t_set_daily_build, True, '{"tool":"set_daily_build","enabled":false} - turn the automatic daily build off/on'),
-    "add_videos": (t_add_videos, True, '{"tool":"add_videos","videos":[{"date":"YYYY-MM-DD","category":"bible|emotional|whatif|flex|horror|wish","title":"","hook":"<=60 chars","question":"end-card comment question","caption":"","shots":[{"prompt":"anime image description with 1boy/1girl/no humans tags","narration":"one or two short sentences"}]}]} - write NEW or REPLACEMENT videos (replaces that date+slot). 5-9 shots (wish: 3). Max 8 per call'),
+    "add_videos": (t_add_videos, True, '{"tool":"add_videos","videos":[{"date":"YYYY-MM-DD","category":"bible|emotional|whatif|flex|horror|wish","title":"","hook":"<=60 chars","question":"end-card comment question","caption":"","shots":[{"prompt":"anime image description with 1boy/1girl/no humans tags","narration":"one or two short sentences","beat":0.6,"sfx":["heartbeat@0"]}]}]} - write NEW or REPLACEMENT videos (replaces that date+slot). 7-9 shots (wish: 3). beat/sfx optional (sfx: heartbeat, riser, drone, thump, sting, gasp, glow, bell, whoosh, sparkle). Max 8 per call'),
     "retire_videos": (t_retire_videos, True, '{"tool":"retire_videos","ids":["B-W2-07"]} - cancel planned videos'),
     "write_file": (t_write_file, True, '{"tool":"write_file","path":"CREATIVE_GUIDELINES.md","content":"FULL new text"} - replace a whole file'),
     "append_to_file": (t_append_to_file, True, '{"tool":"append_to_file","path":"CREATIVE_GUIDELINES.md","text":"new rule"} - add to the end of a file'),
@@ -508,8 +508,11 @@ DOING THE WORK WELL
 - New or changed videos must follow CREATIVE_GUIDELINES.md (summary below): standalone story; the FIRST line is the
   most captivating hook, straight into the story (never say "this is fiction" or "this is a what-if" in the narration);
   build, escalate, twist; and the ENDING must say plainly what happened and what it means, so a first-time viewer
-  understands (no vague cliffhangers); then the comment question. Never cut a story to fit a time limit (60-90 s and
-  9-12 shots is fine). Santa in most non-bible videos; American English; bible stories respectful and accurate. Image prompts: anime tags style, start with who is in it (1boy, 1girl, 2girls, crowd,
+  understands (no vague cliffhangers); then the comment question. LENGTH: most videos 35-55 s = about 90-125 words
+  over 7-9 shots; longer only when the story truly needs it (max 1-2 long ones a day) - tighten the middle, never the
+  ending. TENSION: before a reveal give the shot "beat": 0.4-0.8 (a held breath, music dips) and soft tension sounds
+  "sfx": ["heartbeat@0"] or ["riser@0"] or ["drone@0"]; use short punchy lines before reveals. Santa in most non-bible
+  videos; American English; bible stories respectful and accurate. Image prompts: anime tags style, start with who is in it (1boy, 1girl, 2girls, crowd,
   no humans, pov), describe scene, light, mood. If a date's daily build already ran, also call build_videos for it.
 - Keep replies short, concrete, friendly, plain text (no markdown tables). Use WAT times when talking to the owner.
 - If the owner's latest message looks like the second half of a long message cut in two, treat both as one.

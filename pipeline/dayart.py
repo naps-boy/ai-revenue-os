@@ -242,7 +242,7 @@ def spec_for(v, imgdir):
         if any(w in low for w in ("night", "dark", "silhouette", "watching")): sh["light"] = 0.8
         src = v["shots"][si]
         if "sfx" in src and r == 0: sh["sfx"] = sh.get("sfx", []) + list(src["sfx"])
-        for k in ("light", "tint", "flash", "shake", "warm"):
+        for k in ("light", "tint", "flash", "shake", "warm", "beat", "zoom"):
             if k in src: sh[k] = src[k]
         shots.append(sh)
     if v["title"].lower().startswith(("ep ", "ep")) and "finale" not in v["title"].lower():

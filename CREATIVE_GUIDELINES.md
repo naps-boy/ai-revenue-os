@@ -44,8 +44,14 @@ TikTok, so the content changes significantly.
 - **Open with the most captivating line**, straight into the story. Never start by
   saying the story is fiction or a what-if ("This is a fictional what-if…" is banned
   in the narration). The title/hook can still say "What if…".
-- **Never cut a story to fit a time limit.** Tell it completely; 60-90 seconds is
-  fine when the story needs it.
+- **Length (updated after watching, Dec 8):** most videos 35-55 seconds (about
+  90-125 words over 7-9 scenes). Go longer only when a story truly needs it, at most
+  one or two long ones a day. Keep the clear ending: tighten the middle, never the end.
+- **Tension between scenes:** before a reveal, hold a short silent beat (the music
+  dips), let a soft heartbeat or rising tone build underneath, and use short punchy
+  lines ("Then, someone knocked."). In the content file a scene can set
+  `beat: 0.4-0.8` (seconds of held breath before its line) and soft tension sounds
+  `sfx: ["heartbeat@0", "riser@0", "drone@0"]`.
 - **Sound:** music a little more present than the first test (about 17 dB under the
   narrator, 14 dB in pauses); effects soft and well under the voice, never sharp.
 

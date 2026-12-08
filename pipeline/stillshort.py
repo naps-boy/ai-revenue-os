@@ -65,6 +65,13 @@ SFX = {  # soft by design: low/mid pitches, rounded starts; the mixer also sets 
     "sting":   lambda: tone(73.4, 2.2, 1.0, (1, .4, .15)) + tone(110, 2.2, .8, (1, .2)) * .5,
     "glow":    lambda: sum(tone(f, 3, 1.5, (1, .25)) * .25 for f in (523, 659, 784)),
     "gasp":    lambda: lowpass(noise(.4), 30) * np.sin(np.linspace(0, np.pi, int(.4 * SR))) * .8,
+    # tension (all soft and low; the mixer keeps them well under the voice)
+    "riser":   lambda: (lowpass(noise(2.0), 60) * np.linspace(0, 1, int(2.0 * SR)) ** 2
+                        + np.sin(2 * np.pi * np.cumsum(np.linspace(80, 160, int(2.0 * SR))) / SR) * np.linspace(0, .6, int(2.0 * SR)) ** 2),
+    "heartbeat": lambda: np.concatenate([np.concatenate([tone(55, .18, .08, (1, .3)), np.zeros(int(.12 * SR), np.float32),
+                                                         tone(50, .2, .1, (1, .3)) * .7, np.zeros(int(.45 * SR), np.float32)])
+                                         for _ in range(3)]),
+    "drone":   lambda: (tone(55, 3.0, 3.0, (1, .4)) + tone(82.4, 3.0, 3.0, (1, .2)) * .6) * np.sin(np.linspace(0, np.pi, int(3.0 * SR))),
 }
 
 # ---------------- mix levels (dB relative to the narrator's voice) ----------------
@@ -234,7 +241,7 @@ def render(spec, out, video_in=None):
                 v, sp, pt = CAST[who]; s["_a"] = speak(s["say"], v, sp, pt)
             else:
                 s["_a"] = speak(s["say"], s.get("voice", spec.get("voice", "bf_emma")))
-            s["dur"] = max(s.get("dur", 0), len(s["_a"]) / SR + s.get("pad", .35))
+            s["dur"] = max(s.get("dur", 0), s.get("beat", 0) + len(s["_a"]) / SR + s.get("pad", .35))
         s.setdefault("dur", 2.5)
     total = sum(s["dur"] for s in shots)
     # 2) audio mix
@@ -245,9 +252,15 @@ def render(spec, out, video_in=None):
     voice = np.zeros(int(total * SR) + SR, np.float32); fx = np.zeros_like(voice)
     t = 0
     for s in shots:
-        a = int((t + .12) * SR)
+        a = int((t + .12 + s.get("beat", 0)) * SR)
         if "_a" in s: voice[a:a + len(s["_a"])] += s["_a"]
         t += s["dur"]
+    hush = np.zeros_like(voice); t = 0
+    for s in shots:  # music dips during a held breath so the silence is felt
+        if s.get("beat"):
+            hush[int(t * SR):int((t + .12 + s["beat"]) * SR)] = 1
+        t += s["dur"]
+    hush = np.clip(_smooth(hush, .25) * 1.3, 0, 1)
     v_rms, v_env = _active_rms(voice)
     v_rms = v_rms or 0.1
     t = 0
@@ -280,6 +293,7 @@ def render(spec, out, video_in=None):
     m_rms = m_rms or 1.0
     speaking = np.clip(_smooth((v_env > v_env.max() * .08).astype(np.float32), .5) * 1.6, 0, 1)  # ~0.3 s fades
     gain = (_db(MUSIC_IN_PAUSES_DB) + (_db(MUSIC_UNDER_VOICE_DB) - _db(MUSIC_IN_PAUSES_DB)) * speaking) * v_rms / m_rms
+    gain *= 1 - .75 * hush[: len(gain)]
     mix = voice + fx + mus * gain
     mix = mix[: int(total * SR)]
     mix /= max(1.0, np.abs(mix).max() / .95)  # only guards against clipping; loudness is set by master()
@@ -330,8 +344,10 @@ def render(spec, out, video_in=None):
                 fr = ImageEnhance.Brightness(fr).enhance(.55 + .11 * fi)
             # vignette for drama
             d = ImageDraw.Draw(fr)
-            if caps:
-                ci = min(len(caps) - 1, int(u * len(caps) * 1.05))
+            bt = s.get("beat", 0)
+            if caps and (tt - t0) >= bt + .1:
+                uu = ((tt - t0) - bt) / max(.1, s["dur"] - bt)
+                ci = min(len(caps) - 1, int(uu * len(caps) * 1.05))
                 caption(d, caps[ci], int(H * .64), s.get("size", 90), set(spec.get("hl", [])))
             if tt < spec.get("hook_secs", 2.4) and spec.get("hook"):
                 f = font(58); txt = plain(spec["hook"])
