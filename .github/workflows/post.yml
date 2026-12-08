@@ -4,11 +4,11 @@
 name: post-videos
 on:
   schedule:
-    - cron: "0 8 * * *"
-    - cron: "0 13 * * *"
-    - cron: "0 17 * * *"
-    - cron: "0 20 * * *"
-    - cron: "0 2 * * *"
+    - cron: "6 8 * * *"
+    - cron: "11 13 * * *"
+    - cron: "16 17 * * *"
+    - cron: "24 20 * * *"
+    - cron: "33 2 * * *"
   workflow_dispatch:
     inputs:
       video_id: { description: "Post one video id now (e.g. A-W1-01)", required: false }

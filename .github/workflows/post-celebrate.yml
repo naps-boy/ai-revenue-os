@@ -4,7 +4,7 @@
 name: post-celebrate
 on:
   schedule:
-    - cron: "0 23 * * *"
+    - cron: "14 23 * * *"
   workflow_dispatch:
     inputs:
       date: { description: "Date of the video (YYYY-MM-DD); empty = today UTC", required: false }

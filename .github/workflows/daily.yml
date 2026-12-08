@@ -6,7 +6,7 @@
 name: daily-content
 on:
   schedule:
-    - cron: "0 15 * * *"
+    - cron: "7 15 * * *"
   workflow_dispatch:
     inputs:
       date: { description: "Content date (YYYY-MM-DD). Empty = tomorrow (UTC).", required: false }
