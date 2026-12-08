@@ -652,85 +652,6 @@
     "made_for_kids": false
   },
   {
-    "id": "B-W2-08",
-    "date": "2026-12-09",
-    "slot": 4,
-    "format": "Flexible",
-    "category": "flex",
-    "title": "Santa's Performance Review",
-    "hook": "Santa got called into a meeting with HR…",
-    "question": "What would you write to Santa this year?",
-    "look": "anime screencap, cinematic lighting, vibrant colors, christmas, highly detailed",
-    "voice": "af_bella",
-    "music": "cozy_village",
-    "hl": [],
-    "shots": [
-      {
-        "type": "V",
-        "prompt": "1boy, santa claus sitting nervously in an office chair across a desk from a stern elf manager with glasses and a laptop, modern office, christmas decorations, comedic",
-        "narration": "This year, Santa got called into a meeting with HR."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, stern elf manager with glasses pointing at a chart on a screen, office, comedic, christmas",
-        "narration": "Mister Claus. You worked one night last year. One. Then took eleven months off."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, santa claus caught eating a cookie, cookie crumbs on his beard, embarrassed face, office, comedic",
-        "narration": "You ate four hundred million cookies on the job."
-      },
-      {
-        "type": "V",
-        "prompt": "group of reindeer holding protest signs in the snow outside a workshop, angry faces, comedic, no humans",
-        "narration": "The reindeer joined a union. They want dental."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, stern elf manager holding up a smartphone showing a delivery drone, raised eyebrow, office, comedic",
-        "narration": "And apps deliver in one day now. We're replacing you."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, santa claus calmly sliding a single folded handwritten letter across a desk, gentle smile, warm light",
-        "narration": "Santa didn't argue. He just slid one letter across the desk.",
-        "beat": 0.5
-      },
-      {
-        "type": "V",
-        "prompt": "close-up of a child's handwritten letter with a crayon drawing of a family, tear drop stain, christmas, no humans",
-        "narration": "Dear Santa. No toys this year. Just bring my daddy home from the army."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, stern elf manager reading the letter slowly, his stern face softening, tears in his eyes, office, warm light",
-        "narration": "The manager read it twice. Then he understood. Apps deliver toys. Santa delivers hope."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, soldier in uniform walking through a snowy front door on christmas morning, a little girl running into his arms, santa claus waving from the street, warm light",
-        "narration": "HR approved unlimited overtime. And on Christmas morning, a soldier knocked on a little girl's door.",
-        "warm": true,
-        "sfx": [
-          "bell@0.3",
-          "glow@0.8"
-        ]
-      }
-    ],
-    "caption": "Even Santa has a boss. Turns out the boss has a heart.\n\nWhat would you write to Santa this year?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
-    "hashtags": [
-      "#christmas",
-      "#wouldyou",
-      "#moraldilemma",
-      "#storytime",
-      "#animation",
-      "#shortdrama"
-    ],
-    "cta": "none",
-    "ai_label": true,
-    "made_for_kids": false
-  },
-  {
     "id": "B-W2-09",
     "date": "2026-12-09",
     "slot": 5,
@@ -1074,73 +995,6 @@
     "made_for_kids": false
   },
   {
-    "id": "B-W2-13",
-    "date": "2026-12-10",
-    "slot": 4,
-    "format": "Flexible",
-    "category": "flex",
-    "title": "Wrong Number, Right Christmas",
-    "hook": "He texted the wrong number on Christmas Eve…",
-    "question": "Do you believe in Christmas miracles like this?",
-    "look": "anime screencap, cinematic lighting, vibrant colors, christmas, highly detailed",
-    "voice": "af_bella",
-    "music": "cozy_village",
-    "hl": [],
-    "shots": [
-      {
-        "type": "V",
-        "prompt": "1boy, young man, messy brown hair, christmas sweater, typing on his phone in a lonely apartment, small christmas tree, night",
-        "narration": "Christmas Eve. Leo texted his best friend: I'm alone again this year. Want to eat pizza and watch movies?"
-      },
-      {
-        "type": "V",
-        "prompt": "close-up of a phone screen glowing in the dark, a reply message arriving, no humans",
-        "narration": "But he got one digit wrong. A stranger replied: Who is this? But also… yes."
-      },
-      {
-        "type": "V",
-        "prompt": "1girl, young woman, red hair, cozy pajamas, laughing at her phone on a couch, snowy window, christmas lights",
-        "narration": "Her name was Maya. Also alone. Also eating pizza. Same movie, same time, different apartments."
-      },
-      {
-        "type": "V",
-        "prompt": "split screen, 1boy and 1girl in two different apartments both watching the same christmas movie on tv, holding phones, laughing, night",
-        "narration": "They texted all night. Commenting on the movie like old friends."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, young man, messy brown hair, smiling at his phone at 2 am, surprised face, close-up",
-        "narration": "At 2 a.m., they realized something. They lived on the same street."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy and 1girl, young man and young woman meeting on a snowy street at night under a lamppost, both holding pizza boxes, shy smiles",
-        "narration": "They met outside in the snow. Same street. Same pizza. Two years of passing each other without knowing."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy and 1girl, couple laughing together at a christmas dinner table one year later, ring on her finger, santa hat on him, warm light",
-        "narration": "One year later, they spent Christmas together. On purpose this time.",
-        "warm": true,
-        "sfx": [
-          "glow@0.2"
-        ]
-      }
-    ],
-    "caption": "One wrong digit. One right person.\n\nDo you believe in Christmas miracles like this?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
-    "hashtags": [
-      "#christmas",
-      "#wouldyou",
-      "#moraldilemma",
-      "#storytime",
-      "#animation",
-      "#shortdrama"
-    ],
-    "cta": "none",
-    "ai_label": true,
-    "made_for_kids": false
-  },
-  {
     "id": "B-W2-14",
     "date": "2026-12-10",
     "slot": 5,
@@ -1477,78 +1331,6 @@
     "made_for_kids": false
   },
   {
-    "id": "B-W2-18",
-    "date": "2026-12-11",
-    "slot": 4,
-    "format": "Flexible",
-    "category": "flex",
-    "title": "Only 1% Spot the Fake Santa",
-    "hook": "Only 1% of people spot the fake Santa…",
-    "question": "Which Santa was fake? Answer below.",
-    "look": "anime screencap, cinematic lighting, vibrant colors, christmas, highly detailed",
-    "voice": "af_bella",
-    "music": "cozy_village",
-    "hl": [],
-    "shots": [
-      {
-        "type": "V",
-        "prompt": "3boys, three identical santa clauses standing side by side in a snowy town square, each slightly different, lineup, playful",
-        "narration": "Three Santas. Only one is real. Let's see if you can spot the fakes."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, santa claus number one, very skinny, smiling, red suit too big, standing in snow, comedic",
-        "narration": "Santa number one says he's been on a diet. For the reindeer. Lighter sleigh, faster delivery."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, santa claus number two, jolly round belly, holding a list and checking it twice, warm glow",
-        "narration": "Santa number two has the list. He's checking it twice. Classic."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, santa claus number three, sunglasses, holding a smartphone, wearing sneakers, cool pose, comedic",
-        "narration": "Santa number three says he's modernized. Sneakers. And he delivers by app now."
-      },
-      {
-        "type": "V",
-        "prompt": "close-up of santa number one's boots showing a hidden price tag still attached, comedic, snow",
-        "narration": "Clue one. One Santa still has the price tag on his boots."
-      },
-      {
-        "type": "V",
-        "prompt": "close-up of santa number three's smartphone showing directions to the north pole, comedic, no humans",
-        "narration": "Clue two. One Santa is using a map app to find the North Pole."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, santa claus number two winking at viewer, a reindeer nuzzling him, northern lights, warm",
-        "narration": "Clue three. Only one of them the reindeer actually like. Pause and decide. Ready?",
-        "warm": true
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, santa claus number two laughing with a reindeer nuzzling him, the skinny santa and the sneaker santa sneaking away in the background, northern lights, comedic",
-        "narration": "The real Santa is number two. Number one forgot the price tag on his boots. Number three needed a map app to find his own house. And reindeer never lie.",
-        "sfx": [
-          "bell@0.3"
-        ]
-      }
-    ],
-    "caption": "Comment your answer before you check the others.\n\nWhich Santa was fake? Answer below.\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
-    "hashtags": [
-      "#christmas",
-      "#wouldyou",
-      "#moraldilemma",
-      "#storytime",
-      "#animation",
-      "#shortdrama"
-    ],
-    "cta": "none",
-    "ai_label": true,
-    "made_for_kids": false
-  },
-  {
     "id": "B-W2-19",
     "date": "2026-12-11",
     "slot": 5,
@@ -1874,73 +1656,6 @@
       "#storytime",
       "#animation",
       "#fiction"
-    ],
-    "cta": "none",
-    "ai_label": true,
-    "made_for_kids": false
-  },
-  {
-    "id": "B-W2-23",
-    "date": "2026-12-12",
-    "slot": 4,
-    "format": "Flexible",
-    "category": "flex",
-    "title": "Bringing Him Home for Christmas",
-    "hook": "She brought her boyfriend home for Christmas…",
-    "question": "Tag the family member who would do this.",
-    "look": "anime screencap, cinematic lighting, vibrant colors, christmas, highly detailed",
-    "voice": "af_bella",
-    "music": "cozy_village",
-    "hl": [],
-    "shots": [
-      {
-        "type": "V",
-        "prompt": "1boy and 1girl, young couple standing nervously at a front door with a christmas wreath, boyfriend holding a gift basket, snowy, comedic",
-        "narration": "Chloe brought her new boyfriend home for Christmas. He'd practiced his handshake for a week."
-      },
-      {
-        "type": "V",
-        "prompt": "1girl, stern middle-aged mother with reading glasses opening the door, arms crossed, scanning him head to toe, comedic",
-        "narration": "Her mom opened the door. Looked at his shoes. Looked at his face. Said nothing. For four seconds."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, grandfather in an armchair holding a newspaper, staring at the boyfriend over his glasses, comedic, christmas tree",
-        "narration": "Grandpa asked his salary before he took off his coat."
-      },
-      {
-        "type": "V",
-        "prompt": "1girl, little sister with braces filming him on her phone, grinning evilly, comedic",
-        "narration": "Her little sister was filming everything. For evidence, she said."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, uncle with a big belly challenging the boyfriend to arm wrestle at the dinner table, family cheering, comedic",
-        "narration": "Uncle Ray challenged him to arm wrestling. Twice. He lost twice. On purpose."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, nervous young boyfriend in a christmas sweater washing a huge pile of dishes alone in the kitchen, sweating, comedic",
-        "narration": "Then he washed every single dish without being asked. Thirty-seven plates."
-      },
-      {
-        "type": "V",
-        "prompt": "1girl, stern mother secretly smiling in the doorway watching him wash dishes, giving a thumbs up to her daughter, warm light",
-        "narration": "Mom watched from the doorway. Then she whispered: Keep this one.",
-        "warm": true,
-        "sfx": [
-          "glow@0.2"
-        ]
-      }
-    ],
-    "caption": "The real test was always the dishes.\n\nTag the family member who would do this.\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
-    "hashtags": [
-      "#christmas",
-      "#wouldyou",
-      "#moraldilemma",
-      "#storytime",
-      "#animation",
-      "#shortdrama"
     ],
     "cta": "none",
     "ai_label": true,
@@ -2288,74 +2003,6 @@
     "made_for_kids": false
   },
   {
-    "id": "B-W2-28",
-    "date": "2026-12-13",
-    "slot": 4,
-    "format": "Flexible",
-    "category": "flex",
-    "title": "Santa's Sleigh Broke Down",
-    "hook": "Santa's sleigh broke down in the middle of a city.",
-    "question": "Would you stop to help Santa?",
-    "look": "anime screencap, cinematic lighting, vibrant colors, christmas, highly detailed",
-    "voice": "af_bella",
-    "music": "cozy_village",
-    "hl": [],
-    "shots": [
-      {
-        "type": "V",
-        "prompt": "1boy, santa claus standing next to a smoking broken sleigh in the middle of a busy city street at night, reindeer confused, traffic, comedic",
-        "narration": "Christmas Eve, 11 p.m. Santa's sleigh breaks down in the middle of a city. Smoke everywhere."
-      },
-      {
-        "type": "V",
-        "prompt": "crowd, people walking past santa filming him with phones, laughing, taxi honking, comedic",
-        "narration": "People film him. Nobody helps. One guy yells: nice costume, bro."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, santa claus calling roadside assistance on an old flip phone, annoyed, comedic",
-        "narration": "Roadside assistance says: we don't cover reindeer."
-      },
-      {
-        "type": "V",
-        "prompt": "1girl, young mechanic woman with a toolbox and grease on her face approaching the sleigh, curious, night",
-        "narration": "Then a mechanic closing her shop walks over. Nia. She's never fixed a sleigh. But how different can it be?"
-      },
-      {
-        "type": "V",
-        "prompt": "1girl, young mechanic woman under a magical sleigh with tools, sparks, santa holding a flashlight, reindeer watching",
-        "narration": "Two hours later, she finds the problem. A candy cane stuck in the magic engine."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, santa claus flying away in his sleigh over city lights, waving, northern lights, joyful",
-        "narration": "Santa flies off at 1 a.m. He's late. But he delivers every single present."
-      },
-      {
-        "type": "V",
-        "prompt": "1girl, young mechanic woman finding a new set of shiny tools and a golden wrench under her christmas tree, shocked happy face, small apartment",
-        "narration": "On Christmas morning, Nia finds a gift under her tree. A golden wrench. A note: Thanks for not filming. Santa.",
-        "warm": true,
-        "sfx": [
-          "sparkle@0.3",
-          "glow@0.6"
-        ]
-      }
-    ],
-    "caption": "Be the person who stops.\n\nWould you stop to help Santa?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
-    "hashtags": [
-      "#christmas",
-      "#wouldyou",
-      "#moraldilemma",
-      "#storytime",
-      "#animation",
-      "#shortdrama"
-    ],
-    "cta": "none",
-    "ai_label": true,
-    "made_for_kids": false
-  },
-  {
     "id": "B-W2-29",
     "date": "2026-12-13",
     "slot": 5,
@@ -2674,73 +2321,6 @@
       "#storytime",
       "#animation",
       "#fiction"
-    ],
-    "cta": "none",
-    "ai_label": true,
-    "made_for_kids": false
-  },
-  {
-    "id": "B-W2-33",
-    "date": "2026-12-14",
-    "slot": 4,
-    "format": "Flexible",
-    "category": "flex",
-    "title": "Christmas vs New Year",
-    "hook": "Christmas vs New Year. Be honest.",
-    "question": "Team Christmas or Team New Year?",
-    "look": "anime screencap, cinematic lighting, vibrant colors, christmas, highly detailed",
-    "voice": "af_bella",
-    "music": "cozy_village",
-    "hl": [],
-    "shots": [
-      {
-        "type": "V",
-        "prompt": "split screen comparison, left side a cozy family christmas dinner with santa hats, right side a wild new year party with fireworks, comedic",
-        "narration": "Christmas versus New Year. Let's settle it."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, man in pajamas eating christmas cookies on a couch at 10 am watching a christmas movie, cozy, comedic",
-        "narration": "Christmas: pajamas all day. Cookies for breakfast. Nobody judges you."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, man in a sparkly suit at a crowded party at 11:59 pm, sweating, looking at his watch, comedic",
-        "narration": "New Year: you're in uncomfortable shoes, waiting for one specific minute, surrounded by strangers."
-      },
-      {
-        "type": "V",
-        "prompt": "1girl, grandmother handing a wrapped gift to a child, warm smile, christmas tree, cozy",
-        "narration": "Christmas: presents. Actual presents."
-      },
-      {
-        "type": "V",
-        "prompt": "1girl, woman writing a long list of new year's resolutions, gym, diet, reading, on january 1st, determined, comedic",
-        "narration": "New Year: a list of promises you'll break by January 9th."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, santa claus giving a thumbs up next to a christmas tree, smug, comedic",
-        "narration": "Christmas has Santa. New Year has… a clock."
-      },
-      {
-        "type": "V",
-        "prompt": "crowd, people at new year fireworks hugging, then cut to the same people at christmas dinner laughing, warm, comedic",
-        "narration": "Final score? Christmas wins. But New Year gets to stay because it's where Christmas plans come to die.",
-        "warm": true,
-        "sfx": [
-          "bell@0.3"
-        ]
-      }
-    ],
-    "caption": "This is a safe space. Choose wisely.\n\nTeam Christmas or Team New Year?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
-    "hashtags": [
-      "#christmas",
-      "#wouldyou",
-      "#moraldilemma",
-      "#storytime",
-      "#animation",
-      "#shortdrama"
     ],
     "cta": "none",
     "ai_label": true,
@@ -3217,5 +2797,434 @@
       "hand moving gently",
       "warm light flickering"
     ]
+  },
+  {
+    "id": "H-1209",
+    "date": "2026-12-09",
+    "slot": 4,
+    "format": "Hollyhop Village",
+    "category": "hollyhop",
+    "title": "The Clock That Stopped",
+    "hook": "The village clock stopped. Christmas was in danger.",
+    "question": "What would you have done?",
+    "look": "cozy storybook anime illustration, soft painterly shading, warm golden window light, blue evening snow, tiny snowy village, christmas, highly detailed",
+    "voice": "af_heart",
+    "music": "cozy_village",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "giant old clock tower in a snowy village square at night, clock hands frozen, lanterns, worried villagers below, crowd",
+        "narration": "In Hollyhop Village, they say if the old clock ever stops, Christmas won't come."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, looking up at a frozen clock face, shocked, snow falling, night",
+        "narration": "On December ninth, at nine o'clock, it stopped.",
+        "beat": 0.5,
+        "sfx": [
+          "heartbeat@0"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, old man, tall thin grandfather, white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear, holding a lantern, shaking his head sadly, clock shop doorway, snow",
+        "narration": "Grandpa Otto had fixed it for fifty years. Tonight, nothing worked."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, and a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, small bell on a ribbon, climbing a narrow wooden spiral staircase inside a clock tower, dark, lantern light",
+        "narration": "So Mira and Bramble climbed the tower in the dark."
+      },
+      {
+        "type": "V",
+        "prompt": "close-up of huge brass clock gears inside a tower, something small wedged between them, lantern light, no humans",
+        "narration": "Between the giant gears, something was stuck. Something breathing.",
+        "beat": 0.6,
+        "sfx": [
+          "riser@0"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "a tiny shivering robin in a nest wedged between brass clock gears, warm lantern light, no humans",
+        "narration": "A tiny robin and her nest. If the gears had turned, she'd have been crushed."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, gently carrying a robin nest in a woolen hat, small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, small bell on a ribbon watching proudly, inside a clock tower",
+        "narration": "Mira moved her into a warm hat. The clock started ticking again."
+      },
+      {
+        "type": "V",
+        "prompt": "clock tower chiming at night, golden light, a tiny silhouette of santa's sleigh flying across the moon, snowy village, crowd cheering",
+        "narration": "As it struck ten, the whole village saw a sleigh cross the moon."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, old man, tall thin grandfather, white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear, smiling warmly at 1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, robin sitting on his finger, cozy clock shop",
+        "narration": "Grandpa smiled. The clock didn't break. It stopped to save someone small. Christmas came after all."
+      }
+    ],
+    "caption": "The clock didn't break. It was protecting someone.\n\nWhat would you have done?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#hollyhopvillage",
+      "#christmas",
+      "#christmasstory",
+      "#cozy",
+      "#storytime",
+      "#animation",
+      "#family"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  },
+  {
+    "id": "H-1210",
+    "date": "2026-12-10",
+    "slot": 4,
+    "format": "Hollyhop Village",
+    "category": "hollyhop",
+    "title": "Who Stole the Cookies?",
+    "hook": "Every night, the bakery's cookies disappeared.",
+    "question": "Would you have forgiven him?",
+    "look": "cozy storybook anime illustration, soft painterly shading, warm golden window light, blue evening snow, tiny snowy village, christmas, highly detailed",
+    "voice": "af_heart",
+    "music": "cozy_village",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "cozy village bakery with a striped awning at night, empty cookie trays, crumbs, snow, no humans",
+        "narration": "Every night, the Hollyhop bakery lost a whole tray of Christmas cookies."
+      },
+      {
+        "type": "V",
+        "prompt": "angry baker woman with flour on her apron pointing at a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, small bell on a ribbon, crumbs on its nose, villagers watching, crowd",
+        "narration": "Everyone blamed Bramble. He did have crumbs on his nose."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, kneeling in the snow examining small paw prints at night, lantern",
+        "narration": "But Mira noticed the paw prints. They didn't go home. They went to the river.",
+        "beat": 0.4
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, sneaking along a frozen riverbank at night, holding a lantern, following tracks, dark trees",
+        "narration": "So she followed them. Into the dark. Alone.",
+        "sfx": [
+          "heartbeat@0"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "under a stone bridge, a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, small bell on a ribbon, sharing cookies with a thin old grey fox and three tiny fox cubs, snow, lantern glow",
+        "narration": "Under the bridge, Bramble was feeding an old fox and her three starving cubs.",
+        "beat": 0.6
+      },
+      {
+        "type": "V",
+        "prompt": "the baker woman with flour on her apron arriving under the bridge with a basket, tears in her eyes, 1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, foxes, lantern",
+        "narration": "The baker came looking for her thief. Then she saw them."
+      },
+      {
+        "type": "V",
+        "prompt": "a plate of cookies left outside a bakery door every night, small fox tracks, santa claus waving from a window across the street, snow",
+        "narration": "Now a plate is left out every night. Bramble wasn't stealing. He was feeding a family that had nothing."
+      }
+    ],
+    "caption": "Everyone blamed the fox. They were wrong.\n\nWould you have forgiven him?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#hollyhopvillage",
+      "#christmas",
+      "#christmasstory",
+      "#cozy",
+      "#storytime",
+      "#animation",
+      "#family"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  },
+  {
+    "id": "H-1211",
+    "date": "2026-12-11",
+    "slot": 4,
+    "format": "Hollyhop Village",
+    "category": "hollyhop",
+    "title": "The Letter in the Wall",
+    "hook": "Mira found a letter to Santa hidden for 60 years.",
+    "question": "What did you ask Santa for as a kid?",
+    "look": "cozy storybook anime illustration, soft painterly shading, warm golden window light, blue evening snow, tiny snowy village, christmas, highly detailed",
+    "voice": "af_heart",
+    "music": "cozy_village",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, pulling an old yellowed envelope out of a crack in a wooden wall, clock shop workshop, dust in the light",
+        "narration": "Fixing the workshop wall, Mira found an old envelope. To Santa. Never sent."
+      },
+      {
+        "type": "V",
+        "prompt": "close-up of an old handwritten child's letter, faded ink, 1966 date, christmas stamp, no humans",
+        "narration": "It was dated 1966. Signed: Otto. Age nine."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, reading a letter in shock, hand over mouth, workshop, warm lamp",
+        "narration": "Dear Santa. I don't want toys. Please bring my papa home from the sea for Christmas.",
+        "beat": 0.5
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, old man, tall thin grandfather, white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear, standing in the doorway holding a mug, frozen, staring at the letter, quiet, workshop",
+        "narration": "Grandpa saw it. He didn't say a word for a long time.",
+        "sfx": [
+          "heartbeat@0"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, softly asking a question, 1boy, old man, tall thin grandfather, white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear, sitting together by a fireplace",
+        "narration": "Did he come home, Grandpa?"
+      },
+      {
+        "type": "V",
+        "prompt": "flashback, a fisherman in a heavy coat walking up a snowy village street on christmas eve, a small boy running to him, 1960s, warm light",
+        "narration": "Christmas Eve, 1966. A fishing boat everyone thought was lost came back to the harbor."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, old man, tall thin grandfather, white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear, tears in his eyes, smiling, holding 1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, fireplace, santa claus figure on the mantel",
+        "narration": "My papa walked up this street at midnight. I never sent the letter. Santa read it anyway."
+      }
+    ],
+    "caption": "A letter to Santa, hidden in a wall since 1966.\n\nWhat did you ask Santa for as a kid?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#hollyhopvillage",
+      "#christmas",
+      "#christmasstory",
+      "#cozy",
+      "#storytime",
+      "#animation",
+      "#family"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  },
+  {
+    "id": "H-1212",
+    "date": "2026-12-12",
+    "slot": 4,
+    "format": "Hollyhop Village",
+    "category": "hollyhop",
+    "title": "The Night the Lights Died",
+    "hook": "Ten seconds before the tree lighting, the power died.",
+    "question": "Have you ever saved a moment like this?",
+    "look": "cozy storybook anime illustration, soft painterly shading, warm golden window light, blue evening snow, tiny snowy village, christmas, highly detailed",
+    "voice": "af_heart",
+    "music": "cozy_village",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "giant fir tree in a snowy village square at night, villagers gathered counting down, excited faces, crowd",
+        "narration": "The whole village counted down to the tree lighting. Ten. Nine. Eight."
+      },
+      {
+        "type": "V",
+        "prompt": "total darkness over a snowy village square, only faint snow visible, crowd silhouettes, no lights",
+        "narration": "Then every light in Hollyhop went out.",
+        "beat": 0.7,
+        "sfx": [
+          "drone@0"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, in the dark, eyes wide, holding the hand of 1boy, old man, tall thin grandfather, white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear, faint moonlight",
+        "narration": "A storm had cut the power. No lights. No tree. Not this year."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, with a determined face, running through dark snowy streets, small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, small bell on a ribbon, running beside her",
+        "narration": "Okay, said Mira. New plan."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, knocking on village doors at night, villagers handing her candle lanterns, snow",
+        "narration": "She ran door to door. Every house. Every lantern."
+      },
+      {
+        "type": "V",
+        "prompt": "hundreds of villagers holding glowing lanterns in a circle around a giant fir tree at night, warm golden light, crowd",
+        "narration": "Two hundred people stood around the tree, each holding a light.",
+        "beat": 0.4
+      },
+      {
+        "type": "V",
+        "prompt": "giant fir tree glowing from hundreds of lanterns around it, snow, at the back of the crowd santa claus holding a lantern smiling, crowd",
+        "narration": "It was the most beautiful tree Hollyhop ever had. And at the back, one more man in red held a lantern too. Nobody knows where he came from."
+      }
+    ],
+    "caption": "No power. No lights. Then Mira had a plan.\n\nHave you ever saved a moment like this?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#hollyhopvillage",
+      "#christmas",
+      "#christmasstory",
+      "#cozy",
+      "#storytime",
+      "#animation",
+      "#family"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  },
+  {
+    "id": "H-1213",
+    "date": "2026-12-13",
+    "slot": 4,
+    "format": "Hollyhop Village",
+    "category": "hollyhop",
+    "title": "Crack on the Frozen Pond",
+    "hook": "Bramble ran onto the ice. Then it cracked.",
+    "question": "Who would you run onto the ice for?",
+    "look": "cozy storybook anime illustration, soft painterly shading, warm golden window light, blue evening snow, tiny snowy village, christmas, highly detailed",
+    "voice": "af_heart",
+    "music": "cozy_village",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, small bell on a ribbon, chasing a big sparkling snowflake across a frozen pond, playful, village in the background",
+        "narration": "Bramble only wanted to catch the biggest snowflake he'd ever seen."
+      },
+      {
+        "type": "V",
+        "prompt": "close-up of cracks spreading across thin ice on a frozen pond, dramatic, no humans",
+        "narration": "He didn't hear the ice.",
+        "beat": 0.5,
+        "sfx": [
+          "riser@0"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, small bell on a ribbon, frozen in fear in the middle of a frozen pond, cracks all around, ears down",
+        "narration": "Cracks spread all around him. He couldn't move.",
+        "sfx": [
+          "heartbeat@0"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, lying flat on her belly on the ice, reaching forward, serious face, pond",
+        "narration": "Mira remembered what Grandpa taught her. Never stand. Lie flat. Spread your weight."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, stretching her red scarf toward a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, small bell on a ribbon, on cracking ice, tense",
+        "narration": "She threw him the end of her red scarf. Bite it, Bramble!",
+        "beat": 0.4
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, pulling a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, small bell on a ribbon, to the snowy shore by a scarf, ice breaking behind them, splash",
+        "narration": "She pulled. The ice behind him broke into black water. He was out."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, hugging a shivering small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, small bell on a ribbon, wrapped in her scarf, 1boy, old man, tall thin grandfather, white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear, running toward them, snowy pond",
+        "narration": "That night Bramble slept on her bed. And in the morning, his little bell was hanging on her scarf. His thank you."
+      }
+    ],
+    "caption": "Never stand on cracking ice. Mira remembered.\n\nWho would you run onto the ice for?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#hollyhopvillage",
+      "#christmas",
+      "#christmasstory",
+      "#cozy",
+      "#storytime",
+      "#animation",
+      "#family"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  },
+  {
+    "id": "H-1214",
+    "date": "2026-12-14",
+    "slot": 4,
+    "format": "Hollyhop Village",
+    "category": "hollyhop",
+    "title": "Grandpa's Midnight Secret",
+    "hook": "Every night at midnight, Grandpa locked the workshop.",
+    "question": "Did you ever catch Santa's helper?",
+    "look": "cozy storybook anime illustration, soft painterly shading, warm golden window light, blue evening snow, tiny snowy village, christmas, highly detailed",
+    "voice": "af_heart",
+    "music": "cozy_village",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, in pajamas on a dark staircase at night, listening, light under a locked workshop door",
+        "narration": "Every night at midnight, Mira heard hammering from Grandpa's locked workshop."
+      },
+      {
+        "type": "V",
+        "prompt": "a locked wooden door with warm light under it, shadow moving inside, night, no humans",
+        "narration": "Tap. Tap. Tap. And the door was always locked.",
+        "beat": 0.5,
+        "sfx": [
+          "heartbeat@0"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, peeking through a keyhole, small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, small bell on a ribbon, at her feet, dark hallway",
+        "narration": "On the fourteenth night, the key was in the door."
+      },
+      {
+        "type": "V",
+        "prompt": "cozy workshop at night filled with hundreds of small handmade wooden toys, each with a name tag, warm lamp, no humans",
+        "narration": "Inside were hundreds of wooden toys. Each one had a name tag. Every child in the village.",
+        "beat": 0.6
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, old man, tall thin grandfather, white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear, at a workbench carving a small wooden fox, a red fur-trimmed santa mitten on the bench, warm lamp",
+        "narration": "And on the bench lay a big red mitten, trimmed in white fur."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, old man, tall thin grandfather, white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear, turning around surprised then smiling, putting a finger to his lips, 1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, in the doorway",
+        "narration": "Grandpa didn't look surprised. He just smiled. Can you keep a secret?"
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, old man, tall thin grandfather, white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear, and 1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, carving toys together at the workbench at midnight, santa claus visible through the frosty window waving",
+        "narration": "For fifty years, Grandpa Otto has made the toys Santa brings to Hollyhop. This year, he has a new helper."
+      }
+    ],
+    "caption": "Grandpa Otto's secret, kept for fifty years.\n\nDid you ever catch Santa's helper?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#hollyhopvillage",
+      "#christmas",
+      "#christmasstory",
+      "#cozy",
+      "#storytime",
+      "#animation",
+      "#family"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
   }
 ]

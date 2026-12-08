@@ -23,6 +23,7 @@ LOOK = {
     "whatif": "anime screencap, cinematic lighting, epic scale, dramatic sky, volumetric lighting, highly detailed",
     "flex": "anime screencap, cinematic lighting, vibrant colors, christmas, highly detailed",
     "horror": "anime screencap, horror (theme), dark, eerie atmosphere, fog, cold moonlight, desaturated, cinematic lighting, highly detailed",
+    "hollyhop": "cozy storybook anime illustration, soft painterly shading, warm golden window light, blue evening snow, tiny snowy village, christmas, highly detailed",
     "wish": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
 }
 CAT = {  # format label, narrator voice (Kokoro), music, hashtags
@@ -36,15 +37,22 @@ CAT = {  # format label, narrator voice (Kokoro), music, hashtags
              ["#christmas", "#wouldyou", "#moraldilemma", "#storytime", "#animation", "#shortdrama"]),
     "horror": ("Horror", "am_fenrir", "mystery_musicbox",
                ["#christmas", "#christmashorror", "#scarystories", "#creepy", "#horrortok", "#animation", "#fiction"]),
+    "hollyhop": ("Hollyhop Village", "af_heart", "cozy_village",
+                 ["#hollyhopvillage", "#christmas", "#christmasstory", "#cozy", "#storytime", "#animation", "#family"]),
     "wish": ("Santa Wish", "am_santa", "joyful_payoff",
              ["#merrychristmas", "#christmaswishes", "#santa", "#happynewyear", "#2027", "#sendthis", "#christmas"]),
 }
-SLOT = {"bible": 1, "emotional": 2, "whatif": 3, "flex": 4, "horror": 5, "wish": 6}
+SLOT = {"bible": 1, "emotional": 2, "whatif": 3, "flex": 4, "hollyhop": 4, "horror": 5, "wish": 6}
 TAIL = "\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's."
 
 # Recurring character looks (keep the same wording every shot so the art stays consistent)
 MARY = "1girl, young woman, long dark brown hair, simple pale blue head covering, plain beige robe, gentle face"
 SANTA = "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer"
+MIRA = ("1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, "
+        "red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens")
+BRAMBLE = "small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, small bell on a ribbon"
+OTTO = ("1boy, old man, tall thin grandfather, white curly beard, round brass glasses, brown wool waistcoat, "
+        "rolled sleeves, pencil behind his ear")
 GABRIEL = "1boy, angel, huge white feathered wings, glowing halo, flowing white robes, radiant light, light rays"
 
 
@@ -1043,6 +1051,126 @@ W = [
 ]
 for i, (d, title, hook, lines, card, cap, *sub) in enumerate(W, 1):
     V.append(wish(f"W-{d[5:7]}{d[8:]}", d, title, hook, lines, card, cap, **({"sub": sub[0]} if sub else {})))
+
+
+# ---------------- Hollyhop Village: one story a day in slot 4 from Dec 9 (owner, Dec 8) ----------------
+# Our own characters (brand/brand_a_hollyhop.md), the new rules: a complete story with a clear ending,
+# 35-55 s, tension before the turn, Santa somewhere in the story.
+V = [v for v in V if not (v["category"] == "flex" and v["date"] >= "2026-12-09")]
+HH = []
+HH.append(video("H-1209", "2026-12-09", "hollyhop", "The Clock That Stopped",
+    "The village clock stopped. Christmas was in danger.",
+    "What would you have done?",
+    [S(f"giant old clock tower in a snowy village square at night, clock hands frozen, lanterns, worried villagers below, crowd",
+       "In Hollyhop Village, they say if the old clock ever stops, Christmas won't come."),
+     S(f"{MIRA}, looking up at a frozen clock face, shocked, snow falling, night",
+       "On December ninth, at nine o'clock, it stopped.", beat=0.5, sfx=["heartbeat@0"]),
+     S(f"{OTTO}, holding a lantern, shaking his head sadly, clock shop doorway, snow",
+       "Grandpa Otto had fixed it for fifty years. Tonight, nothing worked."),
+     S(f"{MIRA}, and a {BRAMBLE}, climbing a narrow wooden spiral staircase inside a clock tower, dark, lantern light",
+       "So Mira and Bramble climbed the tower in the dark."),
+     S(f"close-up of huge brass clock gears inside a tower, something small wedged between them, lantern light, no humans",
+       "Between the giant gears, something was stuck. Something breathing.", beat=0.6, sfx=["riser@0"]),
+     S(f"a tiny shivering robin in a nest wedged between brass clock gears, warm lantern light, no humans",
+       "A tiny robin and her nest. If the gears had turned, she'd have been crushed."),
+     S(f"{MIRA}, gently carrying a robin nest in a woolen hat, {BRAMBLE} watching proudly, inside a clock tower",
+       "Mira moved her into a warm hat. The clock started ticking again."),
+     S(f"clock tower chiming at night, golden light, a tiny silhouette of santa's sleigh flying across the moon, snowy village, crowd cheering",
+       "As it struck ten, the whole village saw a sleigh cross the moon."),
+     S(f"{OTTO}, smiling warmly at {MIRA}, robin sitting on his finger, cozy clock shop",
+       "Grandpa smiled. The clock didn't break. It stopped to save someone small. Christmas came after all.")],
+    "The clock didn't break. It was protecting someone."))
+HH.append(video("H-1210", "2026-12-10", "hollyhop", "Who Stole the Cookies?",
+    "Every night, the bakery's cookies disappeared.",
+    "Would you have forgiven him?",
+    [S("cozy village bakery with a striped awning at night, empty cookie trays, crumbs, snow, no humans",
+       "Every night, the Hollyhop bakery lost a whole tray of Christmas cookies."),
+     S(f"angry baker woman with flour on her apron pointing at a {BRAMBLE}, crumbs on its nose, villagers watching, crowd",
+       "Everyone blamed Bramble. He did have crumbs on his nose."),
+     S(f"{MIRA}, kneeling in the snow examining small paw prints at night, lantern",
+       "But Mira noticed the paw prints. They didn't go home. They went to the river.", beat=0.4),
+     S(f"{MIRA}, sneaking along a frozen riverbank at night, holding a lantern, following tracks, dark trees",
+       "So she followed them. Into the dark. Alone.", sfx=["heartbeat@0"]),
+     S(f"under a stone bridge, a {BRAMBLE}, sharing cookies with a thin old grey fox and three tiny fox cubs, snow, lantern glow",
+       "Under the bridge, Bramble was feeding an old fox and her three starving cubs.", beat=0.6),
+     S(f"the baker woman with flour on her apron arriving under the bridge with a basket, tears in her eyes, {MIRA}, foxes, lantern",
+       "The baker came looking for her thief. Then she saw them."),
+     S(f"a plate of cookies left outside a bakery door every night, small fox tracks, santa claus waving from a window across the street, snow",
+       "Now a plate is left out every night. Bramble wasn't stealing. He was feeding a family that had nothing.")],
+    "Everyone blamed the fox. They were wrong."))
+HH.append(video("H-1211", "2026-12-11", "hollyhop", "The Letter in the Wall",
+    "Mira found a letter to Santa hidden for 60 years.",
+    "What did you ask Santa for as a kid?",
+    [S(f"{MIRA}, pulling an old yellowed envelope out of a crack in a wooden wall, clock shop workshop, dust in the light",
+       "Fixing the workshop wall, Mira found an old envelope. To Santa. Never sent."),
+     S("close-up of an old handwritten child's letter, faded ink, 1966 date, christmas stamp, no humans",
+       "It was dated 1966. Signed: Otto. Age nine."),
+     S(f"{MIRA}, reading a letter in shock, hand over mouth, workshop, warm lamp",
+       "Dear Santa. I don't want toys. Please bring my papa home from the sea for Christmas.", beat=0.5),
+     S(f"{OTTO}, standing in the doorway holding a mug, frozen, staring at the letter, quiet, workshop",
+       "Grandpa saw it. He didn't say a word for a long time.", sfx=["heartbeat@0"]),
+     S(f"{MIRA}, softly asking a question, {OTTO}, sitting together by a fireplace",
+       "Did he come home, Grandpa?"),
+     S("flashback, a fisherman in a heavy coat walking up a snowy village street on christmas eve, a small boy running to him, 1960s, warm light",
+       "Christmas Eve, 1966. A fishing boat everyone thought was lost came back to the harbor."),
+     S(f"{OTTO}, tears in his eyes, smiling, holding {MIRA}, fireplace, santa claus figure on the mantel",
+       "My papa walked up this street at midnight. I never sent the letter. Santa read it anyway.")],
+    "A letter to Santa, hidden in a wall since 1966."))
+HH.append(video("H-1212", "2026-12-12", "hollyhop", "The Night the Lights Died",
+    "Ten seconds before the tree lighting, the power died.",
+    "Have you ever saved a moment like this?",
+    [S("giant fir tree in a snowy village square at night, villagers gathered counting down, excited faces, crowd",
+       "The whole village counted down to the tree lighting. Ten. Nine. Eight."),
+     S("total darkness over a snowy village square, only faint snow visible, crowd silhouettes, no lights",
+       "Then every light in Hollyhop went out.", beat=0.7, sfx=["drone@0"]),
+     S(f"{MIRA}, in the dark, eyes wide, holding the hand of {OTTO}, faint moonlight",
+       "A storm had cut the power. No lights. No tree. Not this year."),
+     S(f"{MIRA}, with a determined face, running through dark snowy streets, {BRAMBLE}, running beside her",
+       "Okay, said Mira. New plan."),
+     S(f"{MIRA}, knocking on village doors at night, villagers handing her candle lanterns, snow",
+       "She ran door to door. Every house. Every lantern."),
+     S("hundreds of villagers holding glowing lanterns in a circle around a giant fir tree at night, warm golden light, crowd",
+       "Two hundred people stood around the tree, each holding a light.", beat=0.4),
+     S("giant fir tree glowing from hundreds of lanterns around it, snow, at the back of the crowd santa claus holding a lantern smiling, crowd",
+       "It was the most beautiful tree Hollyhop ever had. And at the back, one more man in red held a lantern too. Nobody knows where he came from.")],
+    "No power. No lights. Then Mira had a plan."))
+HH.append(video("H-1213", "2026-12-13", "hollyhop", "Crack on the Frozen Pond",
+    "Bramble ran onto the ice. Then it cracked.",
+    "Who would you run onto the ice for?",
+    [S(f"a {BRAMBLE}, chasing a big sparkling snowflake across a frozen pond, playful, village in the background",
+       "Bramble only wanted to catch the biggest snowflake he'd ever seen."),
+     S("close-up of cracks spreading across thin ice on a frozen pond, dramatic, no humans",
+       "He didn't hear the ice.", beat=0.5, sfx=["riser@0"]),
+     S(f"a {BRAMBLE}, frozen in fear in the middle of a frozen pond, cracks all around, ears down",
+       "Cracks spread all around him. He couldn't move.", sfx=["heartbeat@0"]),
+     S(f"{MIRA}, lying flat on her belly on the ice, reaching forward, serious face, pond",
+       "Mira remembered what Grandpa taught her. Never stand. Lie flat. Spread your weight."),
+     S(f"{MIRA}, stretching her red scarf toward a {BRAMBLE}, on cracking ice, tense",
+       "She threw him the end of her red scarf. Bite it, Bramble!", beat=0.4),
+     S(f"{MIRA}, pulling a {BRAMBLE}, to the snowy shore by a scarf, ice breaking behind them, splash",
+       "She pulled. The ice behind him broke into black water. He was out."),
+     S(f"{MIRA}, hugging a shivering {BRAMBLE}, wrapped in her scarf, {OTTO}, running toward them, snowy pond",
+       "That night Bramble slept on her bed. And in the morning, his little bell was hanging on her scarf. His thank you.")],
+    "Never stand on cracking ice. Mira remembered."))
+HH.append(video("H-1214", "2026-12-14", "hollyhop", "Grandpa's Midnight Secret",
+    "Every night at midnight, Grandpa locked the workshop.",
+    "Did you ever catch Santa's helper?",
+    [S(f"{MIRA}, in pajamas on a dark staircase at night, listening, light under a locked workshop door",
+       "Every night at midnight, Mira heard hammering from Grandpa's locked workshop."),
+     S("a locked wooden door with warm light under it, shadow moving inside, night, no humans",
+       "Tap. Tap. Tap. And the door was always locked.", beat=0.5, sfx=["heartbeat@0"]),
+     S(f"{MIRA}, peeking through a keyhole, {BRAMBLE}, at her feet, dark hallway",
+       "On the fourteenth night, the key was in the door."),
+     S("cozy workshop at night filled with hundreds of small handmade wooden toys, each with a name tag, warm lamp, no humans",
+       "Inside were hundreds of wooden toys. Each one had a name tag. Every child in the village.", beat=0.6),
+     S(f"{OTTO}, at a workbench carving a small wooden fox, a red fur-trimmed santa mitten on the bench, warm lamp",
+       "And on the bench lay a big red mitten, trimmed in white fur."),
+     S(f"{OTTO}, turning around surprised then smiling, putting a finger to his lips, {MIRA}, in the doorway",
+       "Grandpa didn't look surprised. He just smiled. Can you keep a secret?"),
+     S(f"{OTTO}, and {MIRA}, carving toys together at the workbench at midnight, santa claus visible through the frosty window waving",
+       "For fifty years, Grandpa Otto has made the toys Santa brings to Hollyhop. This year, he has a new helper.")],
+    "Grandpa Otto's secret, kept for fifty years."))
+V.extend(HH)
 
 
 if __name__ == "__main__":
