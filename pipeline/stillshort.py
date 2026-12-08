@@ -71,8 +71,8 @@ SFX = {  # soft by design: low/mid pitches, rounded starts; the mixer also sets 
 # Owner: music about 1/4-1/5 of the voice; no sudden sharp sounds (headphones).
 # Mixing guides put music 18-24 dB under narration and effects ~10-15 dB under dialogue;
 # ~20 dB lower is what the ear hears as about a quarter as loud.
-MUSIC_UNDER_VOICE_DB = -20   # while the narrator speaks
-MUSIC_IN_PAUSES_DB = -17     # between lines (still clearly in the background)
+MUSIC_UNDER_VOICE_DB = -17   # while the narrator speaks (owner: slightly more music, Dec 8)
+MUSIC_IN_PAUSES_DB = -14     # between lines (still clearly in the background)
 SFX_UNDER_VOICE_DB = -12     # effects are accents, never louder than the voice
 TARGET_LUFS, TRUE_PEAK_DB = -15, -1.5   # steady social-video loudness, no spikes
 

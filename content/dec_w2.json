@@ -104,27 +104,18 @@
     "look": "anime screencap, cinematic lighting, emotional atmosphere, soft bokeh, christmas, highly detailed",
     "voice": "af_heart",
     "music": "heartfelt",
-    "hl": [
-      "job",
-      "eighty",
-      "twelve",
-      "guitar",
-      "ninety",
-      "box",
-      "daddy",
-      "back"
-    ],
+    "hl": [],
     "shots": [
       {
         "type": "V",
         "prompt": "1boy, adult man, short black hair, stubble, tired eyes, grey hoodie, sitting alone at a small kitchen table at night, unpaid bills spread out, head in hands, dim lamp",
-        "narration": "In November, Daniel lost his job. He didn't tell his daughter. He just quietly stopped buying things.",
+        "narration": "Daniel had twelve dollars, a seven-year-old daughter, and one thing left that was worth anything.",
         "light": 0.85
       },
       {
         "type": "V",
         "prompt": "1girl, child, 7 years old, curly brown hair, pink pajamas, pressing her face against a toy shop window, looking at a doll in a red dress, a santa claus figure waving in the shop window display, snowy street, christmas lights",
-        "narration": "Lily was seven. All she wanted for Christmas was the doll in the shop window."
+        "narration": "He had lost his job in November. His daughter Lily didn't know. All she wanted for Christmas was the doll in the shop window."
       },
       {
         "type": "V",
@@ -137,30 +128,46 @@
       {
         "type": "V",
         "prompt": "1boy, adult man, short black hair, stubble, grey hoodie, holding an old worn acoustic guitar, sitting on a bed, sad eyes, window with snow, night",
-        "narration": "So one night he took down the only thing he still owned that was worth anything. His late father's guitar."
+        "narration": "So one night, he took down the only thing he still owned that mattered. His late father's guitar. The one his dad taught him to play on."
       },
       {
         "type": "V",
         "prompt": "1boy, adult man, short black hair, stubble, grey hoodie, handing an acoustic guitar across a pawn shop counter, dim shop, looking away",
-        "narration": "He sold it for ninety dollars. He told himself it was just wood and strings."
+        "narration": "He sold it for ninety dollars. He told himself it was just wood and strings. It wasn't."
       },
       {
         "type": "V",
         "prompt": "1girl, child, 7 years old, curly brown hair, pink pajamas, christmas morning, opening a gift box with a doll in a red dress, screaming with joy, small christmas tree with a santa claus ornament, warm light",
-        "narration": "On Christmas morning, Lily screamed when she saw the doll. Daniel smiled like nothing had happened.",
+        "narration": "On Christmas morning, Lily screamed when she saw the doll. Daniel smiled like nothing was wrong.",
         "warm": true
       },
       {
         "type": "V",
         "prompt": "1girl, child, 7 years old, curly brown hair, pink pajamas, holding out a tiny badly wrapped gift box with both hands, shy smile, christmas tree lights",
-        "narration": "Then she handed him a tiny box. Inside was a guitar pick, and four dollars in coins."
+        "narration": "Then Lily handed him a tiny box. Inside was a guitar pick, and four dollars in coins."
       },
       {
         "type": "V",
-        "prompt": "1boy and 1girl, father hugging daughter, adult man with short black hair and stubble crying, girl with curly brown hair in pink pajamas, christmas tree glow, emotional, close-up",
-        "narration": "I saw you sell it, Daddy. I'm saving my lunch money to buy it back.",
+        "prompt": "1boy and 1girl, father kneeling in front of his small daughter, she whispers to him, adult man with short black hair and stubble, girl with curly brown hair in pink pajamas, christmas tree glow",
+        "narration": "I saw you go into the shop with Grandpa's guitar, she whispered. I'm saving my lunch money to buy it back."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, adult man, short black hair, stubble, crying while hugging his little daughter tightly, christmas tree glow, emotional, close-up",
+        "narration": "That's when Daniel understood. She had known all along. While he was sacrificing for her, she was sacrificing for him."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy and 1girl, father and daughter walking out of a pawn shop in the snow, father carrying an old acoustic guitar, daughter holding his hand smiling, new year lights",
+        "narration": "On New Year's Eve, they went back to the shop together. Her coins, and his first paycheck from a new job. The guitar was still there."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy and 1girl, father playing an old acoustic guitar on the sofa, little daughter in pink pajamas singing next to him with her doll, small christmas tree, warm golden light",
+        "narration": "That night he played her his father's songs. He gave her a doll. She gave him back his father. The best gifts are never bought.",
+        "warm": true,
         "sfx": [
-          "glow@0.2"
+          "glow@0.3"
         ]
       }
     ],
@@ -185,74 +192,80 @@
     "format": "What If",
     "category": "whatif",
     "title": "What If Jesus Came Back… Homeless?",
-    "hook": "What if Jesus came back… and nobody noticed?",
+    "hook": "Jesus came back on Christmas Eve. Nobody noticed.",
     "question": "Would you have stopped?",
     "look": "anime screencap, cinematic lighting, epic scale, dramatic sky, volumetric lighting, highly detailed",
     "voice": "am_michael",
     "music": "tension_build",
-    "hl": [
-      "barefoot",
-      "nobody",
-      "likes",
-      "adore",
-      "stops",
-      "scarf",
-      "empty",
-      "stranger"
-    ],
+    "hl": [],
     "shots": [
       {
         "type": "V",
-        "prompt": "crowd, huge gothic cathedral at night in a modern snowy city, hundreds of people in winter coats walking up the steps, christmas lights, wide shot",
-        "narration": "This is a fictional what-if. Christmas Eve. Thousands of people crowd into the biggest church in the city."
-      },
-      {
-        "type": "V",
-        "prompt": "1boy, man, long brown hair, short beard, thin worn coat, barefoot, sitting alone on snowy church steps, face partly hidden in shadow, people walking past",
-        "narration": "On the steps sits a man in a thin coat. Barefoot. In the snow.",
+        "prompt": "1boy, man, long brown hair, short beard, thin worn coat, barefoot, sitting alone on snowy steps of a huge gothic cathedral at night, face partly hidden in shadow, christmas lights",
+        "narration": "On Christmas Eve, Jesus came back. Not in the sky. Not with angels. He sat down, barefoot, on the steps of the biggest church in the city.",
         "tint": "blue"
       },
       {
         "type": "V",
+        "prompt": "crowd, huge gothic cathedral at night in a modern snowy city, hundreds of people in winter coats walking up the steps, christmas lights, wide shot",
+        "narration": "Thousands of people were going inside to celebrate his birthday."
+      },
+      {
+        "type": "V",
         "prompt": "crowd, people with shopping bags walking past a man sitting on church steps, nobody looking at him, a street santa claus ringing a bell in the background, snow falling, motion blur",
-        "narration": "Hundreds walk past him. Some step over his feet. Nobody looks at his face."
+        "narration": "Hundreds walked past him. Some stepped over his feet. Nobody looked at his face."
       },
       {
         "type": "V",
         "prompt": "1boy, young man, trendy jacket, laughing, filming with a smartphone pointed at a man sitting on snowy steps, smartphone screen glow",
-        "narration": "One guy films him for views. Homeless guy on Christmas, he laughs. Eleven likes."
+        "narration": "One guy filmed him for views. Homeless guy on Christmas, he laughed. Eleven likes."
       },
       {
         "type": "V",
         "prompt": "crowd, inside a grand cathedral, people holding candles singing, golden light, choir, christmas tree at the altar",
-        "narration": "Inside, they sing: O come, let us adore him. Louder than ever."
+        "narration": "Inside, they sang: O come, let us adore him. Louder than ever. He was ten meters away, in the cold."
       },
       {
         "type": "V",
         "prompt": "1girl, child, little girl, red coat, kneeling in snow, wrapping her scarf around a barefoot man's shoulders, offering half a sandwich, kind face",
-        "narration": "Only one person stops. A little girl. She gives him her scarf, and half her sandwich.",
+        "narration": "Only one person stopped. A little girl named Grace. She gave him her scarf, and half her sandwich.",
         "warm": true
       },
       {
         "type": "V",
-        "prompt": "empty snowy church steps at midnight, a red scarf folded neatly on the steps, bare footprints in the snow stopping in the middle of a square, no humans, bells",
-        "narration": "At midnight the bells ring. The steps are empty. The scarf is folded. The footprints stop in the middle of the square.",
+        "prompt": "1boy, man with long brown hair and short beard smiling gently at a little girl in a red coat, his hand on her head like a blessing, soft golden light, snow",
+        "narration": "He smiled at her and said: You saw me. Then the bells rang for midnight, and she turned to look."
+      },
+      {
+        "type": "V",
+        "prompt": "empty snowy church steps at midnight, a red scarf folded neatly on the steps, bare footprints in the snow stopping in the middle of a square, no humans",
+        "narration": "When she turned back, he was gone. The scarf was folded neatly on the step. The footprints stopped in the middle of the square.",
         "light": 0.8,
         "sfx": [
-          "bell@0.4",
-          "sting@2.0"
+          "bell@0.4"
         ]
       },
       {
         "type": "V",
-        "prompt": "1girl, child, little girl, red coat, holding a small handwritten note, glowing soft light around her, snow, amazed face, close-up",
-        "narration": "Pinned to the scarf is one line. I was a stranger, and you took me in.",
+        "prompt": "1girl, child, little girl in a red coat holding a small handwritten note, glowing soft light around her, snow, amazed face, close-up",
+        "narration": "Pinned to the scarf was a note in his handwriting: I was a stranger, and you took me in."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, little girl in a red coat showing a note to an old priest inside a candlelit cathedral, the priest's eyes filling with tears",
+        "narration": "Grace showed it to the priest. He went silent. He knew those words. Jesus said them. Whatever you did for the least of these, you did for me."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, little girl in a red coat standing alone on snowy church steps at night looking at the folded scarf, warm golden glow, crowd leaving the church behind her",
+        "narration": "That night, thousands came to church to meet Jesus. Only a little girl on the steps actually did.",
+        "warm": true,
         "sfx": [
-          "glow@0.2"
+          "glow@0.3"
         ]
       }
     ],
-    "caption": "A fictional what-if story for Christmas. Matthew 25:35.\n\nWould you have stopped?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "caption": "Matthew 25:35-40. What if he came back the way he said he would?\n\nWould you have stopped?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
     "hashtags": [
       "#christmas",
       "#whatif",
@@ -260,7 +273,8 @@
       "#2027",
       "#storytime",
       "#animation",
-      "#fiction"
+      "#fiction",
+      "#jesus"
     ],
     "cta": "none",
     "ai_label": true,
@@ -274,24 +288,16 @@
     "category": "flex",
     "title": "The Wallet on Christmas Eve",
     "hook": "You find $3,000 on Christmas Eve. But…",
-    "question": "Do you return it? Yes or no?",
+    "question": "Would you have returned it?",
     "look": "anime screencap, cinematic lighting, vibrant colors, christmas, highly detailed",
     "voice": "af_bella",
     "music": "cozy_village",
-    "hl": [
-      "broke",
-      "wallet",
-      "three",
-      "thousand",
-      "fired",
-      "nobody",
-      "know"
-    ],
+    "hl": [],
     "shots": [
       {
         "type": "V",
         "prompt": "pov, hands, picking up a black leather wallet from the snow on a city sidewalk at night, a santa claus decoration on a shop window, christmas lights reflected in the snow",
-        "narration": "Christmas Eve. You're broke. And there's a wallet lying in the snow."
+        "narration": "Christmas Eve. You're broke. Your kids have no presents. And there's a wallet lying in the snow."
       },
       {
         "type": "V",
@@ -322,16 +328,34 @@
       {
         "type": "V",
         "prompt": "huge mansion with giant christmas light display at night, giant glowing santa claus and reindeer on the roof, snow, luxury cars in the driveway, no humans",
-        "narration": "His address is right there. Ten minutes away. Big house. Bigger lights."
+        "narration": "His address is right there. Ten minutes away. Big house. Bigger lights. Nobody saw you pick it up."
       },
       {
         "type": "V",
-        "prompt": "1boy, man in a cheap winter coat seen from behind, standing at the door of a mansion, hand raised to knock, holding a wallet, snow, dramatic lighting",
-        "narration": "Nobody saw you pick it up. Nobody would ever know.",
-        "light": 0.8
+        "prompt": "1boy, man in a cheap winter coat seen from behind, knocking on the door of a mansion, holding a wallet, snow, dramatic lighting",
+        "narration": "You walk there anyway. And you knock."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, middle-aged man in a wrinkled sweater opening a mansion door, alone, tired red eyes, a huge empty dark hallway behind him, one plate on a giant dining table",
+        "narration": "He opens the door himself. No family. No guests. A giant house, and one plate on the table. He has been alone all night."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, middle-aged man holding his returned wallet, shocked, tears forming, standing in a doorway, snow falling, warm light from inside",
+        "narration": "He stares at the wallet. Then at you. You walked all the way here, after what I did to you? Nobody has knocked on his door in two years."
+      },
+      {
+        "type": "V",
+        "prompt": "crowd, a small cozy apartment christmas dinner, two children laughing, a former boss in a sweater carving a turkey, warm golden light, santa hats",
+        "narration": "On December 26th, he called you. Your job was back, with a raise. And the next Christmas, he spent it at your table. Honesty doesn't make you poorer. It makes you rich in ways money can't.",
+        "warm": true,
+        "sfx": [
+          "glow@0.3"
+        ]
       }
     ],
-    "caption": "No right answers. Only your answer.\n\nDo you return it? Yes or no?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "caption": "One wallet. Two lonely Christmases. One knock.\n\nWould you have returned it?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
     "hashtags": [
       "#christmas",
       "#wouldyou",
@@ -356,32 +380,24 @@
     "look": "anime screencap, horror (theme), dark, eerie atmosphere, fog, cold moonlight, desaturated, cinematic lighting, highly detailed",
     "voice": "am_fenrir",
     "music": "mystery_musicbox",
-    "hl": [
-      "1946",
-      "3:33",
-      "train",
-      "staring",
-      "ticket",
-      "missing",
-      "face"
-    ],
+    "hl": [],
     "shots": [
       {
         "type": "V",
         "prompt": "abandoned old train station in a snowy forest at night, old clock showing 3:33, broken lamps, fog, no humans",
-        "narration": "There's an old station outside town. It closed in 1946. But every Christmas Eve, at 3:33 a.m., a train stops there.",
+        "narration": "Every Christmas Eve, at exactly 3:33 a.m., a train stops at a station that closed in 1946.",
         "tint": "blue",
         "light": 0.8
       },
       {
         "type": "V",
         "prompt": "1boy, teenage boy, messy blond hair, red puffer jacket, holding up a smartphone filming, standing alone on a snowy train platform at night, breath visible",
-        "narration": "Jake didn't believe it. He went there to film it for his followers."
+        "narration": "Jake didn't believe it. He went there on Christmas Eve to film it for his followers."
       },
       {
         "type": "V",
         "prompt": "old black steam train emerging from thick fog at night, headlight beam cutting through the fog, snowy tracks, no humans",
-        "narration": "At exactly 3:33, the fog lit up. No sound. No shaking tracks. Just a train.",
+        "narration": "At 3:33, the fog lit up. No sound. No shaking tracks. Just a train.",
         "sfx": [
           "whoosh@0.2",
           "thump@0.8"
@@ -400,12 +416,12 @@
       {
         "type": "V",
         "prompt": "1boy, tall train conductor in an old uniform and cap, face hidden in deep shadow, holding out a gloved hand, dark carriage",
-        "narration": "The conductor held out his hand. Ticket, please."
+        "narration": "The conductor held out his hand. Ticket, please. Jake laughed, and stepped inside to film it. The doors closed behind him."
       },
       {
         "type": "V",
         "prompt": "close-up of a glitching smartphone screen at night, cracked glass, static, snow, no humans",
-        "narration": "Jake looked at his phone. The date had changed. December 24th. 1946.",
+        "narration": "His phone glitched. The date on the screen changed. December 24th. 1946.",
         "sfx": [
           "sting@0.3"
         ]
@@ -413,20 +429,33 @@
       {
         "type": "V",
         "prompt": "solo, empty snowy train platform at dawn, a smartphone lying in the snow, a dark silhouette of santa claus standing far away at the end of the platform watching, no footprints",
-        "narration": "The next morning, the platform was empty. Only his phone was lying in the snow.",
+        "narration": "The next morning, the platform was empty. Jake was gone. Only his phone was lying in the snow.",
         "tint": "blue"
       },
       {
         "type": "V",
         "prompt": "old yellowed missing person poster pinned on a station wall, black and white photo of a teenage boy with messy hair, dim light, no humans",
-        "narration": "Inside the station, an old poster had appeared. Missing since Christmas Eve, 1946. It was Jake's face.",
-        "light": 0.75,
+        "narration": "When the police searched the old station, they found a poster on the wall. Missing since Christmas Eve, 1946. The boy in the photo was Jake.",
+        "light": 0.75
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, police officer holding an old yellowed photograph next to a smartphone showing the same boy, shocked face, dark station",
+        "narration": "That's when they understood. The train hadn't just taken Jake away. It had taken him back. To 1946. He had been missing for eighty years, and his face had been on that wall all along.",
+        "light": 0.8,
         "sfx": [
-          "sting@0.6"
+          "sting@1.5"
         ]
+      },
+      {
+        "type": "V",
+        "prompt": "old steam train window at night, a faint teenage boy in a red jacket pressing his hand against the glass from inside, fog, eerie blue light",
+        "narration": "Every Christmas Eve, the 3:33 still stops there. And in the last window, a boy in a red jacket is still trying to get off.",
+        "tint": "blue",
+        "light": 0.75
       }
     ],
-    "caption": "Some trains should never be caught. A fictional Christmas horror story.\n\nWould you go to that station?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "caption": "Some trains should never be caught.\n\nWould you go to that station?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
     "hashtags": [
       "#christmas",
       "#christmashorror",
