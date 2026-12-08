@@ -57,15 +57,65 @@ def noise(secs):
 def lowpass(x, k=40):
     return np.convolve(x, np.ones(k) / k, mode="same").astype(np.float32)
 
-SFX = {
-    "bell":    lambda: sum(tone(f, 1.2, .25, (1, .2)) * g for f, g in [(2093, .5), (2637, .35), (3136, .25)]),
-    "sparkle": lambda: np.concatenate([tone(f, .18, .12, (1,)) * .4 for f in (1568, 2093, 2637, 3136, 4186)]),
-    "whoosh":  lambda: lowpass(noise(.6), 12) * np.sin(np.linspace(0, np.pi, int(.6 * SR))) * .5,
-    "thump":   lambda: tone(55, .5, .18, (1, .5)) * 1.2,
-    "sting":   lambda: tone(55, 2.5, 1.2, (1, .6, .3)) * .9 + tone(116.5, 2.5, 1.0, (1, .3)) * .5,
-    "glow":    lambda: sum(tone(f, 3, 1.5, (1, .3)) * .25 for f in (523, 659, 784, 1047)),
-    "gasp":    lambda: lowpass(noise(.35), 6) * np.exp(-np.linspace(0, 4, int(.35 * SR))) * .6,
+SFX = {  # soft by design: low/mid pitches, rounded starts; the mixer also sets each one well under the voice
+    "bell":    lambda: sum(tone(f, 1.4, .45, (1, .15)) * g for f, g in [(784, .5), (1047, .3), (1319, .15)]),
+    "sparkle": lambda: np.concatenate([tone(f, .22, .16, (1,)) * .4 for f in (659, 784, 988, 1175, 1319)]),
+    "whoosh":  lambda: lowpass(noise(.7), 40) * np.sin(np.linspace(0, np.pi, int(.7 * SR))) ** 2,
+    "thump":   lambda: tone(70, .45, .2, (1, .3)),
+    "sting":   lambda: tone(73.4, 2.2, 1.0, (1, .4, .15)) + tone(110, 2.2, .8, (1, .2)) * .5,
+    "glow":    lambda: sum(tone(f, 3, 1.5, (1, .25)) * .25 for f in (523, 659, 784)),
+    "gasp":    lambda: lowpass(noise(.4), 30) * np.sin(np.linspace(0, np.pi, int(.4 * SR))) * .8,
 }
+
+# ---------------- mix levels (dB relative to the narrator's voice) ----------------
+# Owner: music about 1/4-1/5 of the voice; no sudden sharp sounds (headphones).
+# Mixing guides put music 18-24 dB under narration and effects ~10-15 dB under dialogue;
+# ~20 dB lower is what the ear hears as about a quarter as loud.
+MUSIC_UNDER_VOICE_DB = -20   # while the narrator speaks
+MUSIC_IN_PAUSES_DB = -17     # between lines (still clearly in the background)
+SFX_UNDER_VOICE_DB = -12     # effects are accents, never louder than the voice
+TARGET_LUFS, TRUE_PEAK_DB = -15, -1.5   # steady social-video loudness, no spikes
+
+
+def _db(d):
+    return 10 ** (d / 20)
+
+
+def _smooth(x, secs):
+    k = max(1, int(secs * SR))
+    return np.convolve(x, np.ones(k, np.float32) / k, "same").astype(np.float32)
+
+
+def _active_rms(x, floor=0.08):
+    """RMS of the parts of x that actually sound (ignores silence)."""
+    env = np.sqrt(_smooth(x * x, .05))
+    if env.max() <= 0:
+        return 0.0, env
+    on = env > env.max() * floor
+    return float(np.sqrt(np.mean(x[on] ** 2))) if on.any() else 0.0, env
+
+
+def _soften(x, attack=.02):
+    """Rounded start + gentle low-pass so an effect never 'hits' the ear."""
+    x = lowpass(x.astype(np.float32), 6)
+    a = int(attack * SR)
+    if 1 < a < len(x):
+        x[:a] *= np.linspace(0, 1, a, dtype=np.float32) ** 2
+    return x
+
+
+def master(wav_in, wav_out):
+    """Two-pass loudness normalisation to TARGET_LUFS with a true-peak ceiling."""
+    base = f"loudnorm=I={TARGET_LUFS}:TP={TRUE_PEAK_DB}:LRA=11"
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav_in, "-af", base + ":print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    try:
+        m = json.loads(p.stderr[p.stderr.rindex("{"):p.stderr.rindex("}") + 1])
+        af = (f"{base}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
+              f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    except Exception:  # measurement failed: one-pass normalisation is still far better than none
+        af = base
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav_in, "-af", af, "-ar", str(SR), wav_out], check=True)
 
 NOTES = {n: 440 * 2 ** (i / 12) for i, n in enumerate(["A4", "Bb4", "B4", "C5", "Db5", "D5", "Eb5", "E5", "F5", "Gb5", "G5", "Ab5"])}
 def midi(n):  # name like "A4","E5","C6"
@@ -171,7 +221,8 @@ def chunks(text, n=3):
     return out
 
 
-def render(spec, out):
+def render(spec, out, video_in=None):
+    """video_in: an already-rendered video whose pictures are kept; only its sound is rebuilt."""
     rng = random.Random(3)
     art = spec["art_dir"]
     shots = spec["shots"]
@@ -196,10 +247,21 @@ def render(spec, out):
     for s in shots:
         a = int((t + .12) * SR)
         if "_a" in s: voice[a:a + len(s["_a"])] += s["_a"]
+        t += s["dur"]
+    v_rms, v_env = _active_rms(voice)
+    v_rms = v_rms or 0.1
+    t = 0
+    for s in shots:  # each effect: softened, then set SFX_UNDER_VOICE_DB under the voice, peak capped
         for name in s.get("sfx", []):
             nm, off = (name.split("@") + ["0"])[:2]
-            x = SFX[nm](); b = int((t + float(off)) * SR)
-            fx[b:b + len(x)] += x[:len(fx) - b] * .55
+            x = _soften(SFX[nm]()); b = int((t + float(off)) * SR)
+            x_rms, _ = _active_rms(x)
+            if x_rms > 0:
+                x *= v_rms * _db(SFX_UNDER_VOICE_DB) / x_rms
+                pk = np.abs(x).max()
+                if pk > v_rms * _db(-3):
+                    x *= v_rms * _db(-3) / pk
+            fx[b:b + len(x)] += x[:len(fx) - b]
         t += s["dur"]
     mf = spec.get("music_file")
     if mf and os.path.exists(mf):  # AI-composed track from our library (looped / trimmed, faded)
@@ -209,18 +271,28 @@ def render(spec, out):
         trk = trk[start:]
         reps = int(np.ceil(len(voice) / max(1, len(trk)))) + 1
         mus = np.tile(trk, reps)[: len(voice)]
-        mus = mus / max(1e-6, np.abs(mus).max()) * 0.22
         fade = np.ones_like(mus); fl = int(SR * 1.2); fade[-fl:] = np.linspace(1, 0, fl); fade[:int(SR * .3)] = np.linspace(0, 1, int(SR * .3))
         mus *= fade
     else:
         mus = music(total + 1, warm)[: len(voice)]
     mus = np.pad(mus, (0, len(voice) - len(mus)))
-    duck = np.convolve((np.abs(voice) > .02).astype(np.float32), np.ones(SR // 4) / (SR // 4), "same")
-    mix = voice * 1.0 + fx + mus * (1 - .55 * np.clip(duck * 3, 0, 1))
+    m_rms, _ = _active_rms(mus)
+    m_rms = m_rms or 1.0
+    speaking = np.clip(_smooth((v_env > v_env.max() * .08).astype(np.float32), .5) * 1.6, 0, 1)  # ~0.3 s fades
+    gain = (_db(MUSIC_IN_PAUSES_DB) + (_db(MUSIC_UNDER_VOICE_DB) - _db(MUSIC_IN_PAUSES_DB)) * speaking) * v_rms / m_rms
+    mix = voice + fx + mus * gain
     mix = mix[: int(total * SR)]
-    mix /= max(1e-6, np.abs(mix).max() / .9)
+    mix /= max(1.0, np.abs(mix).max() / .95)  # only guards against clipping; loudness is set by master()
     import soundfile as sf
-    wav = out + ".wav"; sf.write(wav, mix, SR)
+    wav = out + ".wav"; sf.write(out + ".raw.wav", mix, SR)
+    master(out + ".raw.wav", wav); os.remove(out + ".raw.wav")
+    if video_in:  # re-sound an existing video: same timings, new mix, pictures copied untouched
+        vd = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video_in]))
+        if abs(vd - total) > 0.4:
+            os.remove(wav); raise RuntimeError(f"timing mismatch: video {vd:.2f}s vs new audio {total:.2f}s")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video_in, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                        "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-shortest", "-movflags", "+faststart", out], check=True)
+        os.remove(wav); print("re-sounded", out, round(total, 1), "s (video", round(vd, 1), "s)"); return
     # 3) video frames -> ffmpeg
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                            "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",

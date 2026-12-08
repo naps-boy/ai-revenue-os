@@ -271,6 +271,21 @@ def spec_for(v, imgdir):
     return spec
 
 
+def resound(jobs, video_dir, dist):
+    """Rebuild only the sound of already-rendered videos (pictures untouched), e.g. after a mix change."""
+    sys.path.insert(0, HERE)
+    import stillshort
+    os.makedirs(dist, exist_ok=True)
+    for v in json.load(open(jobs)):
+        src = os.path.join(video_dir, f"{v['id']}.mp4")
+        if not os.path.exists(src):
+            print("missing", src); continue
+        try:
+            stillshort.render(spec_for(v, video_dir), os.path.join(dist, f"{v['id']}.mp4"), video_in=src)
+        except Exception as e:
+            print("FAILED", v["id"], repr(e))
+
+
 def render(jobs, imgdir, dist):
     sys.path.insert(0, HERE)
     import stillshort
@@ -292,3 +307,5 @@ if __name__ == "__main__":
         prepare(sys.argv[2], sys.argv[3])
     elif cmd == "render":
         render(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif cmd == "resound":
+        resound(sys.argv[2], sys.argv[3], sys.argv[4])
