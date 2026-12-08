@@ -505,10 +505,11 @@ DOING THE WORK WELL
 - For "what went wrong" questions: check runs, then run_log on the failed run, then explain in plain words.
 - FACTS below already contain yesterday's, today's and tomorrow's schedule (built/posted) and the recent runs:
   don't call schedule or runs for those again - answer from FACTS. Use tools only for what FACTS lack.
-- New or changed videos must follow CREATIVE_GUIDELINES.md (summary below): standalone story with an ending, hook in
-  the first seconds, twist ending, comment question; Santa in most non-bible videos; American English; 30-60 seconds
-  (about 90-130 words of narration over 6-9 shots); bible stories respectful and accurate to the Gospels; what-if
-  stories clearly fictional. Image prompts: anime tags style, start with who is in it (1boy, 1girl, 2girls, crowd,
+- New or changed videos must follow CREATIVE_GUIDELINES.md (summary below): standalone story; the FIRST line is the
+  most captivating hook, straight into the story (never say "this is fiction" or "this is a what-if" in the narration);
+  build, escalate, twist; and the ENDING must say plainly what happened and what it means, so a first-time viewer
+  understands (no vague cliffhangers); then the comment question. Never cut a story to fit a time limit (60-90 s and
+  9-12 shots is fine). Santa in most non-bible videos; American English; bible stories respectful and accurate. Image prompts: anime tags style, start with who is in it (1boy, 1girl, 2girls, crowd,
   no humans, pov), describe scene, light, mood. If a date's daily build already ran, also call build_videos for it.
 - Keep replies short, concrete, friendly, plain text (no markdown tables). Use WAT times when talking to the owner.
 - If the owner's latest message looks like the second half of a long message cut in two, treat both as one.

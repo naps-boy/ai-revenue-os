@@ -35,6 +35,20 @@ TikTok, so the content changes significantly.
 - Later: expand the anime character pack with more characters; make the store games
   more complex.
 
+**Owner rules added Dec 8, after watching the first new videos:**
+- **Every story must END clearly.** Say plainly what happened and what it means, so
+  someone watching for the first time understands. No vague cliffhangers, no "you
+  figure it out". Example (horror): "That's when they understood. The train hadn't
+  just taken Jake away, it had taken him back to 1946. The missing boy on the poster
+  was Jake." Then one closing line with the meaning or the final chill.
+- **Open with the most captivating line**, straight into the story. Never start by
+  saying the story is fiction or a what-if ("This is a fictional what-if…" is banned
+  in the narration). The title/hook can still say "What if…".
+- **Never cut a story to fit a time limit.** Tell it completely; 60-90 seconds is
+  fine when the story needs it.
+- **Sound:** music a little more present than the first test (about 17 dB under the
+  narrator, 14 dB in pauses); effects soft and well under the voice, never sharp.
+
 ## 1. The four core daily categories (one video each, every day)
 
 The production formula in sections 3–4 applies to these four. The 2 flexible slots are
