@@ -44,21 +44,43 @@ def youtube(meta, dry):
 
 
 # ---------------- Instagram Reels ----------------
+def _ig_container(ig, tok, meta, **extra):
+    r = requests.post(f"{GRAPH}/{ig}/media", data={
+        "media_type": "REELS", "caption": caption_text(meta)[:2200],
+        "share_to_feed": "true", "is_ai_generated": "true", "access_token": tok, **extra}).json()
+    if "id" not in r:
+        raise RuntimeError(f"container: {r}")
+    return r
+
+
+def _hosted_url(meta):
+    """Public download link of the original file in this repo's release (the repo is public)."""
+    tag, repo = os.environ.get("TAG"), os.environ.get("GITHUB_REPOSITORY")
+    return f"https://github.com/{repo}/releases/download/{tag}/{meta['id']}.mp4" if tag and repo else None
+
+
 def instagram(meta, dry):
     if dry:
         return "dry-run"
     ig, tok = os.environ["META_IG_USER_ID"], os.environ["META_PAGE_TOKEN"]
-    r = requests.post(f"{GRAPH}/{ig}/media", data={
-        "media_type": "REELS", "upload_type": "resumable", "caption": caption_text(meta)[:2200],
-        "share_to_feed": "true", "is_ai_generated": "true", "access_token": tok}).json()
-    cid, uri = r["id"], r["uri"]
     body = open(meta["file"], "rb").read()  # send as bytes (a file stream got HTTP 400 from rupload)
-    up = requests.post(uri, data=body, headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(body)),
-                                                 "Content-Type": "application/octet-stream"})
-    if up.status_code != 200:
-        raise RuntimeError(f"upload {up.status_code}: {up.text[:300]}")
+    cid, why = None, []
+    for attempt in range(2):  # rupload sometimes answers ProcessingFailedError for no clear reason: retry once
+        r = _ig_container(ig, tok, meta, upload_type="resumable")
+        up = requests.post(r["uri"], data=body, headers={"Authorization": f"OAuth {tok}", "offset": "0",
+                                                          "file_size": str(len(body)), "Content-Type": "application/octet-stream"})
+        if up.status_code == 200:
+            cid = r["id"]
+            break
+        why.append(f"upload {up.status_code}: {up.text[:200]}")
+        time.sleep(15)
+    if cid is None and _hosted_url(meta):  # last resort: let Instagram fetch the file from the public release
+        print("instagram: byte upload failed twice, trying video_url", why, flush=True)
+        cid = _ig_container(ig, tok, meta, video_url=_hosted_url(meta))["id"]
+    if cid is None:
+        raise RuntimeError("; ".join(why))
     for _ in range(60):  # wait for processing
-        st = requests.get(f"{GRAPH}/{cid}", params={"fields": "status_code", "access_token": tok}).json()
+        st = requests.get(f"{GRAPH}/{cid}", params={"fields": "status_code,status", "access_token": tok}).json()
         if st.get("status_code") == "FINISHED":
             break
         if st.get("status_code") == "ERROR":
@@ -67,7 +89,9 @@ def instagram(meta, dry):
     if os.environ.get("NO_PUBLISH") == "1":  # test mode: upload + process only
         return f"uploaded-not-published {cid}"
     pub = requests.post(f"{GRAPH}/{ig}/media_publish", data={"creation_id": cid, "access_token": tok}).json()
-    return pub.get("id", pub)
+    if "id" not in pub:
+        raise RuntimeError(f"publish: {pub}")
+    return pub["id"]
 
 
 # ---------------- Facebook Page Reels ----------------
