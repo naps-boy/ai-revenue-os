@@ -759,5 +759,320 @@
     "cta": "none",
     "ai_label": true,
     "made_for_kids": false
+  },
+  {
+    "id": "W-1208",
+    "date": "2026-12-08",
+    "slot": 6,
+    "format": "Santa Wish",
+    "category": "wish",
+    "title": "To Everyone Who Survived 2026",
+    "hook": "Santa has a message for you…",
+    "question": "Send this to someone who needs it",
+    "look": "anime screencap, cinematic lighting, warm cozy christmas atmosphere, bokeh lights, highly detailed",
+    "voice": "am_santa",
+    "music": "joyful_payoff",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, sitting in a big armchair by a crackling fireplace, leaning toward viewer, upper body",
+        "narration": "Hey. Yes, you. Santa's got a message just for you."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, holding out a small glowing gift box toward viewer, warm golden light, close-up",
+        "narration": "Merry Christmas. You survived every hard day of 2026. Even the ones nobody knew about."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, raising a mug of hot cocoa in a toast, snow falling outside a window, christmas tree, smiling",
+        "narration": "So here's my wish. A happy new year, and every one of your dreams coming true in 2027."
+      }
+    ],
+    "caption": "Santa's wish for you this Christmas.\n\nSend this to someone who needs it 🎄",
+    "hashtags": [
+      "#merrychristmas",
+      "#christmaswishes",
+      "#santa",
+      "#happynewyear",
+      "#2027",
+      "#sendthis",
+      "#christmas"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false,
+    "card_sub": "Send it now"
+  },
+  {
+    "id": "W-1209",
+    "date": "2026-12-09",
+    "slot": 6,
+    "format": "Santa Wish",
+    "category": "wish",
+    "title": "Merry Christmas… Early",
+    "hook": "Why is Santa wishing you Merry Christmas this early?",
+    "question": "Tag the friend who owes you a gift",
+    "look": "anime screencap, cinematic lighting, warm cozy christmas atmosphere, bokeh lights, highly detailed",
+    "voice": "am_santa",
+    "music": "joyful_payoff",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, peeking mischievously from behind a door, playful grin, christmas lights",
+        "narration": "Psst. I'm wishing you Merry Christmas early this year."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, winking and pointing at viewer, cheeky smile, christmas tree background",
+        "narration": "Not because I'm organized. Because you're exactly the kind of person who deserves to send me a present."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, holding open an empty gift sack toward viewer, hopeful grin, comedic, snowy workshop",
+        "narration": "Merry Christmas! My address is the North Pole. No pressure."
+      }
+    ],
+    "caption": "Santa is shooting his shot this year.\n\nTag the friend who owes you a gift 🎄",
+    "hashtags": [
+      "#merrychristmas",
+      "#christmaswishes",
+      "#santa",
+      "#happynewyear",
+      "#2027",
+      "#sendthis",
+      "#christmas"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false,
+    "card_sub": "Tag them below"
+  },
+  {
+    "id": "W-1210",
+    "date": "2026-12-10",
+    "slot": 6,
+    "format": "Santa Wish",
+    "category": "wish",
+    "title": "For Everyone Far From Home",
+    "hook": "If you're far from home this Christmas…",
+    "question": "Send this to someone far away",
+    "look": "anime screencap, cinematic lighting, warm cozy christmas atmosphere, bokeh lights, highly detailed",
+    "voice": "am_santa",
+    "music": "joyful_payoff",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, standing on a snowy hill at night looking up at a full moon, seen from the side, stars",
+        "narration": "If you're far from home this Christmas, this one is for you."
+      },
+      {
+        "type": "V",
+        "prompt": "full moon over a snowy village at night, warm windows glowing below, christmas lights, no humans",
+        "narration": "Somewhere, someone is looking at this same moon tonight, and missing you."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, gentle smile, hand on heart, warm candle light, close-up",
+        "narration": "Merry Christmas. Call them tonight. Distance is only miles."
+      }
+    ],
+    "caption": "Distance is only miles.\n\nSend this to someone far away 🎄",
+    "hashtags": [
+      "#merrychristmas",
+      "#christmaswishes",
+      "#santa",
+      "#happynewyear",
+      "#2027",
+      "#sendthis",
+      "#christmas"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false,
+    "card_sub": "Send it now"
+  },
+  {
+    "id": "W-1211",
+    "date": "2026-12-11",
+    "slot": 6,
+    "format": "Santa Wish",
+    "category": "wish",
+    "title": "Santa's List Update",
+    "hook": "Santa checked his list. About you…",
+    "question": "Tag someone on the we'll-talk list",
+    "look": "anime screencap, cinematic lighting, warm cozy christmas atmosphere, bokeh lights, highly detailed",
+    "voice": "am_santa",
+    "music": "joyful_payoff",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, holding up an extremely long paper scroll that rolls across the floor, reading it with glasses, workshop",
+        "narration": "I checked my list twice this year. And I found your name."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, peering over his glasses at viewer, eyebrow raised, comedic",
+        "narration": "You're not on the naughty list. But you're not on the nice list either."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, laughing heartily, holding his belly, christmas tree, comedic",
+        "narration": "You're on the we'll-talk-about-it list. Merry Christmas anyway!"
+      }
+    ],
+    "caption": "Santa has notes.\n\nTag someone on the we'll-talk list 🎄",
+    "hashtags": [
+      "#merrychristmas",
+      "#christmaswishes",
+      "#santa",
+      "#happynewyear",
+      "#2027",
+      "#sendthis",
+      "#christmas"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false,
+    "card_sub": "Tag them below"
+  },
+  {
+    "id": "W-1212",
+    "date": "2026-12-12",
+    "slot": 6,
+    "format": "Santa Wish",
+    "category": "wish",
+    "title": "Before You Open Any Gift",
+    "hook": "Before you open any gift this year…",
+    "question": "Send this to your mom or dad",
+    "look": "anime screencap, cinematic lighting, warm cozy christmas atmosphere, bokeh lights, highly detailed",
+    "voice": "am_santa",
+    "music": "joyful_payoff",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, holding a wrapped gift but pausing, thoughtful expression, fireplace glow",
+        "narration": "Before you open any gift this year, wait."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, mother, middle-aged woman, warm smile, setting food on a family christmas table, kitchen, warm light",
+        "narration": "Thank the person who gave you life. The one who still asks if you've eaten."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, warm smile, both hands open toward viewer, soft golden light",
+        "narration": "Merry Christmas to every mom and dad out there. You are the gift."
+      }
+    ],
+    "caption": "The real gift was there all along.\n\nSend this to your mom or dad 🎄",
+    "hashtags": [
+      "#merrychristmas",
+      "#christmaswishes",
+      "#santa",
+      "#happynewyear",
+      "#2027",
+      "#sendthis",
+      "#christmas"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false,
+    "card_sub": "Send it now"
+  },
+  {
+    "id": "W-1213",
+    "date": "2026-12-13",
+    "slot": 6,
+    "format": "Santa Wish",
+    "category": "wish",
+    "title": "To Everyone Single This Christmas",
+    "hook": "To everyone spending Christmas single…",
+    "question": "Tag your single friend",
+    "look": "anime screencap, cinematic lighting, warm cozy christmas atmosphere, bokeh lights, highly detailed",
+    "voice": "am_santa",
+    "music": "joyful_payoff",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, sitting alone on a park bench in the snow, holding a box of french fries, comedic",
+        "narration": "To everyone spending Christmas single this year."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, eating a french fry triumphantly, pointing at viewer, comedic, snow",
+        "narration": "No one steals your fries. No one forgets your gift. Honestly? That's a win."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, winking, giving a thumbs up, christmas lights bokeh",
+        "narration": "Merry Christmas. And may 2027 bring you someone worth sharing your fries with."
+      }
+    ],
+    "caption": "Santa says it's a win.\n\nTag your single friend 🎄",
+    "hashtags": [
+      "#merrychristmas",
+      "#christmaswishes",
+      "#santa",
+      "#happynewyear",
+      "#2027",
+      "#sendthis",
+      "#christmas"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false,
+    "card_sub": "Tag them below"
+  },
+  {
+    "id": "W-1214",
+    "date": "2026-12-14",
+    "slot": 6,
+    "format": "Santa Wish",
+    "category": "wish",
+    "title": "This Is Your Sign",
+    "hook": "This is the sign you were waiting for.",
+    "question": "Type Amen if you receive it",
+    "look": "anime screencap, cinematic lighting, warm cozy christmas atmosphere, bokeh lights, highly detailed",
+    "voice": "am_santa",
+    "music": "joyful_payoff",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, looking directly at viewer, serious kind face, glowing snowflakes around him, close-up",
+        "narration": "This is the sign you were waiting for."
+      },
+      {
+        "type": "V",
+        "prompt": "golden light breaking through dark clouds over a snowy town at dawn, christmas star in the sky, no humans",
+        "narration": "Whatever you've been praying for all year, 2027 is the year it's answered."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, smiling, hands together, warm candle light, christmas tree",
+        "narration": "Merry Christmas, and a blessed new year. Type Amen if you receive it."
+      }
+    ],
+    "caption": "Receive it.\n\nType Amen if you receive it 🎄",
+    "hashtags": [
+      "#merrychristmas",
+      "#christmaswishes",
+      "#santa",
+      "#happynewyear",
+      "#2027",
+      "#sendthis",
+      "#christmas"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false,
+    "card_sub": "Comment below"
   }
 ]

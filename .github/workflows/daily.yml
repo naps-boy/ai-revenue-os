@@ -11,6 +11,7 @@ on:
     inputs:
       date: { description: "Content date (YYYY-MM-DD). Empty = tomorrow (UTC).", required: false }
       reuse_art: { description: "true = reuse the last Kaggle art (re-render only)", required: false, default: "false" }
+      slots: { description: "Only build these slots, e.g. 6 or 2,3 (empty = all)", required: false }
 permissions:
   contents: write
 concurrency:  # one Kaggle day-job at a time: a second build waits instead of overwriting the first's art
@@ -42,6 +43,9 @@ jobs:
           echo "DATE=$D" >> $GITHUB_ENV
           if [ "${{ github.event_name }}" = "schedule" ] && gh release view "videos-$D" >/dev/null 2>&1; then echo "videos-$D already made - nothing to do"; echo "SKIP=1" >> $GITHUB_ENV; fi
           python pipeline/make_jobs.py "$D" > jobs.json
+          SL="${{ github.event.inputs.slots }}"
+          if [ -n "$SL" ]; then python -c "import json,sys;w={int(x) for x in sys.argv[1].split(',')};json.dump([v for v in json.load(open('jobs.json')) if v['slot'] in w],open('jobs.json','w'),ensure_ascii=False)" "$SL"; fi
+          python -c "import json;print([v['id'] for v in json.load(open('jobs.json'))])"
           python pipeline/dayart.py prepare jobs.json kday
       - name: Draw scene art on Kaggle (GPU) and download it
         if: env.SKIP != '1'
@@ -76,6 +80,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.VIDEOS_REPO_TOKEN }}
         run: |
-          python -c "import json,glob;json.dump([json.load(open(f)) for f in sorted(glob.glob('dist/*.json'))],open('notes.json','w'),ensure_ascii=False)"
+          # mirror the WHOLE day (not just this run's videos), so a partial re-build never drops videos from the page
+          mkdir -p mirror && GH_TOKEN=${{ github.token }} gh release download "videos-$DATE" -R ${{ github.repository }} -p "*.mp4" -p "*.json" -D mirror --clobber
+          python -c "import json,glob;json.dump([json.load(open(f)) for f in sorted(glob.glob('mirror/*.json')) if not f.endswith('.posted.json')],open('notes.json','w'),ensure_ascii=False)"
           gh release delete "videos-$DATE" -R naps-boy/hollyhop-videos -y || true
-          gh release create "videos-$DATE" dist/*.mp4 -R naps-boy/hollyhop-videos --title "$(date -d $DATE '+%a %-d %b')" --notes-file notes.json
+          gh release create "videos-$DATE" mirror/*.mp4 -R naps-boy/hollyhop-videos --title "$(date -d $DATE '+%a %-d %b')" --notes-file notes.json

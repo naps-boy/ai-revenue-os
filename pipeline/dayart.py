@@ -250,7 +250,7 @@ def spec_for(v, imgdir):
     shots[-1].setdefault("sfx", [])
     m = re.match(r"Ep (\d+)", v["title"])
     if v.get("question"):
-        card = [[ln, 70, [255, 255, 255]] for ln in wrap(v["question"], 24)] + [["Comment below", 54, [255, 255, 255]]]
+        card = [[ln, 70, [255, 255, 255]] for ln in wrap(v["question"], 24)] + [[v.get("card_sub", "Comment below"), 54, [255, 255, 255]]]
     else:
         card = ([[f"Episode {int(m.group(1)) + 1}", 96, [255, 214, 64]], ["tomorrow", 80, [255, 255, 255]]] if m and "FINALE" not in v["title"] else []) \
             + END.get(v.get("cta"), END["free"])

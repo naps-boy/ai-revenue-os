@@ -1,4 +1,6 @@
-# 6th short: posts the day's celebration video at midnight Cameroon time (23:00 UTC) to Instagram + Facebook.
+# 6th daily video (slot 6): the short shareable Santa wish, posted ~23:00 UTC (midnight Cameroon time).
+# The wish is built with the day's other videos (daily.yml) into release videos-<date>.
+# (Name kept from the old midnight carol job so its run history stays in one place.)
 name: post-celebrate
 on:
   schedule:
@@ -15,6 +17,9 @@ jobs:
     timeout-minutes: 30
     env:
       GH_TOKEN: ${{ github.token }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
       META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
       META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
@@ -22,14 +27,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: pip install -q requests
+      - run: pip install -q requests google-api-python-client google-auth
       - name: Post
         run: |
           D="${{ github.event.inputs.date }}"; [ -z "$D" ] && { D=$(date -u +%F); [ "$(date -u +%H)" -lt 6 ] && D=$(date -u -d yesterday +%F); }
-          ID="C-$(date -d $D +%m%d)"; TAG="celebrate-$D"
+          ID=$(python pipeline/make_jobs.py "$D" --slot 6 --id-only); TAG="videos-$D"
+          [ -z "$ID" ] && { echo "no slot-6 video planned for $D - skipping"; exit 0; }
+          mkdir -p dist && gh release download "$TAG" -p "$ID.*" -D dist || { echo "no release $TAG yet - skipping"; exit 0; }
+          [ -f "dist/$ID.mp4" ] || { echo "$ID not built yet - skipping"; exit 0; }
+          if gh release view "$TAG" --json assets --jq ".assets[].name" | grep -qx "$ID.posted"; then echo "$ID already posted - skip"; exit 0; fi
           ONLY="${{ github.event.inputs.only }}"; [ -z "$ONLY" ] && ONLY="instagram,facebook"
-          mkdir -p dist && gh release download "$TAG" -p "$ID.*" -D dist || { echo "no celebration video for $D - skipping"; exit 0; }
-          if [ -f "dist/$ID.posted" ]; then echo "$ID already posted - skip"; exit 0; fi
           python pipeline/posting/post.py "dist/$ID.json" --only "$ONLY"
           cat "dist/$ID.posted.json"
           if grep -q ERROR "dist/$ID.posted.json"; then echo "::error::posting failed"; exit 1; fi

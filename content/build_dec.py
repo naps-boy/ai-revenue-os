@@ -23,6 +23,7 @@ LOOK = {
     "whatif": "anime screencap, cinematic lighting, epic scale, dramatic sky, volumetric lighting, highly detailed",
     "flex": "anime screencap, cinematic lighting, vibrant colors, christmas, highly detailed",
     "horror": "anime screencap, horror (theme), dark, eerie atmosphere, fog, cold moonlight, desaturated, cinematic lighting, highly detailed",
+    "wish": "anime screencap, cinematic lighting, warm cozy christmas atmosphere, bokeh lights, highly detailed",
 }
 CAT = {  # format label, narrator voice (Kokoro), music, hashtags
     "bible": ("Biblical", "am_fenrir", "tension_build",
@@ -35,12 +36,15 @@ CAT = {  # format label, narrator voice (Kokoro), music, hashtags
              ["#christmas", "#wouldyou", "#moraldilemma", "#storytime", "#animation", "#shortdrama"]),
     "horror": ("Horror", "am_fenrir", "mystery_musicbox",
                ["#christmas", "#christmashorror", "#scarystories", "#creepy", "#horrortok", "#animation", "#fiction"]),
+    "wish": ("Santa Wish", "am_santa", "joyful_payoff",
+             ["#merrychristmas", "#christmaswishes", "#santa", "#happynewyear", "#2027", "#sendthis", "#christmas"]),
 }
-SLOT = {"bible": 1, "emotional": 2, "whatif": 3, "flex": 4, "horror": 5}
+SLOT = {"bible": 1, "emotional": 2, "whatif": 3, "flex": 4, "horror": 5, "wish": 6}
 TAIL = "\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's."
 
 # Recurring character looks (keep the same wording every shot so the art stays consistent)
 MARY = "1girl, young woman, long dark brown hair, simple pale blue head covering, plain beige robe, gentle face"
+SANTA = "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer"
 GABRIEL = "1boy, angel, huge white feathered wings, glowing halo, flowing white robes, radiant light, light rays"
 
 
@@ -55,6 +59,14 @@ def video(vid, date, cat, title, hook, question, shots, caption, hl=(), extra_ta
         "hashtags": tags + list(extra_tags),
         "cta": "none", "ai_label": True, "made_for_kids": False,
     }
+
+
+def wish(vid, date, title, hook, lines, card, caption, sub="Send it now"):
+    """6th daily video: short shareable Santa wish. lines = [(prompt, narration), ...] (3 shots)."""
+    v = video(vid, date, "wish", title, hook, card, [S(p, n) for p, n in lines], caption)
+    v["card_sub"] = sub
+    v["caption"] = f"{caption}\n\n{card} 🎄"
+    return v
 
 
 def S(prompt, narration, **fx):
@@ -292,12 +304,75 @@ V.append(video("B-W2-09", D, "horror", "The Tree in the Attic",
     "Some decorations come with the house. A fictional Christmas horror story."))
 
 
+# ============================ SANTA WISHES (slot 6, ~23:00 UTC) ============================
+W = [
+    ("2026-12-08", "To Everyone Who Survived 2026", "Santa has a message for you…",
+     [(f"{SANTA}, sitting in a big armchair by a crackling fireplace, leaning toward viewer, upper body",
+       "Hey. Yes, you. Santa's got a message just for you."),
+      (f"{SANTA}, holding out a small glowing gift box toward viewer, warm golden light, close-up",
+       "Merry Christmas. You survived every hard day of 2026. Even the ones nobody knew about."),
+      (f"{SANTA}, raising a mug of hot cocoa in a toast, snow falling outside a window, christmas tree, smiling",
+       "So here's my wish. A happy new year, and every one of your dreams coming true in 2027.")],
+     "Send this to someone who needs it", "Santa's wish for you this Christmas."),
+    ("2026-12-09", "Merry Christmas… Early", "Why is Santa wishing you Merry Christmas this early?",
+     [(f"{SANTA}, peeking mischievously from behind a door, playful grin, christmas lights",
+       "Psst. I'm wishing you Merry Christmas early this year."),
+      (f"{SANTA}, winking and pointing at viewer, cheeky smile, christmas tree background",
+       "Not because I'm organized. Because you're exactly the kind of person who deserves to send me a present."),
+      (f"{SANTA}, holding open an empty gift sack toward viewer, hopeful grin, comedic, snowy workshop",
+       "Merry Christmas! My address is the North Pole. No pressure.")],
+     "Tag the friend who owes you a gift", "Santa is shooting his shot this year.", "Tag them below"),
+    ("2026-12-10", "For Everyone Far From Home", "If you're far from home this Christmas…",
+     [(f"{SANTA}, standing on a snowy hill at night looking up at a full moon, seen from the side, stars",
+       "If you're far from home this Christmas, this one is for you."),
+      ("full moon over a snowy village at night, warm windows glowing below, christmas lights, no humans",
+       "Somewhere, someone is looking at this same moon tonight, and missing you."),
+      (f"{SANTA}, gentle smile, hand on heart, warm candle light, close-up",
+       "Merry Christmas. Call them tonight. Distance is only miles.")],
+     "Send this to someone far away", "Distance is only miles."),
+    ("2026-12-11", "Santa's List Update", "Santa checked his list. About you…",
+     [(f"{SANTA}, holding up an extremely long paper scroll that rolls across the floor, reading it with glasses, workshop",
+       "I checked my list twice this year. And I found your name."),
+      (f"{SANTA}, peering over his glasses at viewer, eyebrow raised, comedic",
+       "You're not on the naughty list. But you're not on the nice list either."),
+      (f"{SANTA}, laughing heartily, holding his belly, christmas tree, comedic",
+       "You're on the we'll-talk-about-it list. Merry Christmas anyway!")],
+     "Tag someone on the we'll-talk list", "Santa has notes.", "Tag them below"),
+    ("2026-12-12", "Before You Open Any Gift", "Before you open any gift this year…",
+     [(f"{SANTA}, holding a wrapped gift but pausing, thoughtful expression, fireplace glow",
+       "Before you open any gift this year, wait."),
+      ("1girl, mother, middle-aged woman, warm smile, setting food on a family christmas table, kitchen, warm light",
+       "Thank the person who gave you life. The one who still asks if you've eaten."),
+      (f"{SANTA}, warm smile, both hands open toward viewer, soft golden light",
+       "Merry Christmas to every mom and dad out there. You are the gift.")],
+     "Send this to your mom or dad", "The real gift was there all along."),
+    ("2026-12-13", "To Everyone Single This Christmas", "To everyone spending Christmas single…",
+     [(f"{SANTA}, sitting alone on a park bench in the snow, holding a box of french fries, comedic",
+       "To everyone spending Christmas single this year."),
+      (f"{SANTA}, eating a french fry triumphantly, pointing at viewer, comedic, snow",
+       "No one steals your fries. No one forgets your gift. Honestly? That's a win."),
+      (f"{SANTA}, winking, giving a thumbs up, christmas lights bokeh",
+       "Merry Christmas. And may 2027 bring you someone worth sharing your fries with.")],
+     "Tag your single friend", "Santa says it's a win.", "Tag them below"),
+    ("2026-12-14", "This Is Your Sign", "This is the sign you were waiting for.",
+     [(f"{SANTA}, looking directly at viewer, serious kind face, glowing snowflakes around him, close-up",
+       "This is the sign you were waiting for."),
+      ("golden light breaking through dark clouds over a snowy town at dawn, christmas star in the sky, no humans",
+       "Whatever you've been praying for all year, 2027 is the year it's answered."),
+      (f"{SANTA}, smiling, hands together, warm candle light, christmas tree",
+       "Merry Christmas, and a blessed new year. Type Amen if you receive it.")],
+     "Type Amen if you receive it", "Receive it.", "Comment below"),
+]
+for i, (d, title, hook, lines, card, cap, *sub) in enumerate(W, 1):
+    V.append(wish(f"W-{d[5:7]}{d[8:]}", d, title, hook, lines, card, cap, **({"sub": sub[0]} if sub else {})))
+
+
 if __name__ == "__main__":
     ids = [v["id"] for v in V]
     assert len(ids) == len(set(ids)), "duplicate id"
     for v in V:
         assert len(v["hook"]) <= 60, (v["id"], "hook too long")
-        assert 5 <= len(v["shots"]) <= 10, (v["id"], "shot count")
+        assert (3 if v["category"] == "wish" else 5) <= len(v["shots"]) <= 10, (v["id"], "shot count")
     out = os.path.join(HERE, "dec_w2.json")
     json.dump(V, open(out, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=2)
     print("wrote", out, len(V), "videos")
