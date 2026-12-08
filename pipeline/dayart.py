@@ -16,8 +16,9 @@ from diffusers import StableDiffusionXLPipeline, AutoencoderKL, EulerAncestralDi
 OUT = "/kaggle/working/day"; os.makedirs(OUT, exist_ok=True)
 QUAL = "masterpiece, high score, great score, absurdres"
 vae = AutoencoderKL.from_pretrained("madebyollin/sdxl-vae-fp16-fix", torch_dtype=torch.float16)
-pipe = StableDiffusionXLPipeline.from_pretrained("cagliostrolab/animagine-xl-4.0", vae=vae, torch_dtype=torch.float16).to("cuda:0")
-pipe.scheduler = EulerAncestralDiscreteScheduler.from_config(pipe.scheduler.config)
+if JOBS:  # a 3D-only build (Santa wish) skips the anime model
+    pipe = StableDiffusionXLPipeline.from_pretrained("cagliostrolab/animagine-xl-4.0", vae=vae, torch_dtype=torch.float16).to("cuda:0")
+    pipe.scheduler = EulerAncestralDiscreteScheduler.from_config(pipe.scheduler.config)
 t0 = time.time()
 for name, prompt, seed, neg in JOBS:
     g = torch.Generator("cuda").manual_seed(seed)
@@ -30,7 +31,7 @@ print("art done", round((time.time() - t0) / 60, 1), "min", flush=True)
 try:
     from PIL import Image
     from diffusers import StableDiffusionXLImg2ImgPipeline
-    i2i = StableDiffusionXLImg2ImgPipeline(**pipe.components)
+    i2i = StableDiffusionXLImg2ImgPipeline(**pipe.components) if FLIP else None
     for name, prompt, seed, neg, moves in FLIP:
         if time.time() - t0 > FLIP_BUDGET_S:
             print("flipbook time budget reached; remaining shots keep one frame", flush=True); break
@@ -46,9 +47,47 @@ try:
 except Exception as e:
     print("FLIPBOOK FAILED", repr(e)[:300], flush=True)
 
-# ---------- motion: animate the key shots with LTX-Video image-to-video ----------
+# ---------- 3D stage (Santa midnight wishes): a 3D-capable SDXL model, more steps, more motion frames ----------
 import gc
-del pipe, vae; gc.collect(); torch.cuda.empty_cache()
+if JOBS3D:
+    try:
+        del pipe, i2i
+    except NameError:
+        pass
+    gc.collect(); torch.cuda.empty_cache()
+    try:
+        from PIL import Image
+        from diffusers import StableDiffusionXLImg2ImgPipeline, DPMSolverMultistepScheduler
+        p3 = None
+        for repo in ("RunDiffusion/Juggernaut-XL-v9", "stabilityai/stable-diffusion-xl-base-1.0"):
+            try:
+                p3 = StableDiffusionXLPipeline.from_pretrained(repo, vae=vae, torch_dtype=torch.float16).to("cuda:0")
+                print("3D model:", repo, flush=True); break
+            except Exception as e:
+                print("3D model failed", repo, repr(e)[:200], flush=True)
+        p3.scheduler = DPMSolverMultistepScheduler.from_config(p3.scheduler.config, use_karras_sigmas=True)
+        for name, prompt, seed, neg in JOBS3D:
+            g = torch.Generator("cuda").manual_seed(seed)
+            img = p3(prompt, negative_prompt=neg, width=768, height=1344, num_inference_steps=40,
+                     guidance_scale=5.5, generator=g).images[0]
+            img.save(f"{OUT}/{name}.png"); print("saved 3D", name, round(time.time() - t0), "s", flush=True)
+        i3 = StableDiffusionXLImg2ImgPipeline(**p3.components)
+        for name, prompt, seed, neg, moves in FLIP3D:
+            base = Image.open(f"{OUT}/{name}.png").convert("RGB")
+            for k, mv in enumerate(moves, 1):  # small steps from the keyframe = smooth, believable motion
+                g = torch.Generator("cuda").manual_seed(seed + 100 * k)
+                fr = i3(f"{prompt}, {mv}" if mv else prompt, image=base, strength=0.3, negative_prompt=neg,
+                        num_inference_steps=40, guidance_scale=5.5, generator=g).images[0]
+                fr.save(f"{OUT}/{name}_f{k}.png")
+            print("3D flipbook", name, len(moves), "frames", round(time.time() - t0), "s", flush=True)
+        del p3, i3
+    except Exception as e:
+        print("3D STAGE FAILED", repr(e)[:300], flush=True)
+
+# ---------- motion: animate the key shots with LTX-Video image-to-video ----------
+for _n in ("pipe", "vae", "i2i"):
+    globals().pop(_n, None)
+gc.collect(); torch.cuda.empty_cache()
 try:
     if not MOTION:
         raise RuntimeError("motion stage off")
@@ -117,7 +156,10 @@ def plan(videos):
             for r in range(reps):
                 look = v.get("look", COZY_LOOK)
                 neg = s.get("neg") or v.get("neg") or (COZY_NEG if "look" not in v else BASE_NEG)
-                out.append((f"{v['id']}_{si}_{r}", clean(s["prompt"]) + ", " + look, 2000 + si * 10 + r, v["id"], si, r, neg))
+                pr = clean(s["prompt"])
+                if v.get("model") == "3d":  # anime booru tags confuse the 3D model
+                    pr = re.sub(r"\b(1girl|1boy|2girls|2boys|1other|solo|no humans|looking at viewer)\b,?\s*", "", pr)
+                out.append((f"{v['id']}_{si}_{r}", pr + ", " + look, 2000 + si * 10 + r, v["id"], si, r, neg))
     return out
 
 
@@ -157,11 +199,16 @@ def flip_plan(vids, pl):
 def prepare(jobs, kdir):
     vids = json.load(open(jobs)); os.makedirs(kdir, exist_ok=True)
     pl = plan(vids)
-    jl = [(n, p, sd, neg) for n, p, sd, _v, _s, _r, neg in pl]
+    is3d = {v["id"] for v in vids if v.get("model") == "3d"}
+    jl = [(n, p, sd, neg) for n, p, sd, v, _s, _r, neg in pl if v not in is3d]
+    j3 = [(n, p, sd, neg) for n, p, sd, v, _s, _r, neg in pl if v in is3d]
     mo = [(n, p) for n, p in motion_plan(vids, pl)]
-    fl = flip_plan(vids, pl)
+    fl_all = flip_plan(vids, pl)
+    fl = [f for f in fl_all if f[0].rsplit("_", 2)[0] not in is3d]
+    f3 = [f for f in fl_all if f[0].rsplit("_", 2)[0] in is3d]
     open(os.path.join(kdir, "gen_day.py"), "w").write("JOBS = " + json.dumps(jl, ensure_ascii=False) + "\nMOTION = " +
         json.dumps(mo, ensure_ascii=False) + "\nFLIP = " + json.dumps(fl, ensure_ascii=False) +
+        "\nJOBS3D = " + json.dumps(j3, ensure_ascii=False) + "\nFLIP3D = " + json.dumps(f3, ensure_ascii=False) +
         f"\nBUDGET_S = {MOTION_BUDGET_MIN * 60}\nFLIP_BUDGET_S = {FLIP_BUDGET_MIN * 60}\n" + GPU_TEMPLATE)
     print(sum(len(f[4]) for f in fl), "flipbook frames")
     print(len(mo), "shots to animate")
@@ -169,7 +216,7 @@ def prepare(jobs, kdir):
                "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
                "machine_shape": "NvidiaTeslaT4", "dataset_sources": [], "competition_sources": [], "kernel_sources": []},
               open(os.path.join(kdir, "kernel-metadata.json"), "w"))
-    print(len(jl), "images for", len(vids), "videos")
+    print(len(jl), "anime +", len(j3), "3D images for", len(vids), "videos")
 
 
 HL = {"key", "keys", "brass", "gone", "thief", "stole", "ruined", "danger", "stopped", "watching", "who", "secret",

@@ -2856,7 +2856,7 @@
     "title": "To Everyone Who Survived 2026",
     "hook": "Santa has a message for you…",
     "question": "Send this to someone who needs it",
-    "look": "anime screencap, cinematic lighting, warm cozy christmas atmosphere, bokeh lights, highly detailed",
+    "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
     "voice": "am_santa",
     "music": "joyful_payoff",
     "hl": [],
@@ -2890,7 +2890,15 @@
     "cta": "none",
     "ai_label": true,
     "made_for_kids": false,
-    "card_sub": "Send it now"
+    "card_sub": "Send it now",
+    "model": "3d",
+    "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw",
+    "moves": [
+      "eyes blinking softly",
+      "slight smile, head tilting a little",
+      "hand moving gently",
+      "warm light flickering"
+    ]
   },
   {
     "id": "W-1209",
@@ -2901,7 +2909,7 @@
     "title": "Merry Christmas… Early",
     "hook": "Why is Santa wishing you Merry Christmas this early?",
     "question": "Tag the friend who owes you a gift",
-    "look": "anime screencap, cinematic lighting, warm cozy christmas atmosphere, bokeh lights, highly detailed",
+    "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
     "voice": "am_santa",
     "music": "joyful_payoff",
     "hl": [],
@@ -2935,7 +2943,15 @@
     "cta": "none",
     "ai_label": true,
     "made_for_kids": false,
-    "card_sub": "Tag them below"
+    "card_sub": "Tag them below",
+    "model": "3d",
+    "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw",
+    "moves": [
+      "eyes blinking softly",
+      "slight smile, head tilting a little",
+      "hand moving gently",
+      "warm light flickering"
+    ]
   },
   {
     "id": "W-1210",
@@ -2946,7 +2962,7 @@
     "title": "For Everyone Far From Home",
     "hook": "If you're far from home this Christmas…",
     "question": "Send this to someone far away",
-    "look": "anime screencap, cinematic lighting, warm cozy christmas atmosphere, bokeh lights, highly detailed",
+    "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
     "voice": "am_santa",
     "music": "joyful_payoff",
     "hl": [],
@@ -2980,7 +2996,15 @@
     "cta": "none",
     "ai_label": true,
     "made_for_kids": false,
-    "card_sub": "Send it now"
+    "card_sub": "Send it now",
+    "model": "3d",
+    "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw",
+    "moves": [
+      "eyes blinking softly",
+      "slight smile, head tilting a little",
+      "hand moving gently",
+      "warm light flickering"
+    ]
   },
   {
     "id": "W-1211",
@@ -2991,7 +3015,7 @@
     "title": "Santa's List Update",
     "hook": "Santa checked his list. About you…",
     "question": "Tag someone on the we'll-talk list",
-    "look": "anime screencap, cinematic lighting, warm cozy christmas atmosphere, bokeh lights, highly detailed",
+    "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
     "voice": "am_santa",
     "music": "joyful_payoff",
     "hl": [],
@@ -3025,7 +3049,15 @@
     "cta": "none",
     "ai_label": true,
     "made_for_kids": false,
-    "card_sub": "Tag them below"
+    "card_sub": "Tag them below",
+    "model": "3d",
+    "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw",
+    "moves": [
+      "eyes blinking softly",
+      "slight smile, head tilting a little",
+      "hand moving gently",
+      "warm light flickering"
+    ]
   },
   {
     "id": "W-1212",
@@ -3036,7 +3068,7 @@
     "title": "Before You Open Any Gift",
     "hook": "Before you open any gift this year…",
     "question": "Send this to your mom or dad",
-    "look": "anime screencap, cinematic lighting, warm cozy christmas atmosphere, bokeh lights, highly detailed",
+    "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
     "voice": "am_santa",
     "music": "joyful_payoff",
     "hl": [],
@@ -3070,7 +3102,15 @@
     "cta": "none",
     "ai_label": true,
     "made_for_kids": false,
-    "card_sub": "Send it now"
+    "card_sub": "Send it now",
+    "model": "3d",
+    "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw",
+    "moves": [
+      "eyes blinking softly",
+      "slight smile, head tilting a little",
+      "hand moving gently",
+      "warm light flickering"
+    ]
   },
   {
     "id": "W-1213",
@@ -3081,7 +3121,7 @@
     "title": "To Everyone Single This Christmas",
     "hook": "To everyone spending Christmas single…",
     "question": "Tag your single friend",
-    "look": "anime screencap, cinematic lighting, warm cozy christmas atmosphere, bokeh lights, highly detailed",
+    "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
     "voice": "am_santa",
     "music": "joyful_payoff",
     "hl": [],
@@ -3115,7 +3155,15 @@
     "cta": "none",
     "ai_label": true,
     "made_for_kids": false,
-    "card_sub": "Tag them below"
+    "card_sub": "Tag them below",
+    "model": "3d",
+    "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw",
+    "moves": [
+      "eyes blinking softly",
+      "slight smile, head tilting a little",
+      "hand moving gently",
+      "warm light flickering"
+    ]
   },
   {
     "id": "W-1214",
@@ -3126,7 +3174,7 @@
     "title": "This Is Your Sign",
     "hook": "This is the sign you were waiting for.",
     "question": "Type Amen if you receive it",
-    "look": "anime screencap, cinematic lighting, warm cozy christmas atmosphere, bokeh lights, highly detailed",
+    "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
     "voice": "am_santa",
     "music": "joyful_payoff",
     "hl": [],
@@ -3160,6 +3208,14 @@
     "cta": "none",
     "ai_label": true,
     "made_for_kids": false,
-    "card_sub": "Comment below"
+    "card_sub": "Comment below",
+    "model": "3d",
+    "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw",
+    "moves": [
+      "eyes blinking softly",
+      "slight smile, head tilting a little",
+      "hand moving gently",
+      "warm light flickering"
+    ]
   }
 ]

@@ -23,7 +23,7 @@ LOOK = {
     "whatif": "anime screencap, cinematic lighting, epic scale, dramatic sky, volumetric lighting, highly detailed",
     "flex": "anime screencap, cinematic lighting, vibrant colors, christmas, highly detailed",
     "horror": "anime screencap, horror (theme), dark, eerie atmosphere, fog, cold moonlight, desaturated, cinematic lighting, highly detailed",
-    "wish": "anime screencap, cinematic lighting, warm cozy christmas atmosphere, bokeh lights, highly detailed",
+    "wish": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
 }
 CAT = {  # format label, narrator voice (Kokoro), music, hashtags
     "bible": ("Biblical", "am_fenrir", "tension_build",
@@ -65,6 +65,11 @@ def wish(vid, date, title, hook, lines, card, caption, sub="Send it now"):
     """6th daily video: short shareable Santa wish. lines = [(prompt, narration), ...] (3 shots)."""
     v = video(vid, date, "wish", title, hook, card, [S(p, n) for p, n in lines], caption)
     v["card_sub"] = sub
+    v["model"] = "3d"  # owner: Santa midnight wishes always in 3D, take the time to make them look great
+    v["neg"] = ("anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, "
+                "extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw")
+    v["moves"] = ["eyes blinking softly", "slight smile, head tilting a little", "hand moving gently",
+                  "warm light flickering"]
     v["caption"] = f"{caption}\n\n{card} 🎄"
     return v
 
