@@ -28,16 +28,44 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: pip install -q requests google-api-python-client google-auth
-      - name: Post
+      - name: Pick video and download it
         run: |
           D="${{ github.event.inputs.date }}"; [ -z "$D" ] && { D=$(date -u +%F); [ "$(date -u +%H)" -lt 6 ] && D=$(date -u -d yesterday +%F); }
           ID=$(python pipeline/make_jobs.py "$D" --slot 6 --id-only); TAG="videos-$D"
-          [ -z "$ID" ] && { echo "no slot-6 video planned for $D - skipping"; exit 0; }
-          mkdir -p dist && gh release download "$TAG" -p "$ID.*" -D dist || { echo "no release $TAG yet - skipping"; exit 0; }
-          [ -f "dist/$ID.mp4" ] || { echo "$ID not built yet - skipping"; exit 0; }
-          if gh release view "$TAG" --json assets --jq ".assets[].name" | grep -qx "$ID.posted"; then echo "$ID already posted - skip"; exit 0; fi
+          [ -z "$ID" ] && { echo "no slot-6 video planned for $D - skipping"; echo "SKIP=1" >> $GITHUB_ENV; exit 0; }
+          mkdir -p dist && gh release download "$TAG" -p "$ID.*" -D dist --clobber || { echo "no release $TAG yet - skipping"; echo "SKIP=1" >> $GITHUB_ENV; exit 0; }
+          [ -f "dist/$ID.mp4" ] || { echo "$ID not built yet - skipping"; echo "SKIP=1" >> $GITHUB_ENV; exit 0; }
           ONLY="${{ github.event.inputs.only }}"; [ -z "$ONLY" ] && ONLY="instagram,facebook"
-          python pipeline/posting/post.py "dist/$ID.json" --only "$ONLY"
+          TODO=$(python - "$ID" "$ONLY" <<'PY'
+          import json, os, sys
+          vid, only = sys.argv[1], sys.argv[2].split(",")
+          prev = json.load(open(f"dist/{vid}.posted")) if os.path.exists(f"dist/{vid}.posted") else {}
+          print(",".join(p for p in only if p not in prev or str(prev[p]).startswith("ERROR")))
+          PY
+          )
+          [ -z "$TODO" ] && { echo "$ID already posted on $ONLY - skip"; echo "SKIP=1" >> $GITHUB_ENV; exit 0; }
+          echo "ID=$ID" >> $GITHUB_ENV; echo "TAG=$TAG" >> $GITHUB_ENV; echo "TODO=$TODO" >> $GITHUB_ENV
+      - name: Make the file meet Instagram/Facebook Reels specs
+        if: env.SKIP != '1'
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          ffmpeg -v error -y -i "dist/$ID.mp4" -map 0:v:0 -map 0:a:0 -c:v libx264 -preset veryfast -profile:v high -level 4.0 \
+            -pix_fmt yuv420p -r 30 -g 60 -keyint_min 60 -sc_threshold 0 -b:v 5M -maxrate 6M -bufsize 12M \
+            -c:a aac -b:a 128k -ar 48000 -ac 2 -map_metadata -1 -movflags +faststart "dist/$ID.reel.mp4"
+          python -c "import json,sys;p='dist/$ID.json';m=json.load(open(p));m['file']='dist/$ID.reel.mp4';json.dump(m,open(p,'w'))"
+          ls -la dist
+      - name: Post to Instagram, Facebook
+        if: env.SKIP != '1'
+        run: |
+          python pipeline/posting/post.py "dist/$ID.json" --only "$TODO"
           cat "dist/$ID.posted.json"
-          if grep -q ERROR "dist/$ID.posted.json"; then echo "::error::posting failed"; exit 1; fi
-          cp "dist/$ID.posted.json" "$ID.posted" && gh release upload "$TAG" "$ID.posted" --clobber
+          python - "$ID" <<'PY'
+          import json, os, sys
+          vid = sys.argv[1]
+          prev = json.load(open(f"dist/{vid}.posted")) if os.path.exists(f"dist/{vid}.posted") else {}
+          new = json.load(open(f"dist/{vid}.posted.json"))
+          prev.update(new)
+          json.dump(prev, open(f"{vid}.posted", "w"), indent=2, default=str)
+          PY
+          gh release upload "$TAG" "$ID.posted" --clobber
+          if grep -q ERROR "$ID.posted"; then echo "::error::posting failed on a platform (see above)"; exit 1; fi
