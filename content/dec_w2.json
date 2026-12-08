@@ -904,6 +904,14 @@
         "sfx": [
           "glow@0.3"
         ]
+      },
+      {
+        "type": "V",
+        "prompt": "small carpenter's workshop in nazareth at sunset, a young boy helping a bearded carpenter plane wood, warm golden light, sawdust",
+        "narration": "Because one quiet carpenter chose faith over fear, the Saviour of the world grew up with a father who protected him, and taught him to build with his hands.",
+        "sfx": [
+          "glow@0.3"
+        ]
       }
     ],
     "caption": "The quiet hero of Christmas. Matthew 1:18–25.\n\nWhat would you have done in Joseph's place?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
@@ -1014,7 +1022,7 @@
       {
         "type": "V",
         "prompt": "crowd, people in a city square on christmas eve all looking at their phones in shock, giant screens on buildings, snow, night",
-        "narration": "This is a fictional what-if. Christmas Eve, midnight. Every phone on Earth buzzes at the same time."
+        "narration": "Christmas Eve, midnight. Every phone on Earth buzzes at the same time."
       },
       {
         "type": "V",
@@ -1059,7 +1067,7 @@
         ]
       }
     ],
-    "caption": "A fictional what-if. Your search history is safe. Probably.\n\nWould you survive this? Be honest.\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "caption": "Your search history is safe. Probably.\n\nWould you survive this? Be honest.\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
     "hashtags": [
       "#christmas",
       "#whatif",
@@ -1209,9 +1217,24 @@
         "sfx": [
           "sting@0.5"
         ]
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, little girl in pajamas holding an old polaroid photo in shaking hands, black wrapping paper on the floor, christmas tree lights, fear",
+        "narration": "Inside was a single photo. Lucy's family, asleep in their beds, taken from inside their rooms that night. On the back: Thanks for letting me in. Same time next year.",
+        "sfx": [
+          "sting@0.4"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "cozy living room at night, christmas tree, a tall shadow of a santa claus standing in a dark corner behind the tree, barely visible, no humans",
+        "narration": "That's when they understood. When the front door opened by itself, they didn't let the cold in. They let him in. And whatever he is, he never left.",
+        "light": 0.7,
+        "tint": "blue"
       }
     ],
-    "caption": "Count your Santas this year. A fictional Christmas horror story.\n\nWould you open the door?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "caption": "Count your Santas this year.\n\nWould you open the door?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
     "hashtags": [
       "#christmas",
       "#christmashorror",
@@ -1283,7 +1306,7 @@
       {
         "type": "V",
         "prompt": "1boy, young man, short dark beard, dark curly hair, brown tunic and simple cloak, carpenter, strong hands and 1girl, young woman, long dark brown hair, simple pale blue head covering, plain beige robe, gentle face, arriving at the gate of bethlehem at night, tired, looking at the crowded town, a bright star above",
-        "narration": "A powerful emperor thought he was just counting people. He had no idea he was moving a prophecy into place.",
+        "narration": "A powerful emperor thought he was just counting people. He had no idea he was moving a prophecy into place. Because of that census, Jesus was born exactly where Micah said he would be: Bethlehem.",
         "warm": true,
         "sfx": [
           "glow@0.3"
@@ -1394,7 +1417,7 @@
       {
         "type": "V",
         "prompt": "1boy, santa claus standing at a press conference podium with microphones, camera flashes, serious tired face, north pole office",
-        "narration": "This is a fictional what-if. December 1st. Santa holds a press conference. After all these centuries, he's done."
+        "narration": "December 1st. Santa walks up to a podium in front of the whole world. After all these centuries, he quits."
       },
       {
         "type": "V",
@@ -1437,7 +1460,7 @@
         ]
       }
     ],
-    "caption": "A fictional what-if. Santa's still on the job. For now.\n\nWould you notice if Santa quit?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "caption": "Santa's still on the job. For now.\n\nWould you notice if Santa quit?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
     "hashtags": [
       "#christmas",
       "#whatif",
@@ -1498,8 +1521,16 @@
       {
         "type": "V",
         "prompt": "1boy, santa claus number two winking at viewer, a reindeer nuzzling him, northern lights, warm",
-        "narration": "Clue three. Only one of them the reindeer actually like. Pause the video. Decide.",
+        "narration": "Clue three. Only one of them the reindeer actually like. Pause and decide. Ready?",
         "warm": true
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus number two laughing with a reindeer nuzzling him, the skinny santa and the sneaker santa sneaking away in the background, northern lights, comedic",
+        "narration": "The real Santa is number two. Number one forgot the price tag on his boots. Number three needed a map app to find his own house. And reindeer never lie.",
+        "sfx": [
+          "bell@0.3"
+        ]
       }
     ],
     "caption": "Comment your answer before you check the others.\n\nWhich Santa was fake? Answer below.\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
@@ -1580,9 +1611,26 @@
         "sfx": [
           "sting@0.6"
         ]
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, teenage girl, dark ponytail, opening her bedroom closet on christmas morning with police officers behind her, a hidden crawl space behind the coats revealed, an old blanket and food wrappers inside",
+        "narration": "On Christmas morning, the police came back and checked her closet again. Behind the coats was a hidden crawl space. Someone had been living inside it for weeks.",
+        "sfx": [
+          "gasp@0.3"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, teenage girl, dark ponytail, holding her grandmother's rosary found on the closet floor, crying and smiling, morning light, close-up",
+        "narration": "The man was gone. On the floor lay her grandma's rosary. That's when Nina understood. The figure in her window was never a stranger. Grandma had been standing guard in her room, keeping her out until help came.",
+        "warm": true,
+        "sfx": [
+          "glow@0.3"
+        ]
       }
     ],
-    "caption": "Grandma always knew. A fictional Christmas horror story.\n\nWould you open the second gift?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "caption": "Grandma always knew.\n\nWould you open the second gift?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
     "hashtags": [
       "#christmas",
       "#christmashorror",
@@ -1773,7 +1821,7 @@
       {
         "type": "V",
         "prompt": "crowd, new year's eve countdown in a giant city square, fireworks, massive digital clock, night",
-        "narration": "This is a fictional what-if. New Year's Eve. The countdown hits zero. And every screen on Earth shows the same message."
+        "narration": "New Year's Eve. The countdown hits zero. And every screen on Earth shows the same message."
       },
       {
         "type": "V",
@@ -1818,7 +1866,7 @@
         ]
       }
     ],
-    "caption": "A fictional what-if. Not a prediction. Just a question.\n\nWhat would you do first?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "caption": "Not a prediction. Just a question.\n\nWhat would you do first?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
     "hashtags": [
       "#christmas",
       "#whatif",
@@ -1961,14 +2009,29 @@
       {
         "type": "V",
         "prompt": "snowy children's bedroom at morning, a small puddle of melted snow on the floor next to the bed, two coal pieces and a red scarf on the pillow, no humans",
-        "narration": "That night, the house was quiet. In the morning, there was a puddle beside Mia's bed. And on her pillow, a red scarf.",
+        "narration": "That night, the house was quiet. In the morning, Mia's bed was empty. A puddle of melted snow beside it. And on her pillow, the red scarf.",
         "light": 0.75,
         "sfx": [
           "sting@0.6"
         ]
+      },
+      {
+        "type": "V",
+        "prompt": "snowy backyard at the far end near the woods at dawn, a new small snowman wearing pink mittens and a red scarf, its face turned toward the house, no humans",
+        "narration": "At the far end of the yard stood a new snowman. A small one. Wearing Mia's pink mittens.",
+        "tint": "blue",
+        "sfx": [
+          "sting@0.5"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, father kneeling in the snow in front of the small snowman, devastated, his wife crying behind him, grey morning",
+        "narration": "That's when Dad understood. The snowman was never coming for the house. It was coming for Mia. And when he destroyed it, it simply took her place.",
+        "light": 0.8
       }
     ],
-    "caption": "Never build one facing the house. A fictional Christmas horror story.\n\nWould you knock it down?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "caption": "Never build one facing the house.\n\nWould you knock it down?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
     "hashtags": [
       "#christmas",
       "#christmashorror",
@@ -2154,7 +2217,7 @@
       {
         "type": "V",
         "prompt": "crowd, quiet snowy city at dawn on christmas morning, families opening presents in lit windows, peaceful, wide shot",
-        "narration": "This is a fictional what-if. Christmas morning. Wrapping paper everywhere. Coffee. Carols on the radio."
+        "narration": "Christmas morning. Wrapping paper everywhere. Coffee. Carols on the radio. Then the sky opens."
       },
       {
         "type": "V",
@@ -2194,14 +2257,14 @@
       {
         "type": "V",
         "prompt": "snowy city street back to normal on christmas morning, quiet, one person helping a stranger, warm light, wide shot",
-        "narration": "This is just a what-if. But it's worth asking: if today was the day, would you be ready?",
+        "narration": "Then the light fades. It is an ordinary Christmas morning again. But nobody on that street will ever forget the question it left behind. If today was the day, would you be ready?",
         "warm": true,
         "sfx": [
           "glow@0.3"
         ]
       }
     ],
-    "caption": "A fictional what-if, not a prediction. A question worth sitting with.\n\nWhat would you want to be doing that morning?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "caption": "Not a prediction. A question worth sitting with.\n\nWhat would you want to be doing that morning?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
     "hashtags": [
       "#christmas",
       "#whatif",
@@ -2348,9 +2411,15 @@
         "sfx": [
           "sting@0.6"
         ]
+      },
+      {
+        "type": "V",
+        "prompt": "crowd, villagers in old-fashioned clothes standing in glowing windows of the snowy village, among them a young couple in modern coats, smiling blankly, night",
+        "narration": "Ben and Ava never made it to their car. Their names are in the guestbook now. And next Christmas Eve, they'll be smiling from a window, waiting for whoever gets lost next.",
+        "light": 0.8
       }
     ],
-    "caption": "Check your map twice this Christmas. A fictional horror story.\n\nWould you stay the night in that village?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "caption": "Check your map twice this Christmas.\n\nWould you stay the night in that village?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
     "hashtags": [
       "#christmas",
       "#christmashorror",
@@ -2424,7 +2493,7 @@
       {
         "type": "V",
         "prompt": "3boys, magi, wise men on camels secretly taking a different desert road at dawn, looking back, the star fading",
-        "narration": "So they went home another way. Herod had never wanted to worship. He wanted the child dead.",
+        "narration": "So they went home another way. Herod had never wanted to worship. He wanted the child dead. But because a few strangers from the East listened to a dream, the child was safe. God protected his Son through people who simply obeyed.",
         "sfx": [
           "sting@0.6"
         ]
@@ -2534,7 +2603,7 @@
       {
         "type": "V",
         "prompt": "crowd, people waking up in a snowy city on december 25th, confused, looking at decorations as if seeing them for the first time",
-        "narration": "This is a fictional what-if. December 25th. The whole world wakes up. And nobody remembers Jesus."
+        "narration": "December 25th. The whole world wakes up. And nobody remembers Jesus."
       },
       {
         "type": "V",
@@ -2570,13 +2639,13 @@
       {
         "type": "V",
         "prompt": "christmas tree star glowing brightly over a snowy town at night, every window lit, peaceful, no humans",
-        "narration": "We didn't forget him in this story. But in a lot of homes this year, he's still the one nobody mentions.",
+        "narration": "By midnight, the whole world remembered: Christmas was never about the tree, the star or the gifts. It was his birthday. In this story, the world forgot him for one day. In a lot of homes, he is forgotten every year.",
         "sfx": [
           "glow@0.3"
         ]
       }
     ],
-    "caption": "A fictional what-if. Whose birthday is it again?\n\nWhat would Christmas mean to you then?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "caption": "Whose birthday is it again?\n\nWhat would Christmas mean to you then?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
     "hashtags": [
       "#christmas",
       "#whatif",
@@ -2718,14 +2787,28 @@
       {
         "type": "V",
         "prompt": "small christmas elf doll sitting on the parents' pillow in a dark bedroom, smiling, moonlight, eerie, no humans",
-        "narration": "That night, Mom woke up at 3 a.m. The elf was on her pillow. Inches from her face.",
+        "narration": "That night, Mom woke up at 3 a.m. The elf was on her pillow. Inches from her face. It was holding a tiny note.",
         "light": 0.7,
         "sfx": [
           "sting@0.4"
         ]
+      },
+      {
+        "type": "V",
+        "prompt": "close-up of a tiny handwritten note held by a small christmas elf doll, dim moonlight, eerie, no humans",
+        "narration": "It said: You never moved me. Not once in seven years.",
+        "sfx": [
+          "sting@0.3"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "a small christmas elf doll sitting back on a bookshelf in the morning, smiling, a family eating breakfast in silence below it, uneasy",
+        "narration": "That's when she understood. Every December, she thought she was moving the elf. She wasn't. It moves itself. It always has. It just lets them believe it's a game.",
+        "light": 0.85
       }
     ],
-    "caption": "Elves are watching. That's the whole point. A fictional Christmas horror story.\n\nWould you keep the elf in your house?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "caption": "Elves are watching. That's the whole point.\n\nWould you keep the elf in your house?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
     "hashtags": [
       "#christmas",
       "#christmashorror",

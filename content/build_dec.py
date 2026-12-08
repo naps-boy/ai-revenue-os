@@ -376,6 +376,9 @@ V.append(video("B-W2-10", D, "bible", "Joseph's Impossible Choice",
         S(f"{JOSEPH} and {MARY}, standing together holding hands at sunrise outside a small stone house, Joseph protective, Mary relieved and tearful",
           "Instead, he did exactly what the angel said. He took Mary home. And he became the earthly father of Jesus.",
           warm=True, sfx=["glow@0.3"]),
+        S("small carpenter's workshop in nazareth at sunset, a young boy helping a bearded carpenter plane wood, warm golden light, sawdust",
+          "Because one quiet carpenter chose faith over fear, the Saviour of the world grew up with a father who protected him, and taught him to build with his hands.",
+          sfx=["glow@0.3"]),
     ],
     "The quiet hero of Christmas. Matthew 1:18–25.",
     hl=()))
@@ -408,7 +411,7 @@ V.append(video("B-W2-12", D, "whatif", "What If Your 2026 Was Made Public?",
     "Would you survive this? Be honest.",
     [
         S("crowd, people in a city square on christmas eve all looking at their phones in shock, giant screens on buildings, snow, night",
-          "This is a fictional what-if. Christmas Eve, midnight. Every phone on Earth buzzes at the same time."),
+          "Christmas Eve, midnight. Every phone on Earth buzzes at the same time."),
         S("close-up of a smartphone with a glowing notification, ominous light, christmas tree reflection, no humans",
           "One notification. Your 2026. Everything you did. Now public. For everyone."),
         S("1girl, office worker, horrified face, staring at a giant billboard screen in a city at night, crowd behind her",
@@ -425,7 +428,7 @@ V.append(video("B-W2-12", D, "whatif", "What If Your 2026 Was Made Public?",
           "By Christmas morning, the world learned something. We were hiding our worst. But we were hiding our best too.",
           warm=True, sfx=["glow@0.3"]),
     ],
-    "A fictional what-if. Your search history is safe. Probably."))
+    "Your search history is safe. Probably."))
 
 V.append(video("B-W2-13", D, "flex", "Wrong Number, Right Christmas",
     "He texted the wrong number on Christmas Eve…",
@@ -470,8 +473,14 @@ V.append(video("B-W2-14", D, "horror", "Santa Knocked Twice",
         S("living room on christmas morning, one extra present under the tree wrapped in black paper with a tag reading lucy, eerie light, no humans",
           "On Christmas morning, there was one extra present under the tree. Wrapped in black. With Lucy's name on it.",
           light=0.75, sfx=["sting@0.5"]),
+        S("1girl, child, little girl in pajamas holding an old polaroid photo in shaking hands, black wrapping paper on the floor, christmas tree lights, fear",
+          "Inside was a single photo. Lucy's family, asleep in their beds, taken from inside their rooms that night. On the back: Thanks for letting me in. Same time next year.",
+          sfx=["sting@0.4"]),
+        S("cozy living room at night, christmas tree, a tall shadow of a santa claus standing in a dark corner behind the tree, barely visible, no humans",
+          "That's when they understood. When the front door opened by itself, they didn't let the cold in. They let him in. And whatever he is, he never left.",
+          light=0.7, tint="blue"),
     ],
-    "Count your Santas this year. A fictional Christmas horror story."))
+    "Count your Santas this year."))
 
 # ============================ DEC 11 ============================
 D = "2026-12-11"
@@ -495,7 +504,7 @@ V.append(video("B-W2-15", D, "bible", "The 90-Mile Journey",
         S("ancient small town of bethlehem on a hill at sunset, stone houses, golden light, crowds on the road, wide shot",
           "Micah had said it plainly. Bethlehem. The smallest of towns."),
         S(f"{JOSEPH} and {MARY}, arriving at the gate of bethlehem at night, tired, looking at the crowded town, a bright star above",
-          "A powerful emperor thought he was just counting people. He had no idea he was moving a prophecy into place.",
+          "A powerful emperor thought he was just counting people. He had no idea he was moving a prophecy into place. Because of that census, Jesus was born exactly where Micah said he would be: Bethlehem.",
           warm=True, sfx=["glow@0.3"]),
     ],
     "Caesar wrote an order. God wrote the story. Luke 2:1–5, Micah 5:2."))
@@ -529,7 +538,7 @@ V.append(video("B-W2-17", D, "whatif", "What If Santa Quit?",
     "Would you notice if Santa quit?",
     [
         S("1boy, santa claus standing at a press conference podium with microphones, camera flashes, serious tired face, north pole office",
-          "This is a fictional what-if. December 1st. Santa holds a press conference. After all these centuries, he's done."),
+          "December 1st. Santa walks up to a podium in front of the whole world. After all these centuries, he quits."),
         S("crowd, news anchors on giant screens, breaking news, shocked crowds on city streets, night",
           "Breaking news everywhere. Santa quits. No presents this year."),
         S("1boy, santa claus reading a stack of letters with a sad face, a pile of thousands of letters, workshop",
@@ -546,7 +555,7 @@ V.append(video("B-W2-17", D, "whatif", "What If Santa Quit?",
           "Santa's answer was simple. Give to each other. And on Christmas Eve, he went back to work.",
           warm=True, sfx=["bell@0.3", "glow@0.6"]),
     ],
-    "A fictional what-if. Santa's still on the job. For now."))
+    "Santa's still on the job. For now."))
 
 V.append(video("B-W2-18", D, "flex", "Only 1% Spot the Fake Santa",
     "Only 1% of people spot the fake Santa…",
@@ -565,7 +574,10 @@ V.append(video("B-W2-18", D, "flex", "Only 1% Spot the Fake Santa",
         S("close-up of santa number three's smartphone showing directions to the north pole, comedic, no humans",
           "Clue two. One Santa is using a map app to find the North Pole."),
         S("1boy, santa claus number two winking at viewer, a reindeer nuzzling him, northern lights, warm",
-          "Clue three. Only one of them the reindeer actually like. Pause the video. Decide.", warm=True),
+          "Clue three. Only one of them the reindeer actually like. Pause and decide. Ready?", warm=True),
+        S("1boy, santa claus number two laughing with a reindeer nuzzling him, the skinny santa and the sneaker santa sneaking away in the background, northern lights, comedic",
+          "The real Santa is number two. Number one forgot the price tag on his boots. Number three needed a map app to find his own house. And reindeer never lie.",
+          sfx=["bell@0.3"]),
     ],
     "Comment your answer before you check the others."))
 
@@ -591,8 +603,14 @@ V.append(video("B-W2-19", D, "horror", "The Gift From Grandma",
           light=0.8),
         S("snowy doorstep on christmas eve with a second wrapped present, a tag in old handwriting, warm porch light, eerie, no humans",
           "On Christmas Eve, a second gift appeared. The tag said: Now you can open it.", sfx=["sting@0.6"]),
+        S("1girl, teenage girl, dark ponytail, opening her bedroom closet on christmas morning with police officers behind her, a hidden crawl space behind the coats revealed, an old blanket and food wrappers inside",
+          "On Christmas morning, the police came back and checked her closet again. Behind the coats was a hidden crawl space. Someone had been living inside it for weeks.",
+          sfx=["gasp@0.3"]),
+        S("1girl, teenage girl, dark ponytail, holding her grandmother's rosary found on the closet floor, crying and smiling, morning light, close-up",
+          "The man was gone. On the floor lay her grandma's rosary. That's when Nina understood. The figure in her window was never a stranger. Grandma had been standing guard in her room, keeping her out until help came.",
+          warm=True, sfx=["glow@0.3"]),
     ],
-    "Grandma always knew. A fictional Christmas horror story."))
+    "Grandma always knew."))
 
 
 # ============================ DEC 12 ============================
@@ -652,7 +670,7 @@ V.append(video("B-W2-22", D, "whatif", "What If 2027 Was the Last Year?",
     "What would you do first?",
     [
         S("crowd, new year's eve countdown in a giant city square, fireworks, massive digital clock, night",
-          "This is a fictional what-if. New Year's Eve. The countdown hits zero. And every screen on Earth shows the same message."),
+          "New Year's Eve. The countdown hits zero. And every screen on Earth shows the same message."),
         S("giant glowing screens on skyscrapers showing a countdown timer of 365 days, dark sky, crowd silhouettes, ominous",
           "One year left. Three hundred sixty-five days. No explanation.", sfx=["sting@0.4"]),
         S("crowd, chaotic city street with people running, panic buying, empty shelves, night",
@@ -669,7 +687,7 @@ V.append(video("B-W2-22", D, "whatif", "What If 2027 Was the Last Year?",
           "Then the clock hits zero again. New message. Just kidding. Now keep living like this.",
           warm=True, sfx=["glow@0.3"]),
     ],
-    "A fictional what-if. Not a prediction. Just a question."))
+    "Not a prediction. Just a question."))
 
 V.append(video("B-W2-23", D, "flex", "Bringing Him Home for Christmas",
     "She brought her boyfriend home for Christmas…",
@@ -712,10 +730,15 @@ V.append(video("B-W2-24", D, "horror", "The Snowman That Moved",
         S("1boy, father kicking down a snowman in the backyard with angry fear, snow flying, morning",
           "Dad knocked it down the next morning. Kicked the snow into the woods."),
         S("snowy children's bedroom at morning, a small puddle of melted snow on the floor next to the bed, two coal pieces and a red scarf on the pillow, no humans",
-          "That night, the house was quiet. In the morning, there was a puddle beside Mia's bed. And on her pillow, a red scarf.",
+          "That night, the house was quiet. In the morning, Mia's bed was empty. A puddle of melted snow beside it. And on her pillow, the red scarf.",
           light=0.75, sfx=["sting@0.6"]),
+        S("snowy backyard at the far end near the woods at dawn, a new small snowman wearing pink mittens and a red scarf, its face turned toward the house, no humans",
+          "At the far end of the yard stood a new snowman. A small one. Wearing Mia's pink mittens.", tint="blue", sfx=["sting@0.5"]),
+        S("1boy, father kneeling in the snow in front of the small snowman, devastated, his wife crying behind him, grey morning",
+          "That's when Dad understood. The snowman was never coming for the house. It was coming for Mia. And when he destroyed it, it simply took her place.",
+          light=0.8),
     ],
-    "Never build one facing the house. A fictional Christmas horror story."))
+    "Never build one facing the house."))
 
 # ============================ DEC 13 ============================
 D = "2026-12-13"
@@ -775,7 +798,7 @@ V.append(video("B-W2-27", D, "whatif", "What If Judgment Day Came on Christmas?"
     "What would you want to be doing that morning?",
     [
         S("crowd, quiet snowy city at dawn on christmas morning, families opening presents in lit windows, peaceful, wide shot",
-          "This is a fictional what-if. Christmas morning. Wrapping paper everywhere. Coffee. Carols on the radio."),
+          "Christmas morning. Wrapping paper everywhere. Coffee. Carols on the radio. Then the sky opens."),
         S("massive sky splitting open with blinding light over a snowy city, clouds parting, trumpet sound, people looking up, epic",
           "Then the sky splits open. A trumpet sound, so loud every person on Earth hears it at once.",
           flash=True, sfx=["thump@0.1", "sting@0.5"]),
@@ -790,10 +813,10 @@ V.append(video("B-W2-27", D, "whatif", "What If Judgment Day Came on Christmas?"
         S("crowd, everyone in the city in slow motion looking at each other, silent, golden light pouring down, snow",
           "In that moment, nobody asked: how much did I own? Everybody asked: what did I do with it?"),
         S("snowy city street back to normal on christmas morning, quiet, one person helping a stranger, warm light, wide shot",
-          "This is just a what-if. But it's worth asking: if today was the day, would you be ready?",
+          "Then the light fades. It is an ordinary Christmas morning again. But nobody on that street will ever forget the question it left behind. If today was the day, would you be ready?",
           warm=True, sfx=["glow@0.3"]),
     ],
-    "A fictional what-if, not a prediction. A question worth sitting with."))
+    "Not a prediction. A question worth sitting with."))
 
 V.append(video("B-W2-28", D, "flex", "Santa's Sleigh Broke Down",
     "Santa's sleigh broke down in the middle of a city.",
@@ -838,8 +861,11 @@ V.append(video("B-W2-29", D, "horror", "The Village on the Map",
           "At sunrise, the village was gone. Just trees. And an old sign half buried in snow.", tint="blue"),
         S("close-up of an old wooden sign in the snow reading a population number, a car parked behind it, empty, eerie morning light, no humans",
           "Population: two hundred and two. Yesterday's photos of it online said two hundred.", light=0.75, sfx=["sting@0.6"]),
+        S("crowd, villagers in old-fashioned clothes standing in glowing windows of the snowy village, among them a young couple in modern coats, smiling blankly, night",
+          "Ben and Ava never made it to their car. Their names are in the guestbook now. And next Christmas Eve, they'll be smiling from a window, waiting for whoever gets lost next.",
+          light=0.8),
     ],
-    "Check your map twice this Christmas. A fictional horror story."))
+    "Check your map twice this Christmas."))
 
 # ============================ DEC 14 ============================
 D = "2026-12-14"
@@ -864,7 +890,7 @@ V.append(video("B-W2-30", D, "bible", "The Star and the Jealous King",
         S("1boy, wise man sleeping restlessly, a glowing warning angel in his dream, dark tent, dramatic",
           "Then they were warned in a dream: do not go back to Herod.", flash=True),
         S("3boys, magi, wise men on camels secretly taking a different desert road at dawn, looking back, the star fading",
-          "So they went home another way. Herod had never wanted to worship. He wanted the child dead.",
+          "So they went home another way. Herod had never wanted to worship. He wanted the child dead. But because a few strangers from the East listened to a dream, the child was safe. God protected his Son through people who simply obeyed.",
           sfx=["sting@0.6"]),
     ],
     "Gold, frankincense, and a narrow escape. Matthew 2:1–12."))
@@ -898,7 +924,7 @@ V.append(video("B-W2-32", D, "whatif", "What If Everyone Forgot Jesus?",
     "What would Christmas mean to you then?",
     [
         S("crowd, people waking up in a snowy city on december 25th, confused, looking at decorations as if seeing them for the first time",
-          "This is a fictional what-if. December 25th. The whole world wakes up. And nobody remembers Jesus."),
+          "December 25th. The whole world wakes up. And nobody remembers Jesus."),
         S("christmas tree with a star on top in a living room, people looking at it confused, scratching heads, comedic, morning",
           "There's a star on top of the tree. Nobody knows why."),
         S("empty nativity scene in a town square with the manger empty, snow, people walking past it puzzled, no humans",
@@ -912,10 +938,10 @@ V.append(video("B-W2-32", D, "whatif", "What If Everyone Forgot Jesus?",
         S("crowd, people in tears listening, holding candles, a choir starting to sing, snow, golden light",
           "One by one, people start to remember why they celebrate at all.", warm=True),
         S("christmas tree star glowing brightly over a snowy town at night, every window lit, peaceful, no humans",
-          "We didn't forget him in this story. But in a lot of homes this year, he's still the one nobody mentions.",
+          "By midnight, the whole world remembered: Christmas was never about the tree, the star or the gifts. It was his birthday. In this story, the world forgot him for one day. In a lot of homes, he is forgotten every year.",
           sfx=["glow@0.3"]),
     ],
-    "A fictional what-if. Whose birthday is it again?"))
+    "Whose birthday is it again?"))
 
 V.append(video("B-W2-33", D, "flex", "Christmas vs New Year",
     "Christmas vs New Year. Be honest.",
@@ -960,10 +986,15 @@ V.append(video("B-W2-34", D, "horror", "The Elf Who Moved Too Much",
         S("1boy, child, young boy in pajamas showing his mother a crayon drawing of the elf, innocent smile, kitchen",
           "Leo just smiled. He said: Don't worry, Mommy. He's not here to watch me. He's here to watch you."),
         S("small christmas elf doll sitting on the parents' pillow in a dark bedroom, smiling, moonlight, eerie, no humans",
-          "That night, Mom woke up at 3 a.m. The elf was on her pillow. Inches from her face.",
+          "That night, Mom woke up at 3 a.m. The elf was on her pillow. Inches from her face. It was holding a tiny note.",
           light=0.7, sfx=["sting@0.4"]),
+        S("close-up of a tiny handwritten note held by a small christmas elf doll, dim moonlight, eerie, no humans",
+          "It said: You never moved me. Not once in seven years.", sfx=["sting@0.3"]),
+        S("a small christmas elf doll sitting back on a bookshelf in the morning, smiling, a family eating breakfast in silence below it, uneasy",
+          "That's when she understood. Every December, she thought she was moving the elf. She wasn't. It moves itself. It always has. It just lets them believe it's a game.",
+          light=0.85),
     ],
-    "Elves are watching. That's the whole point. A fictional Christmas horror story."))
+    "Elves are watching. That's the whole point."))
 
 
 # ============================ SANTA WISHES (slot 6, ~23:00 UTC) ============================
