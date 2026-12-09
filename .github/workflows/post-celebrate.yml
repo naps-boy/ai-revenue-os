@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       date: { description: "Date of the video (YYYY-MM-DD); empty = today UTC", required: false }
-      only: { description: "Platforms, e.g. instagram,facebook (manual retries only)", required: false, default: "instagram,facebook" }
+      only: { description: "Platforms, e.g. youtube,instagram,facebook (manual retries only)", required: false, default: "youtube,instagram,facebook" }
 permissions:
   contents: write
 jobs:
@@ -35,7 +35,7 @@ jobs:
           [ -z "$ID" ] && { echo "no slot-6 video planned for $D - skipping"; echo "SKIP=1" >> $GITHUB_ENV; exit 0; }
           mkdir -p dist && gh release download "$TAG" -p "$ID.*" -D dist --clobber || { echo "no release $TAG yet - skipping"; echo "SKIP=1" >> $GITHUB_ENV; exit 0; }
           [ -f "dist/$ID.mp4" ] || { echo "$ID not built yet - skipping"; echo "SKIP=1" >> $GITHUB_ENV; exit 0; }
-          ONLY="${{ github.event.inputs.only }}"; [ -z "$ONLY" ] && ONLY="instagram,facebook"
+          ONLY="${{ github.event.inputs.only }}"; [ -z "$ONLY" ] && ONLY="youtube,instagram,facebook"
           TODO=$(python - "$ID" "$ONLY" <<'PY'
           import json, os, sys
           vid, only = sys.argv[1], sys.argv[2].split(",")

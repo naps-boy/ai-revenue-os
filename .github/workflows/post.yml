@@ -13,7 +13,7 @@ on:
     inputs:
       video_id: { description: "Post one video id now (e.g. A-W1-01)", required: false }
       tag: { description: "Release tag holding the video (optional)", required: false }
-      only: { description: "Platforms, e.g. instagram,facebook", required: false, default: "instagram,facebook" }
+      only: { description: "Platforms, e.g. youtube,instagram,facebook", required: false, default: "youtube,instagram,facebook" }
       dry_run: { description: "true = do not really post", required: false, default: "false" }
 
 permissions:
@@ -46,7 +46,7 @@ jobs:
           [ -z "$ID" ] && { echo "nothing to post"; echo "SKIP=1" >> $GITHUB_ENV; exit 0; }
           TAG="${{ github.event.inputs.tag }}"; [ -z "$TAG" ] && TAG="videos-$(python pipeline/make_jobs.py --date-of "$ID")"
           mkdir -p dist && gh release download "$TAG" -p "$ID.*" -D dist --clobber || { echo "no release $TAG yet - skipping"; echo "SKIP=1" >> $GITHUB_ENV; exit 0; }
-          ONLY="${{ github.event.inputs.only }}"; [ -z "$ONLY" ] && ONLY="instagram,facebook"
+          ONLY="${{ github.event.inputs.only }}"; [ -z "$ONLY" ] && ONLY="youtube,instagram,facebook"
           # per-platform memory: skip only the platforms that already succeeded for this video
           TODO=$(python - "$ID" "$ONLY" <<'PY'
           import json, os, sys
