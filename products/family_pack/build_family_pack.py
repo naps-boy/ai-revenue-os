@@ -5,11 +5,14 @@ Reuses the sampler's look (same fonts/colours/border) so the free and paid
 products feel like one brand. Run: python3 build_family_pack.py
 -> hollyhop_family_pack_letter.pdf, hollyhop_family_pack_a4.pdf
 
-v2: full scope shipped. The art-v2 Kaggle job (pipeline/kaggle/art/gen_art.py)
-generated the remaining 9 character/scene colouring pages + 7 bonus wall-art
-prints (one asset, the caroling trio, came back full-colour instead of
-lineart, so it was folded into the wall-art section instead of colouring
-pages). 11 colouring pages + 7 wall-art prints total, up from 2 + 0 in v1.
+v3: the art-v2 Kaggle job (pipeline/kaggle/art/gen_art.py) was meant to add
+9 more character/scene colouring pages, but the lineart constraint didn't
+hold for the SDXL job — all 9 came back full-colour/partially-coloured, not
+blank line art. Rather than block on a regeneration, they were relabelled
+honestly as bonus full-colour illustrations alongside the 7 original
+wall-art prints (captions rewritten from "colour this in" to plain scene
+descriptions). Current scope: 2 true colouring pages + 16 bonus
+illustrations, up from the v2 claim of 11 + 7.
 """
 import os, random, string, subprocess, base64, math
 
@@ -69,12 +72,12 @@ def cover():
 
 
 def contents_page():
-    sections = ["Colouring pages (11)", "Christmas Bingo — 12 cards + caller card", "Charades — 40 cards",
+    sections = ["Colouring pages (2)", "Christmas Bingo — 12 cards + caller card", "Charades — 40 cards",
                 "Would-You-Rather — 30 cards", "Spot-the-Difference (3)", "Mazes (3)", "Word search (2) + crossword",
                 "Craft templates: snowflake, woven star, pinecone owls, salt-dough recipe",
                 "24 printable gift tags", "Letter to Santa + Nice List certificate",
                 "Christmas Eve box checklist + family traditions planner",
-                "Bonus wall-art prints (7) — frame them or hang them on the fridge"]
+                "Bonus illustrations (16) — full-colour Hollyhop Village art, frame them or hang them on the fridge"]
     li = "".join(f"<li>{s}</li>" for s in sections)
     return page(f'<h2 class="title">What’s inside</h2><ul class="toc">{li}</ul>'
                 f'<p class="tip">Print once, use every year — or hand pages out separately for different ages.</p>')
@@ -91,8 +94,8 @@ def wallart_page(title, img, note):
 
 
 def wallart_pages():
-    title = page(f'<h2 class="title">Bonus Wall-Art Prints</h2>'
-                 f'<p class="lead">Full-colour Hollyhop Village scenes — frame them, pop them in a card, or hang them on the fridge.</p>')
+    title = page(f'<h2 class="title">Bonus Illustrations</h2>'
+                 f'<p class="lead">Full-colour Hollyhop Village art — frame them, pop them in a card, or hang them on the fridge.</p>')
     prints = [
         ("A Hollyhop Evening", "wallart_village_night.png", "The village at blue hour, snow falling."),
         ("Grandpa Otto's Workshop", "wallart_workshop.png", "Where every clock in the village gets fixed."),
@@ -101,6 +104,15 @@ def wallart_pages():
         ("A Window at Night", "wallart_window.png", "One candle, one window, all the quiet of Christmas Eve."),
         ("Christmas Morning", "wallart_breakfast.png", "Cocoa, a frosted window, and the whole day ahead."),
         ("Caroling at the Door", "wallart_trio_carol.png", "Mira, Bramble and Grandpa Otto, out singing in the snow."),
+        ("Mira Builds a Snowman", "line_mira_snowman.png", "The last snowball, patted into place."),
+        ("Mira Goes Sledding", "line_mira_sled.png", "Whoosh — down the hill she goes, scarf flying."),
+        ("Bramble's Nap", "line_bramble_nap.png", "Fast asleep in front of the fire."),
+        ("Bramble Chases a Snowflake", "line_bramble_chase.png", "One snowflake, infinite chase."),
+        ("Grandpa Otto's Workshop (Interior)", "line_otto_workshop.png", "So many gears and clocks in one room."),
+        ("Grandpa Otto Bakes Gingerbread", "line_otto_baking.png", "Fresh out of the oven, cooling on the tray."),
+        ("The Village Square", "line_village_square.png", "The big tree lights up every night at six o'clock."),
+        ("The Christmas Market", "line_market.png", "Garlands, lanterns, and the smell of cinnamon."),
+        ("Santa's Sleigh", "line_sleigh.png", "Somewhere out there, tonight, it's flying."),
     ]
     return [title] + [wallart_page(t, img, n) for t, img, n in prints]
 
@@ -462,15 +474,6 @@ def build(size, out):
     pages = [cover(), contents_page(),
              colouring_page("Colour Mira", "line_mira.png", "Mira’s scarf is red with a white stripe. What colour will you make her coat?"),
              colouring_page("Colour Bramble", "line_bramble.png", "Bramble’s hat is blue with a pom-pom. Don’t forget his little bell!"),
-             colouring_page("Mira Builds a Snowman", "line_mira_snowman.png", "Give the snowman a scarf of his own!"),
-             colouring_page("Mira Goes Sledding", "line_mira_sled.png", "Whoosh! Colour in her flying scarf."),
-             colouring_page("Bramble's Nap", "line_bramble_nap.png", "Shh — colour quietly, he's fast asleep."),
-             colouring_page("Bramble Chases a Snowflake", "line_bramble_chase.png", "Can you colour every snowflake a different shade of blue?"),
-             colouring_page("Grandpa Otto's Workshop", "line_otto_workshop.png", "So many gears and clocks — how many can you find?"),
-             colouring_page("Grandpa Otto Bakes Gingerbread", "line_otto_baking.png", "Colour the gingerbread men before they cool!"),
-             colouring_page("The Village Square", "line_village_square.png", "The big tree lights up every night at six o'clock."),
-             colouring_page("The Christmas Market", "line_market.png", "Colour every stall a different colour."),
-             colouring_page("Santa's Sleigh", "line_sleigh.png", "Somewhere out there, tonight, it's flying."),
              *bingo_pages(), *charades_pages(), *wyr_pages(), *diff_pages(), *maze_pages(),
              wordsearch_page("Word Search: Around the Village", ["SNOW", "STAR", "GIFT", "TREE", "BELL", "COCOA", "MITTEN", "SLEIGH", "COOKIE", "LANTERN"], 7),
              wordsearch_page("Word Search: Christmas Morning", ["SANTA", "STOCKING", "WREATH", "CANDLE", "ANGEL", "CAROL", "ELF", "RIBBON", "CHIMNEY", "PRESENT"], 9),
