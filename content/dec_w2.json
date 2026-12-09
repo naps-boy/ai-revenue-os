@@ -2428,6 +2428,324 @@
     "made_for_kids": false
   },
   {
+    "id": "B-W2-35",
+    "date": "2026-12-15",
+    "slot": 1,
+    "format": "Biblical",
+    "category": "bible",
+    "title": "The Shepherds Who Ran",
+    "hook": "Nobody trusted shepherds. They were the first to know.",
+    "question": "Would you have run to see for yourself?",
+    "look": "anime screencap, cinematic lighting, dramatic composition, depth of field, ancient middle east, biblical era, highly detailed",
+    "voice": "am_fenrir",
+    "music": "tension_build",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "crowd, shepherds, sheep, a cold dark hillside outside bethlehem at night, campfire, keeping watch",
+        "narration": "On a cold hillside outside Bethlehem, shepherds kept watch over their sheep through the night."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, angel, huge white feathered wings, glowing halo, flowing white robes, radiant light, light rays, blinding light splitting open the night sky, shepherds below shielding their eyes, terrified, sheep scattering",
+        "narration": "Suddenly the sky split open with light, and an angel stood before them. They froze in terror.",
+        "flash": true,
+        "beat": 0.5,
+        "sfx": [
+          "drone@0",
+          "thump@0.5"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, angel, huge white feathered wings, glowing halo, flowing white robes, radiant light, light rays, gentle raised hand, warm glow, shepherds below looking up, hopeful",
+        "narration": "Do not be afraid, the angel said. I bring good news. A savior is born tonight, in the city of David."
+      },
+      {
+        "type": "V",
+        "prompt": "crowd, a whole sky full of singing angels, radiant light, shepherds below on their knees, awe",
+        "narration": "Then the sky filled with a host of angels singing: glory to God, and peace on earth.",
+        "warm": true,
+        "sfx": [
+          "sparkle@0.3"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "crowd, shepherds, standing up fast, grabbing staffs, determined faces, campfire, night",
+        "narration": "The shepherds looked at each other. Let's go, they said. Let's see this for ourselves."
+      },
+      {
+        "type": "V",
+        "prompt": "crowd, shepherds running through dark narrow bethlehem streets, lanterns swinging, urgent, night",
+        "narration": "They ran through the dark streets until they found a manger, exactly as the angel said.",
+        "beat": 0.4
+      },
+      {
+        "type": "V",
+        "prompt": "crowd, shepherds, kneeling in a stable doorway, 1girl, young woman, long dark brown hair, simple pale blue head covering, plain beige robe, gentle face, holding a newborn wrapped in cloth, straw, lamp light",
+        "narration": "There, wrapped in cloth, lay the newborn king. The men nobody trusted were the first to see him."
+      },
+      {
+        "type": "V",
+        "prompt": "crowd, shepherds telling astonished villagers in a bethlehem street at dawn, hands raised, wonder, golden morning light",
+        "narration": "They told everyone they met. And everyone who heard it was amazed at what the shepherds had seen.",
+        "sfx": [
+          "glow@0.3"
+        ]
+      }
+    ],
+    "caption": "The outcasts got the first invitation. Luke 2:8–20.\n\nWould you have run to see for yourself?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#christmas",
+      "#biblestory",
+      "#nativity",
+      "#jesus",
+      "#christmasstory",
+      "#faith",
+      "#animation"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  },
+  {
+    "id": "B-W2-36",
+    "date": "2026-12-15",
+    "slot": 2,
+    "format": "Emotional",
+    "category": "emotional",
+    "title": "The Empty Chair",
+    "hook": "Every Christmas, she set a chair for a dad who wasn't there.",
+    "question": "Who do you set a place for every year?",
+    "look": "anime screencap, cinematic lighting, emotional atmosphere, soft bokeh, christmas, highly detailed",
+    "voice": "af_heart",
+    "music": "heartfelt",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1girl, mother, setting a christmas dinner table, pausing at one empty chair, photo of a soldier in uniform on the table, warm light",
+        "narration": "Every Christmas, Noah's mom set six plates. One chair always stayed empty. For Dad."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, child, 8 years old, staring at an empty chair at a christmas table, sad, christmas lights, quiet",
+        "narration": "Noah didn't remember much. Just that Dad left for the army when he was three."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, mother, video-calling on a tablet propped against a gift box, soldier's blurry face on screen, christmas tree",
+        "narration": "Every year, Dad called from far away. Every year, the call cut out too soon.",
+        "beat": 0.4
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, child, 8 years old, lighting a single candle beside the empty chair, solemn, christmas eve, warm glow",
+        "narration": "This year, the call never came at all. Noah lit a candle for the chair anyway."
+      },
+      {
+        "type": "V",
+        "prompt": "close-up of snow falling outside a window, headlights slowly turning into a driveway at night, warm house light, no humans",
+        "narration": "At eleven p.m., headlights swept across the living room wall.",
+        "beat": 0.5,
+        "sfx": [
+          "heartbeat@0"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, mother, dropping a dish towel, hand over mouth, front door opening, snow blowing in, christmas tree glow",
+        "narration": "Mom dropped the towel she was holding."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, soldier in uniform kneeling in a doorway with snow on his shoulders, arms open, duffel bag dropped, warm hallway light",
+        "narration": "Dad knelt in the doorway, arms wide open, snow still on his shoulders."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, child, 8 years old, running into his father's arms, soldier hugging him tightly, christmas tree in the background, warm light",
+        "narration": "Noah finally sat in the chair next to Dad instead of across from an empty one.",
+        "warm": true,
+        "sfx": [
+          "glow@0.3"
+        ]
+      }
+    ],
+    "caption": "Some chairs stay empty so they can be filled.\n\nWho do you set a place for every year?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#christmas",
+      "#christmasstory",
+      "#emotional",
+      "#family",
+      "#storytime",
+      "#animation",
+      "#shortdrama"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  },
+  {
+    "id": "B-W2-37",
+    "date": "2026-12-15",
+    "slot": 3,
+    "format": "What If",
+    "category": "whatif",
+    "title": "What If Santa Had to Retire?",
+    "hook": "What if 2027 was the year Santa had to retire?",
+    "question": "Who do you think Santa would choose?",
+    "look": "anime screencap, cinematic lighting, epic scale, dramatic sky, volumetric lighting, highly detailed",
+    "voice": "am_michael",
+    "music": "tension_build",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, sitting tired by a fireplace, rubbing his back, workshop around him quiet, warm light",
+        "narration": "What if this was the year Santa finally felt too old for the sleigh?"
+      },
+      {
+        "type": "V",
+        "prompt": "snowy north pole workshop, elves whispering nervously in small groups, worried faces, lanterns",
+        "narration": "The elves whispered. If not him, then who delivers the gifts next year?",
+        "beat": 0.4
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, standing before a long line of hopeful elves and reindeer, holding an old red coat, workshop",
+        "narration": "So Santa opened a search. Anyone brave enough could try on the coat."
+      },
+      {
+        "type": "V",
+        "prompt": "crowd, elves and reindeer attempting to lift a giant sack of gifts, comically failing, workshop, comedic",
+        "narration": "One by one, they tried. Too heavy. Too loud. Too impatient with the children's letters."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, in a hollyhop village workshop at night, carefully fixing a broken toy by hand, lantern light, focused",
+        "narration": "Far away in Hollyhop Village, a girl stayed up fixing a stranger's broken toy for free."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, watching through a glowing snow globe, surprised smile, workshop, warm light",
+        "narration": "Santa saw her through the old snow globe. Not applying. Just helping, because it was right."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, placing the old red coat gently over 1boy, old man, tall thin grandfather, white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear's shoulders in a clock shop, both smiling, warm lamp light",
+        "narration": "In the end, he didn't choose a new Santa. He just asked an old friend named Otto to carry one more sack."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, sleigh lifting off a snowy rooftop into starry sky, 1boy, old man, tall thin grandfather, white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear, waving from the sleigh, village below, magical",
+        "narration": "Some years, retirement can wait one more Christmas. 2027 will have to find its own Santa.",
+        "sfx": [
+          "sparkle@0.4"
+        ]
+      }
+    ],
+    "caption": "Maybe the next Santa is already doing the job for free.\n\nWho do you think Santa would choose?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#christmas",
+      "#whatif",
+      "#jesus",
+      "#2027",
+      "#storytime",
+      "#animation",
+      "#fiction"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  },
+  {
+    "id": "B-W2-39",
+    "date": "2026-12-15",
+    "slot": 5,
+    "format": "Horror",
+    "category": "horror",
+    "title": "The Carol Nobody Was Singing",
+    "hook": "The carolers outside stopped. The singing didn't.",
+    "question": "Would you have opened the door?",
+    "look": "anime screencap, horror (theme), dark, eerie atmosphere, fog, cold moonlight, desaturated, cinematic lighting, highly detailed",
+    "voice": "am_fenrir",
+    "music": "mystery_musicbox",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1girl, woman peeking through frosted curtains at a dark snowy street, faint silhouettes of carolers with lanterns, night",
+        "narration": "Every year, carolers passed Mrs. Hale's house at exactly nine o'clock."
+      },
+      {
+        "type": "V",
+        "prompt": "snowy empty street at night, lanterns left glowing on the ground, no people, eerie, no humans",
+        "narration": "This year, at nine o'clock, she heard the song, but the street outside was empty.",
+        "beat": 0.5,
+        "sfx": [
+          "drone@0"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, woman, pressing her ear to a frosted window, confused, singing audible, no one visible outside, night",
+        "narration": "The carol kept going. Silent Night, slow and a little off-key.",
+        "sfx": [
+          "heartbeat@0"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "close-up of a window fogging up from the inside, a handprint slowly appearing on the glass, dark room, eerie, no humans",
+        "narration": "Then the window fogged up. From the inside.",
+        "beat": 0.6,
+        "sfx": [
+          "sting@0.4"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, woman backing away from a window in her own living room, terrified, christmas tree glowing dimly, night",
+        "narration": "Mrs. Hale lived alone. Nobody else was inside that house."
+      },
+      {
+        "type": "V",
+        "prompt": "old family photo on a mantel showing carolers in front of the same house, decades old, dusty, no humans",
+        "narration": "She found an old photo. The same carolers, same song, same date. From sixty years ago."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, woman, reading a note taped to the back of an old photo, trembling hands, candlelight, eerie",
+        "narration": "On the back, handwriting read: we still come every year. We just need someone to let us in now."
+      },
+      {
+        "type": "V",
+        "prompt": "front door slowly opening by itself onto an empty snowy porch, warm house light spilling out, no humans",
+        "narration": "The door opened on its own. The carol stopped. And for the first time in sixty years, the porch was empty.",
+        "light": 0.75,
+        "sfx": [
+          "sting@0.3"
+        ]
+      }
+    ],
+    "caption": "They don't need the words. They need an open door.\n\nWould you have opened the door?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#christmas",
+      "#christmashorror",
+      "#scarystories",
+      "#creepy",
+      "#horrortok",
+      "#animation",
+      "#fiction"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  },
+  {
     "id": "W-1208",
     "date": "2026-12-08",
     "slot": 6,
@@ -2789,6 +3107,59 @@
     "ai_label": true,
     "made_for_kids": false,
     "card_sub": "Comment below",
+    "model": "3d",
+    "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw",
+    "moves": [
+      "eyes blinking softly",
+      "slight smile, head tilting a little",
+      "hand moving gently",
+      "warm light flickering"
+    ]
+  },
+  {
+    "id": "W-1215",
+    "date": "2026-12-15",
+    "slot": 6,
+    "format": "Santa Wish",
+    "category": "wish",
+    "title": "Ten Days Left",
+    "hook": "Ten days until Christmas. Santa has one thing to say.",
+    "question": "Tag someone you should call today",
+    "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
+    "voice": "am_santa",
+    "music": "joyful_payoff",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, holding up both hands showing ten fingers, playful grin, workshop lights behind him",
+        "narration": "Ten days left until Christmas. Ten."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, leaning in close, warm serious eyes, candle light",
+        "narration": "That's still enough time to call someone. Forgive someone. Hug someone a little longer."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, santa claus, old man, big white beard, red suit with white fur, kind twinkling eyes, looking at viewer, pointing at viewer, warm smile, snow falling softly outside a workshop window",
+        "narration": "Merry almost-Christmas. Don't wait for the 25th to be kind."
+      }
+    ],
+    "caption": "Ten days. Still enough time.\n\nTag someone you should call today 🎄",
+    "hashtags": [
+      "#merrychristmas",
+      "#christmaswishes",
+      "#santa",
+      "#happynewyear",
+      "#2027",
+      "#sendthis",
+      "#christmas"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false,
+    "card_sub": "Send it now",
     "model": "3d",
     "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw",
     "moves": [
@@ -3214,6 +3585,80 @@
       }
     ],
     "caption": "Grandpa Otto's secret, kept for fifty years.\n\nDid you ever catch Santa's helper?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
+    "hashtags": [
+      "#hollyhopvillage",
+      "#christmas",
+      "#christmasstory",
+      "#cozy",
+      "#storytime",
+      "#animation",
+      "#family"
+    ],
+    "cta": "none",
+    "ai_label": true,
+    "made_for_kids": false
+  },
+  {
+    "id": "H-1215",
+    "date": "2026-12-15",
+    "slot": 4,
+    "format": "Hollyhop Village",
+    "category": "hollyhop",
+    "title": "The Baby Who Wasn't on the List",
+    "hook": "A new baby in the village. Santa's list was already sealed.",
+    "question": "Who would you have asked for help?",
+    "look": "cozy storybook anime illustration, soft painterly shading, warm golden window light, blue evening snow, tiny snowy village, christmas, highly detailed",
+    "voice": "af_heart",
+    "music": "cozy_village",
+    "hl": [],
+    "shots": [
+      {
+        "type": "V",
+        "prompt": "1boy, old man, tall thin grandfather, white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear, holding a thick sealed scroll stamped shut, worried, clock shop workshop, lamp light",
+        "narration": "Every December first, Grandpa Otto sealed the village's list for Santa. No more names could be added."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, bursting through the workshop door, breathless, snow on her shoulders, urgent",
+        "narration": "On December fifteenth, a baby was born in Hollyhop. Baby Wren. Her name was nowhere on the list.",
+        "beat": 0.5
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, old man, tall thin grandfather, white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear, staring at the sealed scroll, shaking his head sadly, workshop, dim lamp",
+        "narration": "Grandpa said the list couldn't be reopened. Not even for someone that new and that small."
+      },
+      {
+        "type": "V",
+        "prompt": "1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, and a small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, small bell on a ribbon, running through snowy streets at night toward a tall lantern post, determined",
+        "narration": "So Mira remembered the old story. A star-lantern, lit before midnight, carries one name straight to the sky."
+      },
+      {
+        "type": "V",
+        "prompt": "a tall iron lantern post in a village square, 1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens lighting it with trembling hands, snow falling, night",
+        "narration": "She lit the lantern and whispered the baby's name into the flame.",
+        "beat": 0.4,
+        "sfx": [
+          "heartbeat@0"
+        ]
+      },
+      {
+        "type": "V",
+        "prompt": "a single lantern flame rising off its wick into the night sky like a floating star, village rooftops below, magical",
+        "narration": "The flame lifted off the wick and floated up into the dark, like its own small star."
+      },
+      {
+        "type": "V",
+        "prompt": "1boy, old man, tall thin grandfather, white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind his ear, and 1girl, child, 9-year-old girl, short dark-brown bob, warm brown skin, amber eyes, red knitted scarf with one white stripe, mustard-yellow duffle coat, green mittens, standing together looking up at the new star, small fluffy orange-cream fox with one floppy ear, tiny blue knitted pom-pom hat, small bell on a ribbon, at their feet, snowy square, wonder",
+        "narration": "Grandpa smiled. The list was sealed. But the sky was still open."
+      },
+      {
+        "type": "V",
+        "prompt": "nursery window glowing warm at night, a tiny new stocking hanging with the name Wren stitched on it, santa's sleigh crossing the moon outside, magical",
+        "narration": "On Christmas morning, Baby Wren had a stocking after all. Some lists close. The sky never does."
+      }
+    ],
+    "caption": "Some lists close. The sky never does.\n\nWho would you have asked for help?\n\nA new Christmas story every day until Christmas. Follow so you don't miss tomorrow's.",
     "hashtags": [
       "#hollyhopvillage",
       "#christmas",
