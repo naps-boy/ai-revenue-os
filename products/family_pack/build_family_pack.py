@@ -14,7 +14,7 @@ more character art is generated on Kaggle (flagged in MASTER_PLAN).
 import os, random, string, subprocess, base64, math
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ART = os.path.join(HERE, "art")
+ART = os.path.join(HERE, "..", "art")
 RED, GREEN, GOLD, NAVY, CREAM = "#c8102e", "#1f6f50", "#d9a441", "#1d2b4f", "#fff8ee"
 
 
@@ -170,17 +170,27 @@ def scene(seed, diffs):
     random.seed(seed)
     flakes = [(random.randint(20, 580), random.randint(20, 150), random.randint(5, 11)) for _ in range(16)]
     flake_svg = "".join(snowflake(x, y, r, "#dce8f7", 2) for x, y, r in flakes)
+    houses = ""
+    for x, w, h, roof in [(20, 70, 60, RED), (480, 85, 70, GREEN), (560, 60, 50, RED)]:
+        base = 260
+        houses += (f'<rect x="{x}" y="{base-h}" width="{w}" height="{h}" fill="#2c3d6b"/>'
+                   f'<polygon points="{x-6},{base-h} {x+w/2},{base-h-28} {x+w+6},{base-h}" fill="#f4f7fb"/>'
+                   f'<rect x="{x+w/2-8}" y="{base-h+14}" width="16" height="18" fill="{GOLD}"/>'
+                   f'<rect x="{x+w/2-5}" y="{base-20}" width="10" height="20" fill="{roof}"/>')
     extra = ""
     for kind, x, y in diffs:
         if kind == "star":
-            extra += f'<polygon points="{x},{y-14} {x+4,} {y-4} {x+14},{y-4} {x+6},{y+3} {x+9},{y+13} {x},{y+6} {x-9},{y+13} {x-6},{y+3} {x-14},{y-4} {x-4},{y-4}" fill="{GOLD}"/>'
+            extra += f'<polygon points="{x},{y-14} {x+4},{y-4} {x+14},{y-4} {x+6},{y+3} {x+9},{y+13} {x},{y+6} {x-9},{y+13} {x-6},{y+3} {x-14},{y-4} {x-4},{y-4}" fill="{GOLD}"/>'
         elif kind == "bird":
             extra += f'<path d="M{x-10},{y} Q{x},{y-8} {x+10},{y} Q{x},{y-4} {x-10},{y}" fill="{NAVY}"/>'
         elif kind == "present":
             extra += f'<rect x="{x-9}" y="{y-9}" width="18" height="18" fill="{RED}"/><rect x="{x-9}" y="{y-2}" width="18" height="4" fill="{GOLD}"/>'
         elif kind == "candycane":
             extra += f'<path d="M{x},{y+14} v-10 a6 6 0 1 1 12 0" stroke="{RED}" stroke-width="4" fill="none"/>'
-    return (f'<svg viewBox="0 0 600 300" class="scene"><rect width="600" height="300" fill="{CREAM}"/>{flake_svg}'
+    return (f'<svg viewBox="0 0 600 300" class="scene">'
+            f'<defs><linearGradient id="sky{seed}" x1="0" y1="0" x2="0" y2="1">'
+            f'<stop offset="0%" stop-color="#2c3d6b"/><stop offset="100%" stop-color="{CREAM}"/></linearGradient></defs>'
+            f'<rect width="600" height="300" fill="url(#sky{seed})"/>{flake_svg}{houses}'
             f'<rect y="260" width="600" height="40" fill="#eef2f7"/>'
             f'<polygon points="80,260 55,180 105,180" fill="{GREEN}"/><polygon points="80,220 45,150 115,150" fill="{GREEN}"/>'
             f'<polygon points="260,260 230,160 290,160" fill="{GREEN}"/><polygon points="260,210 220,130 300,130" fill="{GREEN}"/>'

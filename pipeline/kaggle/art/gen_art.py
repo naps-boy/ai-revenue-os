@@ -15,15 +15,31 @@ MIRA = "1girl, solo, 9 years old child, short dark brown bob hair, brown skin, a
 BRAMBLE = "small fluffy orange and cream fox, one floppy ear, tiny blue knitted pom-pom hat, small bell on red ribbon, no humans"
 OTTO = "1boy, old man, tall thin grandfather, white curly beard, round brass glasses, brown wool waistcoat, rolled sleeves, pencil behind ear"
 
+LINEART = "full body, monochrome, lineart, black and white, clean thick outlines, coloring book page, white background, no shading"
+
+# v2: Family Activity Pack fast-follow — the 10 remaining character colouring pages
+# + 6 wall-art prints flagged in build_family_pack.py's v1 scope note. Only the
+# still-missing assets are listed here (the 8 from v1 already exist in the
+# art-v1 release), so this job doesn't re-spend GPU time on those.
 ASSETS = [  # name, prompt, (w, h), count
-    ("mira_portrait", f"{MIRA}, smiling, looking at viewer, upper body, snowy village street background, lanterns, {STYLE}", (1024, 1024), 4),
-    ("bramble_portrait", f"{BRAMBLE}, sitting in snow, curious face, looking at viewer, {STYLE}", (1024, 1024), 4),
-    ("otto_portrait", f"{OTTO}, kind smile, holding a tiny brass key, cozy clock workshop background, {STYLE}", (1024, 1024), 4),
-    ("avatar_trio", f"1girl and a small fox and an old man, {MIRA}, small orange fox with blue pom-pom hat beside her, white-bearded grandfather with brass glasses behind, all smiling, close together, simple warm background, {STYLE}", (1024, 1024), 4),
-    ("cover_village", f"snowy fairytale village street at blue hour, clock tower, giant christmas tree with glowing star in the square, bakery with striped awning, round green door, warm windows, lanterns on strings, a girl in red scarf and a small fox walking, scenery, {STYLE}", (832, 1216), 4),
-    ("banner_village", f"wide panorama of a tiny snowy village at night, clock tower, christmas tree with golden star, warm windows, falling snow, scenery, no humans, {STYLE}", (1536, 640), 3),
-    ("coloring_mira", f"{MIRA}, hanging a star on a christmas tree, full body, monochrome, lineart, black and white, clean thick outlines, coloring book page, white background, no shading", (832, 1216), 3),
-    ("coloring_bramble", f"{BRAMBLE}, stuck in a cookie jar, funny, full body, monochrome, lineart, black and white, clean thick outlines, coloring book page, white background, no shading", (832, 1216), 3),
+    # -- colouring pages (10) --
+    ("coloring_mira_snowman", f"{MIRA}, building a snowman, patting snow into place, laughing, {LINEART}", (832, 1216), 2),
+    ("coloring_mira_sled", f"{MIRA}, sledding down a snowy hill, arms up, laughing, {LINEART}", (832, 1216), 2),
+    ("coloring_bramble_nap", f"{BRAMBLE}, curled up asleep in front of a fireplace, cozy, {LINEART}", (832, 1216), 2),
+    ("coloring_bramble_chase", f"{BRAMBLE}, mid-leap chasing a single snowflake, playful, {LINEART}", (832, 1216), 2),
+    ("coloring_otto_workshop", f"{OTTO}, fixing a large cuckoo clock with a tiny screwdriver, workshop full of gears, {LINEART}", (832, 1216), 2),
+    ("coloring_otto_baking", f"{OTTO}, pulling a tray of gingerbread men out of an oven with mitts, {LINEART}", (832, 1216), 2),
+    ("coloring_trio_carol", f"1girl and a small fox and an old man, {MIRA}, small fox with pom-pom hat beside her, white-bearded grandfather behind, all singing carols outside a door holding a lantern, {LINEART}", (832, 1216), 2),
+    ("coloring_village_square", "snowy village square, giant christmas tree with a star on top, clock tower, no humans, scenery, " + LINEART, (832, 1216), 2),
+    ("coloring_market", "a snowy christmas market stall with hanging ornaments and a striped awning, no humans, scenery, " + LINEART, (832, 1216), 2),
+    ("coloring_sleigh", "santa's sleigh and reindeer flying over snowy village rooftops under a full moon, no humans, scenery, " + LINEART, (832, 1216), 2),
+    # -- bonus wall-art prints (6), full colour, frameable --
+    ("wallart_village_night", f"snowy village street at night from a different angle, warm shopfront windows, string lights, falling snow, scenery, no humans, {STYLE}", (832, 1216), 2),
+    ("wallart_workshop", f"{OTTO}, cozy cluttered clock workshop interior, warm lamp light, shelves of gears and tiny clocks, {STYLE}", (832, 1216), 2),
+    ("wallart_treelighting", f"1girl and a small fox, {MIRA}, small orange fox with blue pom-pom hat beside her, looking up in wonder as the giant village christmas tree lights up, {STYLE}", (832, 1216), 2),
+    ("wallart_sleigh_flight", f"santa's sleigh and reindeer silhouetted flying over snowy rooftops under a full moon, scenery, no humans, {STYLE}", (832, 1216), 2),
+    ("wallart_window", "a snow-dusted cottage window seen from outside at night, a single candle glowing on the sill, snow falling, scenery, no humans, " + STYLE, (832, 1216), 2),
+    ("wallart_breakfast", "a cozy christmas-morning breakfast table by a frosted window, warm light, mugs of cocoa, scenery, no humans, " + STYLE, (832, 1216), 2),
 ]
 
 vae = AutoencoderKL.from_pretrained("madebyollin/sdxl-vae-fp16-fix", torch_dtype=torch.float16)
