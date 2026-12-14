@@ -215,7 +215,7 @@ def prepare(jobs, kdir):
     print(len(mo), "shots to animate")
     json.dump({"id": f"{KUSER}/hollyhop-day", "title": "hollyhop-day", "code_file": "gen_day.py", "language": "python",
                "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-               "machine_shape": os.environ.get("KAGGLE_MACHINE", "NvidiaTeslaP100"), "dataset_sources": [], "competition_sources": [], "kernel_sources": []},
+               "machine_shape": os.environ.get("KAGGLE_MACHINE", "NvidiaTeslaT4"), "dataset_sources": [], "competition_sources": [], "kernel_sources": []},
               open(os.path.join(kdir, "kernel-metadata.json"), "w"))
     print(len(jl), "anime +", len(j3), "3D images for", len(vids), "videos")
 
