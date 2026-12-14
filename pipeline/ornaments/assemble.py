@@ -1,0 +1,108 @@
+"""Turns a rendered shatter half (<shape>.mp4 + events json) into the finished looping short:
+shatter (one bell note of Jingle Bells per ornament + glass break) -> fast rewind rebuild -> loops.
+No voice, no text.
+
+  python assemble.py shatter.mp4 events.json out.mp4
+"""
+import json, os, subprocess, sys, tempfile, wave
+
+import numpy as np
+
+SR = 44100
+REWIND_SPEED = 2.6
+NOTE_HZ = {"C5": 523.25, "D5": 587.33, "E5": 659.25, "F5": 698.46, "G5": 783.99, "A5": 880.0, "C6": 1046.5}
+
+
+def bell(f, dur=1.6, amp=1.0):
+    t = np.arange(int(dur * SR)) / SR
+    parts = [(1, 1.0, 1.4), (2.0, 0.35, 0.9), (2.76, 0.45, 0.55), (5.4, 0.22, 0.3), (8.93, 0.1, 0.16)]
+    y = sum(a * np.exp(-t / d) * np.sin(2 * np.pi * f * m * t) for m, a, d in parts)
+    att = np.minimum(1, t / 0.002)
+    return amp * y * att / 1.6
+
+
+def shatter(rng, dur=0.9, amp=0.5):
+    n = int(dur * SR); t = np.arange(n) / SR
+    noise = rng.standard_normal(n)
+    # crude high-pass: difference of noise
+    hp = np.diff(noise, prepend=0)
+    burst = hp * np.exp(-t / 0.05) * 0.35
+    y = burst
+    for _ in range(22):  # tinkling shards
+        t0 = rng.uniform(0.0, 0.75) ** 1.6
+        f = rng.uniform(2800, 7500)
+        k = int(t0 * SR); L = int(0.07 * SR)
+        if k + L >= n:
+            continue
+        tt = np.arange(L) / SR
+        y[k:k + L] += rng.uniform(0.05, 0.22) * np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.018)
+    return amp * y
+
+
+def jingle(rng, amp=0.08):
+    L = int(0.12 * SR); t = np.arange(L) / SR
+    y = np.zeros(L)
+    for f in (5200, 6300, 7400, 8100):
+        y += np.sin(2 * np.pi * (f + rng.uniform(-150, 150)) * t)
+    y += np.diff(rng.standard_normal(L), prepend=0) * 0.6
+    return amp * y * np.exp(-t / 0.035)
+
+
+def add(buf, sig, at):
+    k = int(at * SR)
+    if k >= len(buf):
+        return
+    e = min(len(buf), k + len(sig))
+    buf[k:e] += sig[:e - k]
+
+
+def write_wav(path, x):
+    x = np.clip(x, -1, 1)
+    st = np.stack([x, x], 1)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((st * 32767).astype(np.int16).tobytes())
+
+
+def main(src, ev_path, out):
+    ev = json.load(open(ev_path))
+    fps, nfr = ev["fps"], ev["frames"]
+    fwd = nfr / fps
+    rew = fwd / REWIND_SPEED
+    total = fwd + rew
+    rng = np.random.default_rng(11)
+    a = np.zeros(int((total + 0.05) * SR))
+    beat = 60.0 / 200
+    # sleigh bells on every beat while the song plays
+    t_first, t_last = ev["events"][0]["t"], ev["events"][-1]["t"]
+    t = t_first
+    while t < t_last + beat:
+        add(a, jingle(rng), t); add(a, jingle(rng, 0.04), t + beat / 2); t += beat
+    for e in ev["events"]:
+        add(a, bell(NOTE_HZ[e["note"]], amp=0.55), e["t"])
+        add(a, shatter(rng, amp=0.42), e["t"] + 0.01)
+    # rewind: reversed + sped-up copy of the shatter half, then a sparkle chord as the figure snaps back together
+    fw = a[:int(fwd * SR)].copy()
+    idx = np.arange(0, len(fw), REWIND_SPEED).astype(int)
+    rv = fw[::-1][idx[idx < len(fw)]] * 0.5
+    L = int(rew * SR)
+    tt = np.arange(L) / SR
+    swell = np.minimum(1, tt / rew) ** 2
+    gl = sum(np.sin(2 * np.pi * (900 + 2600 * tt / rew) * k * tt) / k for k in (1, 2, 3)) * 0.05 * swell
+    seg = np.zeros(L); seg[:min(L, len(rv))] += rv[:L]; seg += gl
+    a[int(fwd * SR):int(fwd * SR) + L] += seg[:len(a) - int(fwd * SR)]
+    for f in (1046.5, 1318.5, 1568.0):  # final 'ding' right at the loop point
+        add(a, bell(f, 1.0, 0.22), total - 0.12)
+    a = a / max(1e-6, np.abs(a).max()) * 0.89
+    tmp = tempfile.mkdtemp()
+    write_wav(f"{tmp}/a.wav", a[:int(total * SR)])
+    vf = (f"[0:v]split[f][r];[r]reverse,setpts=PTS/{REWIND_SPEED},fps={fps}[rw];[f][rw]concat=n=2:v=1:a=0,"
+          f"format=yuv420p[v]")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-i", f"{tmp}/a.wav", "-filter_complex", vf,
+                    "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast",
+                    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
+    print("wrote", out, round(total, 2), "s")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:4])

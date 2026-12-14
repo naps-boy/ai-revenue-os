@@ -42,7 +42,8 @@ def rows(spec, top):
         z = top - i * DZ
         n = len(row)
         for j, st in enumerate(row):
-            out.append(((j - (n - 1) / 2) * DX, z, st))
+            if st:
+                out.append(((j - (n - 1) / 2) * DX, z, st))
     return out
 
 
@@ -91,8 +92,62 @@ def shape_bell():
     return orn, feat
 
 
+def shape_gingerbread():
+    C, CS, W, RD = "caramel", "caramel_stripe", "pearl", "red_dot"
+    orn = rows([[C, C], [C, CS, C], [C, C], [CS, C, C, C, C, C, CS], [C, RD, C], [C, W, C],
+                [C, None, C], [C, None, C], [CS, None, CS]], 11.6)
+    zf = 11.6 - DZ
+    feat = [("eye", (-0.5, zf + 0.15)), ("eye", (0.5, zf + 0.15)), ("smile", (0.0, zf - 0.35))]
+    return orn, feat
+
+
+def shape_gift():
+    R_, Au, RD, GD = "red", "gold", "red_dot", "gold_dot"
+    spec = [[Au]]
+    for i in range(5):
+        spec.append([Au if (j == 2 or i == 2) else (RD if (i + j) % 2 else R_) for j in range(5)])
+    orn = []
+    for i, row in enumerate(spec):  # square grid, not offset
+        z = 11.0 - i * 1.0
+        n = len(row)
+        for j, st in enumerate(row):
+            orn.append(((j - (n - 1) / 2) * DX, z, st))
+    feat = [("bow", (0.0, 11.0 + 0.85))]
+    return orn, feat
+
+
+def shape_star():
+    Au, GD, RS, W = "gold", "gold_dot", "red_stripe", "white_dot"
+    orn = rows([[Au], [GD, Au, GD], [Au, GD, Au, RS, Au, GD, Au], [GD, Au, W, W, Au, GD], [Au, GD, RS, GD, Au],
+                [GD, Au, None, Au, GD]], 11.2)
+    feat = []
+    return orn, feat
+
+
+def shape_penguin():
+    K, W, WD, S = "black", "pearl", "white_dot", "silver"
+    orn = rows([[K, K], [K, W, K], [K, W, W, K], [K, W, WD, W, K], [K, W, W, K], [K, W, WD, W, K], [K, K, K]], 11.0)
+    zf = 11.0 - DZ
+    feat = [("eye", (-0.5, zf + 0.05)), ("eye", (0.5, zf + 0.05)), ("beak", (0.0, zf - 0.5)),
+            ("feet", (0.0, 11.0 - 6 * DZ - 0.55))]
+    return orn, feat
+
+
+def shape_wreath():
+    G, GD, R_, Au, RS = "green", "green_dot", "red", "gold", "red_stripe"
+    cyc = [G, R_, GD, Au, G, RS, GD, G, Au, R_, G, GD, RS]
+    orn = []
+    for k in range(26):
+        a = math.pi / 2 + 2 * math.pi * k / 26
+        orn.append((4.15 * math.cos(a), 7.3 + 4.15 * math.sin(a), cyc[k % len(cyc)]))
+    feat = [("bow", (0.0, 7.3 - 4.15 - 0.2))]
+    return orn, feat
+
+
 SHAPES = {"santa": shape_santa, "reindeer": shape_reindeer, "snowman": shape_snowman, "tree": shape_tree,
-          "bell": shape_bell}
+          "bell": shape_bell,
+          "gingerbread": shape_gingerbread, "gift": shape_gift, "star": shape_star, "penguin": shape_penguin,
+          "wreath": shape_wreath}
 
 # ---------- materials ----------
 PAL = {
@@ -106,7 +161,7 @@ STYLE = {  # base, pattern color, pattern kind, metallic base
     "skin": ("skin", None, None, 0.0), "gold": ("gold", None, None, 1.0), "silver": ("silver", None, None, 1.0),
     "green": ("green", None, None, 0.0), "green_dot": ("green", "gold", "dot", 0.0), "brown": ("brown", None, None, 0.0),
     "brown_dot": ("brown", "gold", "dot", 0.0), "caramel": ("caramel", None, None, 0.0),
-    "caramel_stripe": ("caramel", "cream", "stripe", 0.0),
+    "caramel_stripe": ("caramel", "cream", "stripe", 0.0), "black": ("black", None, None, 0.0),
 }
 
 
@@ -393,6 +448,13 @@ def build_features(feat):
             for i in range(5):
                 a = math.radians(200 + i * 35)
                 mesh_obj("sm", make_sphere_mesh("sm", 0.05, 12, 8), (x + 0.32 * math.cos(a), -0.52, z + 0.32 * math.sin(a) + 0.2), blk)
+        elif kind == "beak":
+            o = mesh_obj("beak", make_cone_mesh("beak", 0.2, 0.0, 0.55), (x, -0.7, z), mat_simple("beak", (0.95, 0.5, 0.05), rough=0.3))
+            o.rotation_euler = Euler((math.radians(90), 0, 0))
+        elif kind == "feet":
+            for sx in (-0.9, 0.9):
+                o = mesh_obj("foot", make_sphere_mesh("foot", 0.4), (x + sx, -0.3, z), mat_simple("beak", (0.95, 0.5, 0.05), rough=0.3))
+                o.scale = (1.2, 0.8, 0.35)
         elif kind == "clapper":
             mesh_obj("clap", make_sphere_mesh("clap", 0.32), (x, 0, z), mat_simple("gold", (0.95, 0.68, 0.25), rough=0.2, metal=1))
         elif kind == "bow":
