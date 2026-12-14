@@ -390,6 +390,10 @@ def setup_lights_camera(scale, samples):
                     for d in prefs.devices:
                         d.use = d.type == kind
                     sc.cycles.device = "GPU"; dev = kind + f" x{len(gpus)}"
+                    if kind == "OPTIX":
+                        sc.cycles.denoiser = "OPTIX"  # OIDN reloaded its kernels every frame (~60 s/frame on Kaggle)
+                    elif hasattr(sc.cycles, "denoising_use_gpu"):
+                        sc.cycles.denoising_use_gpu = False
                     break
             except Exception:
                 continue
