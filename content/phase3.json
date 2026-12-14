@@ -1,1503 +1,222 @@
 [
  {
-  "id": "P3-1214-5",
+  "id": "OR-1214-5",
   "date": "2026-12-14",
   "slot": 5,
   "phase": "phase3",
-  "category": "p3-town",
-  "title": "Every Present Shows What It Really Cost",
-  "hook": "In this village, every present shows what it REALLY cost",
-  "question": "What would your tag say?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "close-up of a christmas gift tag hanging from a red present, glowing golden letters appearing on the tag, snowy village window behind, magical sparkles",
-    "narration": "In Hollyhop Village, every Christmas present has a tag that shows what it really cost. Not the money. The real price."
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, opening a small present from a classmate, reading the glowing tag, surprised face, cozy living room, christmas lights",
-    "narration": "My friend's tag said: three weeks of lunch money. She'd skipped lunch to buy it."
-   },
-   {
-    "type": "V",
-    "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, holding up a hand-carved wooden toy horse with a glowing tag, proud smile, clock workshop, lamp light",
-    "narration": "Grandpa's tag said: forty nights of carving after I fell asleep."
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, holding a tiny lumpy present wrapped in leaves, a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, sitting beside her looking shy, fireplace glow",
-    "narration": "Then Bramble gave me his. A lumpy little thing wrapped in leaves.",
-    "beat": 0.5
-   },
-   {
-    "type": "V",
-    "prompt": "close-up of a christmas gift tag glowing with golden letters, tiny paw print on it, snowy background, emotional lighting",
-    "narration": "The tag said: everything I had.",
-    "beat": 0.6,
-    "sfx": [
-     "heartbeat@0"
-    ]
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, looking at a single shiny acorn in her mittens, tears in her eyes, smiling, a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, warm firelight",
-    "narration": "Inside was one acorn. His winter food. The only one he'd found all month."
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, hugging a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, watching from the snowy window outside and smiling, cozy room, christmas lights",
-    "narration": "It was the cheapest present I got that year. And the most expensive one anyone ever gave me."
-   }
-  ],
-  "caption": "The cheapest gift. The most expensive tag. 🎁\n\nWhat would your tag say?",
+  "format": "ornament-loop",
+  "shape": "santa",
+  "song": "jingle_bells",
+  "title": "Santa of 26 Glass Ornaments Shatters to Jingle Bells… Then Rebuilds 🎅",
+  "caption": "Wait for the rebuild 👀 🎅",
   "hashtags": [
+   "#satisfying",
    "#christmas",
-   "#christmasstory",
-   "#storytime",
-   "#animation",
-   "#hollyhopvillage",
-   "#emotional",
-   "#wholesome"
+   "#jinglebells",
+   "#oddlysatisfying",
+   "#asmr",
+   "#3danimation",
+   "#christmasvibes"
   ],
-  "cta": "none",
   "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Hollyhop Rule Story",
-  "look": "3D animated Christmas movie still, Pixar-style CGI render, cozy snowy storybook village, warm golden window light, soft global illumination, subsurface scattering, ultra detailed, 8k",
-  "voice": "af_heart",
-  "music": "cozy_village",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
-  "moves": [
-   "eyes blinking softly",
-   "slight head movement",
-   "warm light flickering"
-  ]
+  "made_for_kids": false
  },
  {
-  "id": "P3-1215-3",
+  "id": "OR-1215-3",
   "date": "2026-12-15",
   "slot": 3,
   "phase": "phase3",
-  "category": "p3-bible",
-  "title": "Jesus Probably Wasn't Born in a Stable",
-  "hook": "Jesus probably wasn't born in a stable",
-  "question": "Did you know this?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "a traditional nativity scene with a wooden barn stable, donkey, hay, soft light, classic christmas card look",
-    "narration": "Every Christmas card shows a wooden stable. But the Bible never says stable."
-   },
-   {
-    "type": "V",
-    "prompt": "an ancient Bethlehem street at night, small stone houses, oil lamps, crowds of travelers, starry sky",
-    "narration": "Luke says there was no room in the kataluma. That word usually means a guest room, not an inn."
-   },
-   {
-    "type": "V",
-    "prompt": "cross-section view of an ancient Judean stone house, upper guest room full of relatives, lower family room, animal stall area inside the house, oil lamps",
-    "narration": "Houses in Bethlehem often had a guest room, a family room, and a lower area where animals slept at night, inside the house."
-   },
-   {
-    "type": "V",
-    "prompt": "a stone manger carved into the floor of an ancient house, straw, oil lamp glow, close-up",
-    "narration": "Mangers were often carved right into that lower floor. Some homes were even built over caves."
-   },
-   {
-    "type": "V",
-    "prompt": "young Mary in simple blue robe holding newborn baby Jesus wrapped in cloth, Joseph kneeling beside, inside a warm stone room, lamp light, other family in background",
-    "narration": "So Jesus was most likely born inside a crowded family home, among people, with the animals nearby.",
-    "beat": 0.4
-   },
-   {
-    "type": "V",
-    "prompt": "Mary laying baby Jesus gently into a stone manger, soft golden light, quiet holy atmosphere",
-    "narration": "Not alone in a cold barn. Surrounded by family who had no other room to give."
-   },
-   {
-    "type": "V",
-    "prompt": "wide shot of ancient Bethlehem at night under a bright star, warm windows glowing",
-    "narration": "The story didn't get smaller. It got closer. God came into an ordinary, crowded house."
-   }
-  ],
-  "caption": "Not a barn. A crowded family home. Luke 2:7.\n\nDid you know this?",
+  "format": "ornament-loop",
+  "shape": "reindeer",
+  "song": "jingle_bells",
+  "title": "Reindeer of 26 Glass Ornaments Shatters to Jingle Bells… Then Rebuilds 🦌",
+  "caption": "Watch it till the end 👀 🦌",
   "hashtags": [
-   "#jesus",
+   "#satisfying",
    "#christmas",
-   "#bible",
-   "#biblestories",
-   "#christian",
-   "#faith",
-   "#nativity"
+   "#jinglebells",
+   "#oddlysatisfying",
+   "#asmr",
+   "#3danimation",
+   "#christmasvibes"
   ],
-  "cta": "none",
   "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Bible Facts",
-  "look": "3D animated movie still, Pixar-style CGI render, ancient Judea, biblical era clothing, warm cinematic lighting, soft global illumination, dramatic composition, ultra detailed, 8k",
-  "voice": "am_fenrir",
-  "music": "tension_build",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore, modern clothing, santa claus, christmas tree, cartoonish disrespect",
-  "moves": [
-   "eyes blinking softly",
-   "slight head movement",
-   "warm light flickering"
-  ]
+  "made_for_kids": false
  },
  {
-  "id": "P3-1215-5",
+  "id": "OR-1215-5",
   "date": "2026-12-15",
   "slot": 5,
   "phase": "phase3",
-  "category": "p3-town",
-  "title": "Every 'I Love You' Lights a Bulb",
-  "hook": "In this village, every 'I love you' lights a bulb on your house",
-  "question": "Who would light up your house?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "a snowy storybook village at night, houses covered in glowing christmas bulbs, one small house completely dark, magical",
-    "narration": "In Hollyhop Village, every time someone says I love you, a light bulb turns on somewhere on your house."
-   },
-   {
-    "type": "V",
-    "prompt": "a huge glowing house covered in thousands of warm christmas lights, families cheering outside, snow",
-    "narration": "The baker's house glows so bright you can see it from the hills."
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, standing in the snow looking sadly at a small dark house with only three tiny glowing bulbs, night",
-    "narration": "Ours had three bulbs. Just three. I counted them every night."
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, peeking through a crack in a workshop door at night, curious, lantern light",
-    "narration": "On Christmas Eve, I heard Grandpa in his workshop. Talking to someone.",
-    "beat": 0.5,
-    "sfx": [
-     "heartbeat@0"
-    ]
-   },
-   {
-    "type": "V",
-    "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, sitting alone at a workbench at night, holding an old photo of a smiling woman, whispering, tear on cheek, lamp light",
-    "narration": "He was holding Grandma's photo. Whispering I love you. Over and over. Every night for six years."
-   },
-   {
-    "type": "V",
-    "prompt": "an old attic full of thousands of glowing christmas bulbs, warm light pouring through the roof boards, magical",
-    "narration": "The lights weren't missing. They were all in the attic, where he whispered it."
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, hugging a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, the whole little house suddenly blazing with warm christmas lights, santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, smiling from a sleigh in the sky",
-    "narration": "So I hugged him and said it too. That night our whole house lit up. Brighter than the baker's."
-   }
-  ],
-  "caption": "Three bulbs. Until Christmas Eve. 💡\n\nWho would light up your house?",
+  "format": "ornament-loop",
+  "shape": "snowman",
+  "song": "jingle_bells",
+  "title": "Snowman of 26 Glass Ornaments Shatters to Jingle Bells… Then Rebuilds ☃️",
+  "caption": "The rebuild is so satisfying 😌 ☃️",
   "hashtags": [
+   "#satisfying",
    "#christmas",
-   "#christmasstory",
-   "#storytime",
-   "#animation",
-   "#hollyhopvillage",
-   "#emotional",
-   "#wholesome"
+   "#jinglebells",
+   "#oddlysatisfying",
+   "#asmr",
+   "#3danimation",
+   "#christmasvibes"
   ],
-  "cta": "none",
   "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Hollyhop Rule Story",
-  "look": "3D animated Christmas movie still, Pixar-style CGI render, cozy snowy storybook village, warm golden window light, soft global illumination, subsurface scattering, ultra detailed, 8k",
-  "voice": "af_heart",
-  "music": "cozy_village",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
-  "moves": [
-   "eyes blinking softly",
-   "slight head movement",
-   "warm light flickering"
-  ]
+  "made_for_kids": false
  },
  {
-  "id": "P3-1215-6",
+  "id": "OR-1215-6",
   "date": "2026-12-15",
   "slot": 6,
   "phase": "phase3",
-  "category": "p3-santa",
-  "title": "Santa's Message to Last-Minute Shoppers",
-  "hook": "Santa's message to everyone who hasn't bought gifts yet",
-  "question": "Tag the last-minute shopper",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, sitting at a desk covered in finished wrapped presents, looking at viewer, unimpressed raised eyebrow, workshop",
-    "narration": "I've known about Christmas for 1,700 years. You've known for 365 days."
-   },
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, holding a phone showing a shopping cart, squinting at it, judgmental face, workshop lights",
-    "narration": "And yet here you are. December 15th. Adding socks to your cart at 2 a.m."
-   },
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, giving a big thumbs up with a cheeky grin, elves laughing in background, christmas lights",
-    "narration": "Don't worry. I'll be over here. Done. Relaxed. Eating your cookies. Merry Christmas!"
-   }
-  ],
-  "caption": "Santa is done shopping. Are you? 🎅\n\nTag the last-minute shopper",
+  "format": "ornament-loop",
+  "shape": "tree",
+  "song": "jingle_bells",
+  "title": "Christmas Tree of 26 Glass Ornaments Shatters to Jingle Bells… Then Rebuilds 🎄",
+  "caption": "Which one should shatter next? 👇 🎄",
   "hashtags": [
-   "#santa",
+   "#satisfying",
    "#christmas",
-   "#funny",
-   "#comedy",
-   "#santaclaus",
-   "#relatable",
-   "#christmasmemes"
+   "#jinglebells",
+   "#oddlysatisfying",
+   "#asmr",
+   "#3danimation",
+   "#christmasvibes"
   ],
-  "cta": "none",
   "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Funny Santa",
-  "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
-  "voice": "am_santa",
-  "music": "joyful_payoff",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
-  "moves": [
-   "eyes blinking softly",
-   "slight smile, head tilting a little",
-   "hand moving gently",
-   "warm light flickering"
-  ],
-  "card_sub": "Tag them below"
+  "made_for_kids": false
  },
  {
-  "id": "P3-1216-3",
+  "id": "OR-1216-3",
   "date": "2026-12-16",
   "slot": 3,
   "phase": "phase3",
-  "category": "p3-bible",
-  "title": "The Wise Men Never Came to the Manger",
-  "hook": "The wise men never came to the manger",
-  "question": "Did you know this?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "a classic nativity scene with shepherds and three wise men kneeling around a manger together at night",
-    "narration": "In almost every nativity scene, the wise men kneel beside the shepherds. But that never happened."
-   },
-   {
-    "type": "V",
-    "prompt": "shepherds on a dark hillside at night looking up at a bright angel, sheep around them",
-    "narration": "The shepherds came the night Jesus was born. The wise men weren't there."
-   },
-   {
-    "type": "V",
-    "prompt": "wise men in rich robes riding camels across a vast desert at night following a bright star",
-    "narration": "They came from the east, on a journey that could take months."
-   },
-   {
-    "type": "V",
-    "prompt": "wise men standing at the doorway of a small stone house in Bethlehem, a young child inside with his mother, warm lamp light",
-    "narration": "Matthew says they found the child in a house. Not a manger. And he calls Jesus a child, not a baby.",
-    "beat": 0.4
-   },
-   {
-    "type": "V",
-    "prompt": "an angry king in a dark palace, ordering soldiers, map of Bethlehem, ominous light",
-    "narration": "Herod then ordered every boy under two killed, based on when the wise men had seen the star."
-   },
-   {
-    "type": "V",
-    "prompt": "a toddler Jesus with Mary receiving a golden box from a kneeling wise man, warm light, small stone house",
-    "narration": "That's why many scholars think Jesus could have been a toddler, maybe even two."
-   },
-   {
-    "type": "V",
-    "prompt": "wise men riding away on camels under the stars, star shining above Bethlehem",
-    "narration": "They traveled for months, maybe years, for one moment with him. Some of us won't cross the street."
-   }
-  ],
-  "caption": "Not a manger. A house. Matthew 2:11.\n\nDid you know this?",
+  "format": "ornament-loop",
+  "shape": "bell",
+  "song": "jingle_bells",
+  "title": "Christmas Bell of 26 Glass Ornaments Shatters to Jingle Bells… Then Rebuilds 🔔",
+  "caption": "Turn the sound on 🔊 🔔",
   "hashtags": [
-   "#jesus",
+   "#satisfying",
    "#christmas",
-   "#bible",
-   "#biblestories",
-   "#christian",
-   "#faith",
-   "#nativity"
+   "#jinglebells",
+   "#oddlysatisfying",
+   "#asmr",
+   "#3danimation",
+   "#christmasvibes"
   ],
-  "cta": "none",
   "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Bible Facts",
-  "look": "3D animated movie still, Pixar-style CGI render, ancient Judea, biblical era clothing, warm cinematic lighting, soft global illumination, dramatic composition, ultra detailed, 8k",
-  "voice": "am_fenrir",
-  "music": "tension_build",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore, modern clothing, santa claus, christmas tree, cartoonish disrespect",
-  "moves": [
-   "eyes blinking softly",
-   "slight head movement",
-   "warm light flickering"
-  ]
+  "made_for_kids": false
  },
  {
-  "id": "P3-1216-5",
+  "id": "OR-1216-5",
   "date": "2026-12-16",
   "slot": 5,
   "phase": "phase3",
-  "category": "p3-town",
-  "title": "'When I Was Your Age' Makes You That Age",
-  "hook": "In this village, saying 'when I was your age' makes you that age",
-  "question": "What would you do as a kid again?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, wagging his finger and lecturing, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, rolling her eyes, cozy clock workshop, lamp light",
-    "narration": "In Hollyhop Village, if you say when I was your age, you instantly become that age. For one whole day."
-   },
-   {
-    "type": "V",
-    "prompt": "a magical burst of golden sparkles swirling around an old man in a workshop, mid transformation, glowing",
-    "narration": "Grandpa forgot. He said it at breakfast."
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old boy with curly white hair, round brass glasses too big for his face, oversized brown wool waistcoat, standing in a workshop, shocked face",
-    "narration": "And suddenly he was nine. With his glasses sliding off his nose.",
-    "sfx": [
-     "glow@0"
-    ]
-   },
-   {
-    "type": "V",
-    "prompt": "the curly-haired 9-year-old boy with big brass glasses and a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, sledding down a snowy hill together, laughing wildly, a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, running beside them",
-    "narration": "So we sledded. We had a snowball war. He ate four candy canes and nobody stopped him."
-   },
-   {
-    "type": "V",
-    "prompt": "the curly-haired 9-year-old boy with big brass glasses sitting quietly in the snow at sunset, looking at an empty bench, thoughtful",
-    "narration": "At sunset he got quiet. He said he'd forgotten how it feels to play without worrying.",
-    "beat": 0.5
-   },
-   {
-    "type": "V",
-    "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, old again, sitting in the snow beside a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, both laughing, snowy hill at dusk, santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, sledding past in the background",
-    "narration": "When he turned old again, he didn't lecture me once."
-   },
-   {
-    "type": "V",
-    "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, holding a sled under his arm, winking at viewer, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, laughing, village lights",
-    "narration": "Now every Sunday he says it on purpose. Just to come sledding."
-   }
-  ],
-  "caption": "Grandpa said the forbidden sentence. ❄️\n\nWhat would you do as a kid again?",
+  "format": "ornament-loop",
+  "shape": "gingerbread",
+  "song": "jingle_bells",
+  "title": "Gingerbread Man of 26 Glass Ornaments Shatters to Jingle Bells… Then Rebuilds 🍪",
+  "caption": "Wait for the rebuild 👀 🍪",
   "hashtags": [
+   "#satisfying",
    "#christmas",
-   "#christmasstory",
-   "#storytime",
-   "#animation",
-   "#hollyhopvillage",
-   "#emotional",
-   "#wholesome"
+   "#jinglebells",
+   "#oddlysatisfying",
+   "#asmr",
+   "#3danimation",
+   "#christmasvibes"
   ],
-  "cta": "none",
   "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Hollyhop Rule Story",
-  "look": "3D animated Christmas movie still, Pixar-style CGI render, cozy snowy storybook village, warm golden window light, soft global illumination, subsurface scattering, ultra detailed, 8k",
-  "voice": "af_heart",
-  "music": "cozy_village",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
-  "moves": [
-   "eyes blinking softly",
-   "slight head movement",
-   "warm light flickering"
-  ]
+  "made_for_kids": false
  },
  {
-  "id": "P3-1216-6",
+  "id": "OR-1216-6",
   "date": "2026-12-16",
   "slot": 6,
   "phase": "phase3",
-  "category": "p3-santa",
-  "title": "Santa's Message to Short People",
-  "hook": "Santa has a message for all my short friends…",
-  "question": "Tag your short friend",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, leaning down toward the camera with a warm smile, hands on knees, workshop full of toys",
-    "narration": "To all my short friends out there. I see you. I respect you."
-   },
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, holding up an official-looking scroll application form, raising eyebrows, cheeky grin, elves peeking behind",
-    "narration": "And I just want you to know: my elves have already sent you an application."
-   },
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, laughing hard, belly shaking, elves laughing too, christmas lights",
-    "narration": "Dental plan. Free cookies. And finally, people your own height. Ho ho ho!"
-   }
-  ],
-  "caption": "Santa is recruiting. 🎅\n\nTag your short friend",
+  "format": "ornament-loop",
+  "shape": "penguin",
+  "song": "jingle_bells",
+  "title": "Penguin of 26 Glass Ornaments Shatters to Jingle Bells… Then Rebuilds 🐧",
+  "caption": "Watch it till the end 👀 🐧",
   "hashtags": [
-   "#santa",
+   "#satisfying",
    "#christmas",
-   "#funny",
-   "#comedy",
-   "#santaclaus",
-   "#relatable",
-   "#christmasmemes"
+   "#jinglebells",
+   "#oddlysatisfying",
+   "#asmr",
+   "#3danimation",
+   "#christmasvibes"
   ],
-  "cta": "none",
   "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Funny Santa",
-  "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
-  "voice": "am_santa",
-  "music": "joyful_payoff",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
-  "moves": [
-   "eyes blinking softly",
-   "slight smile, head tilting a little",
-   "hand moving gently",
-   "warm light flickering"
-  ],
-  "card_sub": "Tag them below"
+  "made_for_kids": false
  },
  {
-  "id": "P3-1217-3",
+  "id": "OR-1217-3",
   "date": "2026-12-17",
   "slot": 3,
   "phase": "phase3",
-  "category": "p3-bible",
-  "title": "There Were Never Three Wise Men",
-  "hook": "The Bible never says there were three wise men",
-  "question": "How many did you think?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "three wise men in rich robes riding camels in a line across desert dunes under a star",
-    "narration": "We all know there were three wise men. Except the Bible never says three."
-   },
-   {
-    "type": "V",
-    "prompt": "an old open scroll of Matthew's gospel on a table, lamp light, ancient writing",
-    "narration": "Matthew just says magi, from the east. No number. No names."
-   },
-   {
-    "type": "V",
-    "prompt": "three glowing gifts on a table, gold, a jar of frankincense, a jar of myrrh, warm light",
-    "narration": "We say three because there were three gifts. Gold, frankincense and myrrh."
-   },
-   {
-    "type": "V",
-    "prompt": "a large caravan of many magi with camels, servants and torches arriving at a city at night",
-    "narration": "Old traditions imagined twelve. And travelers that rich would have come with a whole caravan.",
-    "beat": 0.4
-   },
-   {
-    "type": "V",
-    "prompt": "a frightened king Herod on his throne hearing news, courtiers whispering, Jerusalem palace",
-    "narration": "Their arrival was big enough that all of Jerusalem was troubled. Three quiet men wouldn't do that."
-   },
-   {
-    "type": "V",
-    "prompt": "many magi kneeling before a young child and his mother in a small house, gifts laid on the floor",
-    "narration": "So it may have been a crowd of foreign scholars, bowing to a little boy in a small house."
-   },
-   {
-    "type": "V",
-    "prompt": "star shining over Bethlehem, caravan leaving in the night",
-    "narration": "The number doesn't matter. What matters is who they found."
-   }
-  ],
-  "caption": "Three gifts. Not three men. Matthew 2:1–11.\n\nHow many did you think?",
+  "format": "ornament-loop",
+  "shape": "gift",
+  "song": "jingle_bells",
+  "title": "Christmas Present of 26 Glass Ornaments Shatters to Jingle Bells… Then Rebuilds 🎁",
+  "caption": "The rebuild is so satisfying 😌 🎁",
   "hashtags": [
-   "#jesus",
+   "#satisfying",
    "#christmas",
-   "#bible",
-   "#biblestories",
-   "#christian",
-   "#faith",
-   "#nativity"
+   "#jinglebells",
+   "#oddlysatisfying",
+   "#asmr",
+   "#3danimation",
+   "#christmasvibes"
   ],
-  "cta": "none",
   "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Bible Facts",
-  "look": "3D animated movie still, Pixar-style CGI render, ancient Judea, biblical era clothing, warm cinematic lighting, soft global illumination, dramatic composition, ultra detailed, 8k",
-  "voice": "am_fenrir",
-  "music": "tension_build",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore, modern clothing, santa claus, christmas tree, cartoonish disrespect",
-  "moves": [
-   "eyes blinking softly",
-   "slight head movement",
-   "warm light flickering"
-  ]
+  "made_for_kids": false
  },
  {
-  "id": "P3-1217-5",
+  "id": "OR-1217-5",
   "date": "2026-12-17",
   "slot": 5,
   "phase": "phase3",
-  "category": "p3-town",
-  "title": "Every Lie Takes a Needle From Your Tree",
-  "hook": "In this village, every lie takes a needle off your Christmas tree",
-  "question": "Would your tree survive?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "a beautiful full christmas tree in a cozy living room, one pine needle falling slowly, magical glow",
-    "narration": "In Hollyhop Village, every time you tell a lie, your Christmas tree loses one needle."
-   },
-   {
-    "type": "V",
-    "prompt": "rows of christmas trees in house windows along a snowy street, some full, some thin",
-    "narration": "You can tell a lot about a family by their tree."
-   },
-   {
-    "type": "V",
-    "prompt": "a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, sitting next to a completely bare christmas tree with no needles, just ornaments on sticks, looking embarrassed, cozy den",
-    "narration": "Bramble's tree was bare. Not one needle left."
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, frowning, hands on hips, standing over a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, snowy den entrance",
-    "narration": "I thought he was the biggest liar in the village. So I followed him.",
-    "sfx": [
-     "heartbeat@0"
-    ]
-   },
-   {
-    "type": "V",
-    "prompt": "a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, giving his bowl of food to two tiny shivering fox cubs in the snow, his tummy rumbling",
-    "narration": "Every day, someone asked him: are you hungry? Every day he said no. And gave them his food.",
-    "beat": 0.5
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, kneeling and hugging a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, tears in her eyes, snow falling softly",
-    "narration": "His only lie was I'm not hungry. He told it every single day."
-   },
-   {
-    "type": "V",
-    "prompt": "the bare tree suddenly bursting with lush green needles and golden lights, a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, amazed, santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, winking from the doorway",
-    "narration": "On Christmas morning, Santa left him one gift. A brand new tree. Fuller than anyone's."
-   }
-  ],
-  "caption": "The bare tree had a secret. 🎄\n\nWould your tree survive?",
+  "format": "ornament-loop",
+  "shape": "star",
+  "song": "jingle_bells",
+  "title": "Christmas Star of 26 Glass Ornaments Shatters to Jingle Bells… Then Rebuilds ⭐",
+  "caption": "Which one should shatter next? 👇 ⭐",
   "hashtags": [
+   "#satisfying",
    "#christmas",
-   "#christmasstory",
-   "#storytime",
-   "#animation",
-   "#hollyhopvillage",
-   "#emotional",
-   "#wholesome"
+   "#jinglebells",
+   "#oddlysatisfying",
+   "#asmr",
+   "#3danimation",
+   "#christmasvibes"
   ],
-  "cta": "none",
   "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Hollyhop Rule Story",
-  "look": "3D animated Christmas movie still, Pixar-style CGI render, cozy snowy storybook village, warm golden window light, soft global illumination, subsurface scattering, ultra detailed, 8k",
-  "voice": "af_heart",
-  "music": "cozy_village",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
-  "moves": [
-   "eyes blinking softly",
-   "slight head movement",
-   "warm light flickering"
-  ]
+  "made_for_kids": false
  },
  {
-  "id": "P3-1217-6",
+  "id": "OR-1217-6",
   "date": "2026-12-17",
   "slot": 6,
   "phase": "phase3",
-  "category": "p3-santa",
-  "title": "Santa Checked the Naughty List",
-  "hook": "Santa checked his list. You were naughty 3 times…",
-  "question": "Which list are you on?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, reading a very long scroll list through reading glasses, eyebrows raised, workshop",
-    "narration": "I checked my list. You were naughty three times this year."
-   },
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, trying not to laugh, hand over mouth, scroll in other hand, cozy workshop",
-    "narration": "Twice was bad. But the third one? I laughed for a week."
-   },
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, stamping the scroll with a big NICE stamp, grinning, elves cheering",
-    "narration": "So you're on the nice list. Do it again next year. I need the entertainment."
-   }
-  ],
-  "caption": "Santa's list just got updated. 😂\n\nWhich list are you on?",
+  "format": "ornament-loop",
+  "shape": "wreath",
+  "song": "jingle_bells",
+  "title": "Christmas Wreath of 26 Glass Ornaments Shatters to Jingle Bells… Then Rebuilds 🎄",
+  "caption": "Turn the sound on 🔊 🎄",
   "hashtags": [
-   "#santa",
+   "#satisfying",
    "#christmas",
-   "#funny",
-   "#comedy",
-   "#santaclaus",
-   "#relatable",
-   "#christmasmemes"
+   "#jinglebells",
+   "#oddlysatisfying",
+   "#asmr",
+   "#3danimation",
+   "#christmasvibes"
   ],
-  "cta": "none",
   "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Funny Santa",
-  "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
-  "voice": "am_santa",
-  "music": "joyful_payoff",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
-  "moves": [
-   "eyes blinking softly",
-   "slight smile, head tilting a little",
-   "hand moving gently",
-   "warm light flickering"
-  ],
-  "card_sub": "Comment below"
- },
- {
-  "id": "P3-1218-3",
-  "date": "2026-12-18",
-  "slot": 3,
-  "phase": "phase3",
-  "category": "p3-bible",
-  "title": "Why Bethlehem? A 700-Year-Old Promise",
-  "hook": "Why was Jesus born in Bethlehem? A 700-year-old promise",
-  "question": "Did you know about this prophecy?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "Mary heavily pregnant riding a donkey on a rocky road, Joseph walking beside, sunset, hills",
-    "narration": "Mary and Joseph lived in Nazareth. So why was Jesus born ninety miles away, in tiny Bethlehem?"
-   },
-   {
-    "type": "V",
-    "prompt": "an ancient prophet writing on a scroll by lamp light, Micah, old man with a beard",
-    "narration": "Seven hundred years earlier, a prophet named Micah wrote something strange."
-   },
-   {
-    "type": "V",
-    "prompt": "glowing ancient scroll text, close-up, warm light",
-    "narration": "Bethlehem, you are small among the clans of Judah. But out of you will come a ruler for Israel."
-   },
-   {
-    "type": "V",
-    "prompt": "Roman soldiers posting a census decree on a stone wall, crowds reading it, ancient town",
-    "narration": "Then the most powerful man on earth, Caesar Augustus, ordered a census.",
-    "beat": 0.4
-   },
-   {
-    "type": "V",
-    "prompt": "crowds of families travelling on dusty roads to their hometowns, donkeys, carts",
-    "narration": "Everyone had to go to their ancestral town. Joseph was from the family of David. David's town was Bethlehem."
-   },
-   {
-    "type": "V",
-    "prompt": "Mary and Joseph arriving at the small town of Bethlehem at night, star in the sky",
-    "narration": "An emperor's paperwork moved a pregnant girl ninety miles, to exactly the town named seven centuries before."
-   },
-   {
-    "type": "V",
-    "prompt": "baby Jesus in a stone manger, warm golden light, Mary smiling",
-    "narration": "Small town. Ordinary family. Exactly on time."
-   }
-  ],
-  "caption": "Micah 5:2. Written 700 years before.\n\nDid you know about this prophecy?",
-  "hashtags": [
-   "#jesus",
-   "#christmas",
-   "#bible",
-   "#biblestories",
-   "#christian",
-   "#faith",
-   "#nativity"
-  ],
-  "cta": "none",
-  "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Bible Facts",
-  "look": "3D animated movie still, Pixar-style CGI render, ancient Judea, biblical era clothing, warm cinematic lighting, soft global illumination, dramatic composition, ultra detailed, 8k",
-  "voice": "am_fenrir",
-  "music": "tension_build",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore, modern clothing, santa claus, christmas tree, cartoonish disrespect",
-  "moves": [
-   "eyes blinking softly",
-   "slight head movement",
-   "warm light flickering"
-  ]
- },
- {
-  "id": "P3-1218-5",
-  "date": "2026-12-18",
-  "slot": 5,
-  "phase": "phase3",
-  "category": "p3-town",
-  "title": "Snow Only Falls Where Someone Is Happy",
-  "hook": "In this village, snow only falls on houses where someone is happy",
-  "question": "What makes your house snow?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "a snowy storybook village street, thick snow on every roof except one small house with green bare roof, magical",
-    "narration": "In Hollyhop Village, snow only falls on houses where someone is truly happy."
-   },
-   {
-    "type": "V",
-    "prompt": "the old baker woman sitting alone at a window in a house with no snow on the roof, sad, looking out",
-    "narration": "Mrs. Pell's roof hadn't seen snow in three winters. Not since her son moved away."
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, and a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, looking up at the bare roof, then at each other, determined faces",
-    "narration": "Bramble and I decided to fix it."
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, and a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, throwing handfuls of snow onto a roof from a ladder, failing comically, snow everywhere",
-    "narration": "First we tried throwing snow up there ourselves. It melted instantly.",
-    "sfx": [
-     "whoosh@0"
-    ]
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, writing a letter at a kitchen table by lamp light, stamped envelope, a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, watching",
-    "narration": "So I wrote a letter. Not to Santa. To her son.",
-    "beat": 0.5
-   },
-   {
-    "type": "V",
-    "prompt": "a young man with a suitcase knocking on the door of the little house on Christmas Eve, the baker woman opening the door, covering her mouth in joy",
-    "narration": "On Christmas Eve, someone knocked on her door."
-   },
-   {
-    "type": "V",
-    "prompt": "heavy snow suddenly falling only on that one little house, glowing windows, mother and son hugging inside, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, and a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, cheering, santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, smiling from the sky",
-    "narration": "It snowed so hard on her roof that night, it fell through the chimney. She didn't mind."
-   }
-  ],
-  "caption": "Three winters without snow. ❄️\n\nWhat makes your house snow?",
-  "hashtags": [
-   "#christmas",
-   "#christmasstory",
-   "#storytime",
-   "#animation",
-   "#hollyhopvillage",
-   "#emotional",
-   "#wholesome"
-  ],
-  "cta": "none",
-  "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Hollyhop Rule Story",
-  "look": "3D animated Christmas movie still, Pixar-style CGI render, cozy snowy storybook village, warm golden window light, soft global illumination, subsurface scattering, ultra detailed, 8k",
-  "voice": "af_heart",
-  "music": "cozy_village",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
-  "moves": [
-   "eyes blinking softly",
-   "slight head movement",
-   "warm light flickering"
-  ]
- },
- {
-  "id": "P3-1218-6",
-  "date": "2026-12-18",
-  "slot": 6,
-  "phase": "phase3",
-  "category": "p3-santa",
-  "title": "Santa vs Grandma's Healthy Cookies",
-  "hook": "Santa has a message for your grandma…",
-  "question": "Tag the grandma who does this",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, holding up a plate of sad dry oat cookies and carrot sticks, unimpressed face, cozy living room at night",
-    "narration": "Every year, your grandma leaves me cookies. Every year they're healthy."
-   },
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, taking a bite of a dry cookie, chewing slowly, eyes wide, christmas tree behind",
-    "narration": "Oats. Raisins. Zero sugar. Grandma. I am seventeen hundred years old."
-   },
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, sneaking a big chocolate chip cookie from his pocket, winking at viewer, playful grin",
-    "narration": "Let me live. P.S. I brought my own. Merry Christmas."
-   }
-  ],
-  "caption": "Santa has notes for Grandma. 🍪\n\nTag the grandma who does this",
-  "hashtags": [
-   "#santa",
-   "#christmas",
-   "#funny",
-   "#comedy",
-   "#santaclaus",
-   "#relatable",
-   "#christmasmemes"
-  ],
-  "cta": "none",
-  "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Funny Santa",
-  "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
-  "voice": "am_santa",
-  "music": "joyful_payoff",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
-  "moves": [
-   "eyes blinking softly",
-   "slight smile, head tilting a little",
-   "hand moving gently",
-   "warm light flickering"
-  ],
-  "card_sub": "Tag them below"
- },
- {
-  "id": "P3-1219-3",
-  "date": "2026-12-19",
-  "slot": 3,
-  "phase": "phase3",
-  "category": "p3-bible",
-  "title": "What Was the Christmas Star?",
-  "hook": "What was the Christmas star, really?",
-  "question": "What do you think it was?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "a very bright star shining over Bethlehem at night, light beam, ancient town below",
-    "narration": "The wise men followed a star to Jesus. But what was it?"
-   },
-   {
-    "type": "V",
-    "prompt": "two bright planets close together in the night sky over an ancient desert, astronomers pointing",
-    "narration": "Some astronomers point to Jupiter and Saturn meeting three times in 7 BC. Jupiter was the king's planet."
-   },
-   {
-    "type": "V",
-    "prompt": "a comet with a long glowing tail over ancient Jerusalem at night",
-    "narration": "Others think it was a comet. Chinese astronomers recorded one around 5 BC."
-   },
-   {
-    "type": "V",
-    "prompt": "magi studying star charts and scrolls on a rooftop observatory, lamps, night sky",
-    "narration": "But Matthew says something no planet or comet does.",
-    "beat": 0.5,
-    "sfx": [
-     "drone@0"
-    ]
-   },
-   {
-    "type": "V",
-    "prompt": "a star moving ahead of travelers and stopping directly above a small house, glowing light",
-    "narration": "The star went ahead of them, and stopped over the place where the child was."
-   },
-   {
-    "type": "V",
-    "prompt": "wise men kneeling in awe outside a small house under a hovering star, joy on their faces",
-    "narration": "Stars don't stop over one house. Which is why many believe it was a miracle, not just astronomy."
-   },
-   {
-    "type": "V",
-    "prompt": "starry night sky over Bethlehem, one star brighter than all others",
-    "narration": "Science or miracle, it did its job. It led the right people to the right child."
-   }
-  ],
-  "caption": "Planets, a comet, or a miracle? Matthew 2:9.\n\nWhat do you think it was?",
-  "hashtags": [
-   "#jesus",
-   "#christmas",
-   "#bible",
-   "#biblestories",
-   "#christian",
-   "#faith",
-   "#nativity"
-  ],
-  "cta": "none",
-  "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Bible Facts",
-  "look": "3D animated movie still, Pixar-style CGI render, ancient Judea, biblical era clothing, warm cinematic lighting, soft global illumination, dramatic composition, ultra detailed, 8k",
-  "voice": "am_fenrir",
-  "music": "tension_build",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore, modern clothing, santa claus, christmas tree, cartoonish disrespect",
-  "moves": [
-   "eyes blinking softly",
-   "slight head movement",
-   "warm light flickering"
-  ]
- },
- {
-  "id": "P3-1219-5",
-  "date": "2026-12-19",
-  "slot": 5,
-  "phase": "phase3",
-  "category": "p3-town",
-  "title": "Your Shadow Shows What You Really Want",
-  "hook": "In this village, your shadow shows what you really want for Christmas",
-  "question": "What would your shadow show?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "a snowy village street at sunset, long shadows on the snow, the shadows shaped like toys, bikes and puppies, magical",
-    "narration": "In Hollyhop Village, in December, your shadow shows what you really want for Christmas."
-   },
-   {
-    "type": "V",
-    "prompt": "children in the snow whose shadows are shaped like bikes, puppies and rockets, laughing",
-    "narration": "Kids' shadows are easy. Bikes. Puppies. Rockets."
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, looking at her own shadow on the snow shaped like a pile of books and a telescope, smiling, sunset",
-    "narration": "Mine was a telescope. I'd been asking for months."
-   },
-   {
-    "type": "V",
-    "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, walking ahead in the snow, his long shadow on the snow shaped like him holding hands with a woman, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, behind him noticing, sunset",
-    "narration": "Then I looked at Grandpa's shadow. It was holding hands with someone.",
-    "beat": 0.6,
-    "sfx": [
-     "heartbeat@0"
-    ]
-   },
-   {
-    "type": "V",
-    "prompt": "an old framed photo of a smiling grandmother on a mantelpiece, christmas lights, soft focus",
-    "narration": "It was Grandma. He didn't want anything for Christmas. Only her."
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, giving a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, a wrapped frame, inside a drawing of grandma and grandpa holding hands, Otto crying with joy, cozy firelight",
-    "narration": "I couldn't bring her back. So I drew them. Holding hands. Just like his shadow."
-   },
-   {
-    "type": "V",
-    "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, and a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, walking in the snow at sunset, both shadows holding hands with a third shadow, santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, waving from far away",
-    "narration": "That evening, his shadow looked happy. And so did he."
-   }
-  ],
-  "caption": "Grandpa's shadow had a secret. 🎄\n\nWhat would your shadow show?",
-  "hashtags": [
-   "#christmas",
-   "#christmasstory",
-   "#storytime",
-   "#animation",
-   "#hollyhopvillage",
-   "#emotional",
-   "#wholesome"
-  ],
-  "cta": "none",
-  "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Hollyhop Rule Story",
-  "look": "3D animated Christmas movie still, Pixar-style CGI render, cozy snowy storybook village, warm golden window light, soft global illumination, subsurface scattering, ultra detailed, 8k",
-  "voice": "af_heart",
-  "music": "cozy_village",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
-  "moves": [
-   "eyes blinking softly",
-   "slight head movement",
-   "warm light flickering"
-  ]
- },
- {
-  "id": "P3-1219-6",
-  "date": "2026-12-19",
-  "slot": 6,
-  "phase": "phase3",
-  "category": "p3-santa",
-  "title": "Santa Reads Your Christmas List",
-  "hook": "Santa is reading your Christmas list out loud…",
-  "question": "What's on your list?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, unrolling a long christmas list, reading glasses on, touched expression, workshop",
-    "narration": "Let's see your list. World peace. Wow. That's beautiful."
-   },
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, keeping reading, eyebrows rising higher and higher, scroll unrolling to the floor",
-    "narration": "Kindness for everyone. Lovely. And... a PS6. And a car. And another PS6, in case the first one breaks."
-   },
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, taking off his glasses and staring straight at viewer, deadpan face, elves giggling behind",
-    "narration": "There it is. Merry Christmas. I'll see what I can do about world peace."
-   }
-  ],
-  "caption": "Santa read the whole list. 📜\n\nWhat's on your list?",
-  "hashtags": [
-   "#santa",
-   "#christmas",
-   "#funny",
-   "#comedy",
-   "#santaclaus",
-   "#relatable",
-   "#christmasmemes"
-  ],
-  "cta": "none",
-  "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Funny Santa",
-  "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
-  "voice": "am_santa",
-  "music": "joyful_payoff",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
-  "moves": [
-   "eyes blinking softly",
-   "slight smile, head tilting a little",
-   "hand moving gently",
-   "warm light flickering"
-  ],
-  "card_sub": "Comment below"
- },
- {
-  "id": "P3-1220-3",
-  "date": "2026-12-20",
-  "slot": 3,
-  "phase": "phase3",
-  "category": "p3-bible",
-  "title": "December 25 Isn't in the Bible",
-  "hook": "The Bible never says Jesus was born on December 25",
-  "question": "Did you know this?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "a calendar page showing December 25 with a nativity illustration, candle light",
-    "narration": "The Bible never gives Jesus' birthday. Not the day. Not the month."
-   },
-   {
-    "type": "V",
-    "prompt": "shepherds outside in a field at night watching sheep under the stars",
-    "narration": "Some point to the shepherds. Sheep out in the fields at night may suggest a warmer season."
-   },
-   {
-    "type": "V",
-    "prompt": "early christians in an ancient room writing on scrolls, oil lamps, fourth century",
-    "narration": "The first record of Christians celebrating on December 25 is from Rome, in the year 336."
-   },
-   {
-    "type": "V",
-    "prompt": "a winter festival in ancient Rome, torches, crowds, temple",
-    "narration": "Some say the date replaced a Roman winter festival. Others think it came from counting nine months after March 25.",
-    "beat": 0.4
-   },
-   {
-    "type": "V",
-    "prompt": "Mary and the angel Gabriel in a small room, bright holy light",
-    "narration": "That was the date many early Christians believed Mary first heard from the angel."
-   },
-   {
-    "type": "V",
-    "prompt": "a family today lighting candles around a nativity scene at christmas, warm home light",
-    "narration": "So we don't know the exact day. And the Bible never seemed worried about it."
-   },
-   {
-    "type": "V",
-    "prompt": "baby Jesus in the manger with a soft glow, Mary and Joseph watching, star above",
-    "narration": "It doesn't tell us when he came. It tells us why."
-   }
-  ],
-  "caption": "No date in the Bible. On purpose? 🎄\n\nDid you know this?",
-  "hashtags": [
-   "#jesus",
-   "#christmas",
-   "#bible",
-   "#biblestories",
-   "#christian",
-   "#faith",
-   "#nativity"
-  ],
-  "cta": "none",
-  "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Bible Facts",
-  "look": "3D animated movie still, Pixar-style CGI render, ancient Judea, biblical era clothing, warm cinematic lighting, soft global illumination, dramatic composition, ultra detailed, 8k",
-  "voice": "am_fenrir",
-  "music": "tension_build",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore, modern clothing, santa claus, christmas tree, cartoonish disrespect",
-  "moves": [
-   "eyes blinking softly",
-   "slight head movement",
-   "warm light flickering"
-  ]
- },
- {
-  "id": "P3-1220-5",
-  "date": "2026-12-20",
-  "slot": 5,
-  "phase": "phase3",
-  "category": "p3-town",
-  "title": "Santa's Naughty List Is in the Newspaper",
-  "hook": "In this village, Santa's naughty list is printed in the newspaper",
-  "question": "Who would be #1 on your street?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "a village newspaper with a big headline SANTA'S LIST and a long list of names, snowy doorstep, morning light",
-    "narration": "In Hollyhop Village, every December 20th, Santa's naughty list is printed in the newspaper."
-   },
-   {
-    "type": "V",
-    "prompt": "villagers in scarves reading newspapers in the snowy village square, gasping, pointing, funny reactions",
-    "narration": "The whole village reads it before breakfast."
-   },
-   {
-    "type": "V",
-    "prompt": "a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, seeing his own face on the front page of a newspaper under the word NUMBER ONE, shocked, ears down",
-    "narration": "This year, number one was Bramble. Reason: stealing.",
-    "beat": 0.5,
-    "sfx": [
-     "thump@0"
-    ]
-   },
-   {
-    "type": "V",
-    "prompt": "angry villagers in the square looking at a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, hiding behind a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, snow",
-    "narration": "Everyone stared at him. Even the baker."
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, reading the small print on the newspaper carefully, finger on the text, surprised face",
-    "narration": "But I read the small print. Stealing: one blanket from the market, every night, for a month."
-   },
-   {
-    "type": "V",
-    "prompt": "an old man asleep on a bench under a bridge covered by a pile of many colorful blankets, a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, tucking in the last one, snow",
-    "narration": "They were all on the old man who sleeps under the bridge. Thirty blankets. Thirty nights."
-   },
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, at the village square crossing out a name in the newspaper and writing NICE, villagers cheering, a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, blushing",
-    "narration": "Santa printed a correction the next day. Bramble was moved to the nice list. Number one."
-   }
-  ],
-  "caption": "Bramble made the front page. 📰\n\nWho would be #1 on your street?",
-  "hashtags": [
-   "#christmas",
-   "#christmasstory",
-   "#storytime",
-   "#animation",
-   "#hollyhopvillage",
-   "#emotional",
-   "#wholesome"
-  ],
-  "cta": "none",
-  "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Hollyhop Rule Story",
-  "look": "3D animated Christmas movie still, Pixar-style CGI render, cozy snowy storybook village, warm golden window light, soft global illumination, subsurface scattering, ultra detailed, 8k",
-  "voice": "af_heart",
-  "music": "cozy_village",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
-  "moves": [
-   "eyes blinking softly",
-   "slight head movement",
-   "warm light flickering"
-  ]
- },
- {
-  "id": "P3-1220-6",
-  "date": "2026-12-20",
-  "slot": 6,
-  "phase": "phase3",
-  "category": "p3-santa",
-  "title": "Santa's Message to People Who Regift",
-  "hook": "Santa has a message for everyone who regifts…",
-  "question": "Tag the regifter",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, holding a fancy scented candle in a gift box, narrowing his eyes suspiciously, workshop",
-    "narration": "To everyone who regifts. I see you."
-   },
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, holding a big old dusty ledger book open, pointing at a page, smug face",
-    "narration": "That candle you're wrapping right now? I gave it to your aunt in 2019. She gave it to your cousin. Your cousin gave it to you."
-   },
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, laughing and holding the candle up like a trophy, elves applauding",
-    "narration": "That candle has been to more homes than I have. Merry Christmas."
-   }
-  ],
-  "caption": "The candle has seen things. 🕯️\n\nTag the regifter",
-  "hashtags": [
-   "#santa",
-   "#christmas",
-   "#funny",
-   "#comedy",
-   "#santaclaus",
-   "#relatable",
-   "#christmasmemes"
-  ],
-  "cta": "none",
-  "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Funny Santa",
-  "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
-  "voice": "am_santa",
-  "music": "joyful_payoff",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
-  "moves": [
-   "eyes blinking softly",
-   "slight smile, head tilting a little",
-   "hand moving gently",
-   "warm light flickering"
-  ],
-  "card_sub": "Tag them below"
- },
- {
-  "id": "P3-1221-3",
-  "date": "2026-12-21",
-  "slot": 3,
-  "phase": "phase3",
-  "category": "p3-bible",
-  "title": "Why King Herod Feared a Baby",
-  "hook": "Why was the most powerful king in Judea afraid of a baby?",
-  "question": "Why do you think he was so afraid?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "a powerful king on a golden throne in a dark marble palace, suspicious eyes, guards",
-    "narration": "Herod had armies, palaces, and Rome on his side. So why was he terrified of a baby?"
-   },
-   {
-    "type": "V",
-    "prompt": "king Herod pacing in a palace at night, shadows, paranoid",
-    "narration": "History remembers him as deeply paranoid. Ancient records say he executed members of his own family."
-   },
-   {
-    "type": "V",
-    "prompt": "wise men standing before king Herod, asking a question, courtiers shocked",
-    "narration": "Then foreign wise men arrived and asked: where is the one who has been born king of the Jews?",
-    "beat": 0.4
-   },
-   {
-    "type": "V",
-    "prompt": "king Herod gripping his throne, face full of fear and anger, dramatic shadows",
-    "narration": "Born king. Herod wasn't born a king. He was appointed by Rome. This child had a claim he never had.",
-    "sfx": [
-     "drone@0"
-    ]
-   },
-   {
-    "type": "V",
-    "prompt": "Joseph waking up from a dream, an angel glowing in the dark room",
-    "narration": "An angel warned Joseph in a dream. Leave. Tonight."
-   },
-   {
-    "type": "V",
-    "prompt": "Joseph leading Mary and the young child on a donkey through the desert at night toward Egypt",
-    "narration": "The family escaped to Egypt as refugees, while Herod's soldiers searched Bethlehem."
-   },
-   {
-    "type": "V",
-    "prompt": "an empty throne in a dusty palace, and a sunrise over a quiet hillside",
-    "narration": "Herod died soon after. His palaces are ruins. The baby he feared is still worshipped by billions."
-   }
-  ],
-  "caption": "The king who feared a baby. Matthew 2.\n\nWhy do you think he was so afraid?",
-  "hashtags": [
-   "#jesus",
-   "#christmas",
-   "#bible",
-   "#biblestories",
-   "#christian",
-   "#faith",
-   "#nativity"
-  ],
-  "cta": "none",
-  "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Bible Facts",
-  "look": "3D animated movie still, Pixar-style CGI render, ancient Judea, biblical era clothing, warm cinematic lighting, soft global illumination, dramatic composition, ultra detailed, 8k",
-  "voice": "am_fenrir",
-  "music": "tension_build",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore, modern clothing, santa claus, christmas tree, cartoonish disrespect",
-  "moves": [
-   "eyes blinking softly",
-   "slight head movement",
-   "warm light flickering"
-  ]
- },
- {
-  "id": "P3-1221-5",
-  "date": "2026-12-21",
-  "slot": 5,
-  "phase": "phase3",
-  "category": "p3-town",
-  "title": "Wishes Come True for the Person Next to You",
-  "hook": "In this village, your wish comes true for the person next to you",
-  "question": "Who would you stand next to?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "a tall old clock tower in a snowy village at midnight, glowing clock face, people gathered below, magical sparkles",
-    "narration": "In Hollyhop Village, if you whisper a wish to the clock tower at midnight, it comes true. For the person standing next to you."
-   },
-   {
-    "type": "V",
-    "prompt": "villagers pushing to stand next to the richest-looking man in town under the clock tower, funny chaos, snow",
-    "narration": "So every year, people fight to stand next to someone who'll wish for something good."
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, standing alone at the edge of the crowd under the clock tower, small and quiet, snow",
-    "narration": "Nobody wanted to stand next to me. I always wished for silly things."
-   },
-   {
-    "type": "V",
-    "prompt": "a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, quietly stepping next to a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, looking up at her, snow, clock tower glow",
-    "narration": "This year, Bramble stood next to me.",
-    "beat": 0.5
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, closing her eyes and whispering a wish, hands together, golden sparkles rising toward the clock",
-    "narration": "I wished for a warm home for the one who stood next to me."
-   },
-   {
-    "type": "V",
-    "prompt": "a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, in a tiny cozy wooden house with a glowing window and a little chimney, built next to Mira's front door, delighted, snow",
-    "narration": "At midnight, a tiny house with a chimney appeared next to our front door. Just Bramble's size."
-   },
-   {
-    "type": "V",
-    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, and a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, sitting on the doorstep between their two houses, sharing cocoa, santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, sleigh crossing the moon",
-    "narration": "Bramble had wished too. He wished I'd never be alone. So now we're neighbours. Forever."
-   }
-  ],
-  "caption": "The wish that went to the wrong person. Or the right one. ✨\n\nWho would you stand next to?",
-  "hashtags": [
-   "#christmas",
-   "#christmasstory",
-   "#storytime",
-   "#animation",
-   "#hollyhopvillage",
-   "#emotional",
-   "#wholesome"
-  ],
-  "cta": "none",
-  "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Hollyhop Rule Story",
-  "look": "3D animated Christmas movie still, Pixar-style CGI render, cozy snowy storybook village, warm golden window light, soft global illumination, subsurface scattering, ultra detailed, 8k",
-  "voice": "af_heart",
-  "music": "cozy_village",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
-  "moves": [
-   "eyes blinking softly",
-   "slight head movement",
-   "warm light flickering"
-  ]
- },
- {
-  "id": "P3-1221-6",
-  "date": "2026-12-21",
-  "slot": 6,
-  "phase": "phase3",
-  "category": "p3-santa",
-  "title": "Santa vs Trees Up in November",
-  "hook": "Santa has a message for people who put the tree up in November…",
-  "question": "When did your tree go up?",
-  "hl": [],
-  "shots": [
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, standing next to a christmas tree covered in cobwebs and pumpkins, raising an eyebrow, cozy living room",
-    "narration": "To everyone who put the tree up in November. Respect. Bold. Your tree has seen Halloween."
-   },
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, standing next to a completely empty corner with a tree still in its box, arms crossed",
-    "narration": "And to everyone whose tree is still in the box. It's December 21st. I'm literally packing the sleigh."
-   },
-   {
-    "type": "V",
-    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, shrugging and smiling warmly at viewer, cozy fire, elves waving",
-    "narration": "Honestly? I don't care when. Just leave cookies under it. Merry Christmas."
-   }
-  ],
-  "caption": "Team November or team December 24th? 🎄\n\nWhen did your tree go up?",
-  "hashtags": [
-   "#santa",
-   "#christmas",
-   "#funny",
-   "#comedy",
-   "#santaclaus",
-   "#relatable",
-   "#christmasmemes"
-  ],
-  "cta": "none",
-  "ai_label": true,
-  "made_for_kids": false,
-  "model": "3d",
-  "format": "Funny Santa",
-  "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
-  "voice": "am_santa",
-  "music": "joyful_payoff",
-  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
-  "moves": [
-   "eyes blinking softly",
-   "slight smile, head tilting a little",
-   "hand moving gently",
-   "warm light flickering"
-  ],
-  "card_sub": "Comment below"
+  "made_for_kids": false
  }
 ]
