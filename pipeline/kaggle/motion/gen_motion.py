@@ -1,46 +1,74 @@
-"""Kaggle GPU: find LTX-Video image-to-video settings that don't dissolve into noise on a T4.
-Variants: A = 0.9.0 fp16 short (49 frames), B = 0.9.0 bf16, C = 0.9.1 bf16 + decode_timestep/noise."""
-import os, subprocess, sys, time, glob, gc, torch
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers", "transformers", "accelerate", "imageio", "imageio-ffmpeg", "sentencepiece"], check=False)
-from PIL import Image
-from diffusers import LTXImageToVideoPipeline
-from diffusers.utils import export_to_video
+"""Kaggle GPU job (pushed by the kaggle-lab workflow with which=motion): renders the 3D 'ornament figure'
+loops with Blender Cycles on the T4s. Scene code: pipeline/ornaments/scene.py (fetched from GitHub).
+Output: /kaggle/working/motion/<shape>.mp4 (shatter half, silent) + <shape>_events.log (note timings, JSON)."""
+import glob, json, os, shutil, subprocess, sys, tarfile, threading, time, urllib.request
+
+SHAPES = ["santa", "reindeer", "snowman", "tree", "bell"]
+SAMPLES = 40
+REPO_RAW = "https://raw.githubusercontent.com/naps-boy/ai-revenue-os/main/pipeline/ornaments/scene.py"
 OUT = "/kaggle/working/motion"; os.makedirs(OUT, exist_ok=True)
-W, H = 512, 768
-STYLE = "2D anime illustration, cozy christmas storybook, smooth natural motion"
-NEG = "worst quality, inconsistent motion, blurry, jittery, distorted, deformed face, morphing, text, watermark"
-CLIPS = [("mira_look", "mira_portrait_2.png", (512, 430, 640), "the girl slowly looks up with wide worried eyes, her short hair moves in the wind, snowflakes fall, lanterns flicker"),
-         ("bramble_ears", "bramble_portrait_2.png", (536, 470, 640), "the small fox tilts its head curiously and twitches its ears, the little bell swings, snow drifting")]
-def crop(path, box):
-    im = Image.open(path).convert("RGB"); cx, cy, w = box; h = w * H / W
-    x0 = max(0, min(cx - w / 2, im.width - w)); y0 = max(0, min(cy - h / 2, im.height - h))
-    return im.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((W, H), Image.LANCZOS)
-VARIANTS = [("A_fp16_short", "Lightricks/LTX-Video", torch.float16, 49, {}),
-            ("B_bf16", "Lightricks/LTX-Video", torch.bfloat16, 97, {}),
-            ("C_091_bf16", "a-r-r-o-w/LTX-Video-0.9.1-diffusers", torch.bfloat16, 97, {"decode_timestep": 0.03, "decode_noise_scale": 0.025})]
+WORK = "/kaggle/temp"; os.makedirs(WORK, exist_ok=True)
 t0 = time.time()
-for vname, repo, dt, nf, extra in VARIANTS:
+
+
+def log(*a):
+    print(round(time.time() - t0), "s |", *a, flush=True)
+
+
+urllib.request.urlretrieve(REPO_RAW + f"?t={int(t0)}", f"{WORK}/scene.py")
+log("scene.py fetched", os.path.getsize(f"{WORK}/scene.py"), "bytes")
+
+# Blender: portable Linux build (bundled Python, CUDA/OptiX kernels included)
+BL = None
+for ver in ["4.5.5", "4.5.4", "4.5.3", "4.5.2", "4.5.1", "4.5.0", "4.2.12", "4.2.9"]:
+    url = f"https://download.blender.org/release/Blender{ver.rsplit('.', 1)[0]}/blender-{ver}-linux-x64.tar.xz"
     try:
-        pipe = LTXImageToVideoPipeline.from_pretrained(repo, torch_dtype=dt)
-        pipe.text_encoder.to("cpu", torch.float32)
-        embs = {}
-        with torch.no_grad():
-            for name, _, _, prompt in CLIPS:
-                pe, pm, ne, nm = pipe.encode_prompt(prompt=f"{prompt}, {STYLE}", negative_prompt=NEG, do_classifier_free_guidance=True,
-                                                    device="cpu", dtype=torch.float32, max_sequence_length=128)
-                embs[name] = [t.to("cuda", dt) if t.is_floating_point() else t.to("cuda") for t in (pe, pm, ne, nm)]
-        pipe.text_encoder = None; gc.collect()
-        pipe.transformer.to("cuda"); pipe.vae.to("cuda", dt); pipe.vae.enable_tiling()
-        for name, img, box, _ in CLIPS:
-            src = glob.glob(f"/kaggle/input/**/{img}", recursive=True)[0]
-            pe, pm, ne, nm = embs[name]
-            fr = pipe(image=crop(src, box), prompt_embeds=pe, prompt_attention_mask=pm, negative_prompt_embeds=ne, negative_prompt_attention_mask=nm,
-                      width=W, height=H, num_frames=nf, num_inference_steps=40, guidance_scale=3.0,
-                      generator=torch.Generator("cuda").manual_seed(7), **extra).frames[0]
-            export_to_video(fr, f"{OUT}/{vname}_{name}.mp4", fps=24)
-            print("saved", vname, name, round(time.time() - t0), "s", flush=True)
-        del pipe; gc.collect(); torch.cuda.empty_cache()
+        log("download", url)
+        urllib.request.urlretrieve(url, f"{WORK}/bl.tar.xz")
+        with tarfile.open(f"{WORK}/bl.tar.xz") as t:
+            t.extractall(WORK)
+        BL = glob.glob(f"{WORK}/blender-{ver}-linux-x64/blender")[0]
+        break
     except Exception as e:
-        print("FAILED", vname, repr(e)[:300], flush=True)
-        gc.collect(); torch.cuda.empty_cache()
-print("done", round((time.time() - t0) / 60, 1), "min")
+        log("failed", ver, repr(e)[:120])
+assert BL, "no blender"
+os.remove(f"{WORK}/bl.tar.xz")
+for lib in ("libxrender1", "libxi6", "libxkbcommon0", "libsm6", "libxxf86vm1", "libgl1"):
+    subprocess.run(["bash", "-c", f"dpkg -s {lib} >/dev/null 2>&1 || (apt-get install -y -qq {lib} >/dev/null 2>&1)"])
+log("blender ready", BL)
+subprocess.run(["nvidia-smi", "-L"])
+
+
+def render(shape, gpu):
+    fr = f"{WORK}/frames_{shape}"
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu))
+    with open(f"{OUT}/{shape}_render.log", "w") as lf:
+        p = subprocess.run([BL, "-b", "--python-exit-code", "1", "-P", f"{WORK}/scene.py", "--",
+                            "--shape", shape, "--out", fr, "--samples", str(SAMPLES)], env=env, stdout=lf, stderr=subprocess.STDOUT)
+    if p.returncode != 0:
+        log("RENDER FAILED", shape); return
+    shutil.copy(f"{fr}/events.json", f"{OUT}/{shape}_events.log")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "30", "-i", f"{fr}/f%04d.png", "-c:v", "libx264",
+                    "-crf", "14", "-preset", "medium", "-pix_fmt", "yuv420p", f"{OUT}/{shape}.mp4"], check=False)
+    shutil.rmtree(fr, ignore_errors=True)
+    log("done", shape, os.path.getsize(f"{OUT}/{shape}.mp4") if os.path.exists(f"{OUT}/{shape}.mp4") else "NO MP4")
+
+
+queue = list(SHAPES)
+lock = threading.Lock()
+
+
+def worker(gpu):
+    while True:
+        with lock:
+            if not queue:
+                return
+            s = queue.pop(0)
+        log("gpu", gpu, "start", s)
+        render(s, gpu)
+
+
+ngpu = max(1, len([l for l in subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout.splitlines() if "GPU" in l]))
+ths = [threading.Thread(target=worker, args=(g,)) for g in range(ngpu)]
+[t.start() for t in ths]; [t.join() for t in ths]
+log("all done", sorted(os.listdir(OUT)))
