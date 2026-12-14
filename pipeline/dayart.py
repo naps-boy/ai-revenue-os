@@ -159,6 +159,7 @@ def plan(videos):
                 pr = clean(s["prompt"])
                 if v.get("model") == "3d":  # anime booru tags confuse the 3D model
                     pr = re.sub(r"\b(1girl|1boy|2girls|2boys|1other|solo|no humans|looking at viewer)\b,?\s*", "", pr)
+                    pr = re.sub(r"^\s*((scenery|child|old man|fox)\s*,\s*)+", "", pr)  # auto-added booru tags mislead the 3D model
                 out.append((f"{v['id']}_{si}_{r}", pr + ", " + look, 2000 + si * 10 + r, v["id"], si, r, neg))
     return out
 
