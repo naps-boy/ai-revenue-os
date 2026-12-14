@@ -235,6 +235,8 @@ def mat_simple(name, rgb, rough=0.3, metal=0.0, emit=0.0, coat=0.0):
     _set(b, "Coat Weight", coat)
     if emit:
         _set(b, "Emission Color", (*rgb, 1)); _set(b, "Emission Strength", emit)
+    if hasattr(m, "emission_sampling"):
+        m.emission_sampling = "NONE"  # glowing snow/star must not become hundreds of lights
     _MATS[key] = m
     return m
 
@@ -334,9 +336,19 @@ def setup_world_and_floor():
     import bmesh
     bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, radius=60, segments=64)
     me = bpy.data.meshes.new("floor"); bm.to_mesh(me); bm.free()
-    fm = mat_simple("floor", (0.62, 0.74, 0.92), rough=0.55)
-    fl = mesh_obj("floor", me, (0, 0, 0), fm)
-    fl.is_shadow_catcher = True
+    # floor = flat horizon colour (no shadow catcher: it cost ~40% render time); shards still read clearly on it
+    fm = bpy.data.materials.new("floor_flat")
+    fn, fl_links = _nodes(fm)
+    for n in list(fn):
+        fn.remove(n)
+    em = fn.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.42, 0.56, 0.82, 1); em.inputs["Strength"].default_value = 1.0
+    df = fn.new("ShaderNodeBsdfDiffuse"); df.inputs["Color"].default_value = (0.42, 0.56, 0.82, 1)
+    mx = fn.new("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.25
+    fl_links.new(em.outputs[0], mx.inputs[1]); fl_links.new(df.outputs[0], mx.inputs[2])
+    out = fn.new("ShaderNodeOutputMaterial"); fl_links.new(mx.outputs[0], out.inputs[0])
+    if hasattr(fm, "emission_sampling"):
+        fm.emission_sampling = "NONE"
+    mesh_obj("floor", me, (0, 0, 0), fm)
 
 
 def setup_lights_camera(scale, samples):
