@@ -3,8 +3,9 @@ loops with Blender Cycles on the T4s. Scene code: pipeline/ornaments/scene.py (f
 Output: /kaggle/working/motion/<shape>.mp4 (shatter half, silent) + <shape>_events.log (note timings, JSON)."""
 import glob, json, os, shutil, subprocess, sys, tarfile, threading, time, urllib.request
 
-SHAPES = ["santa", "reindeer", "snowman", "tree", "bell"]
-SAMPLES = 40
+SHAPES = ["santa", "reindeer", "snowman", "tree", "bell", "gingerbread", "penguin", "gift", "star", "wreath"]
+SAMPLES = 16
+SCALE = "0.6667"  # 720x1280, upscaled to 1080x1920 when encoding
 REPO_RAW = "https://raw.githubusercontent.com/naps-boy/ai-revenue-os/main/pipeline/ornaments/scene.py"
 OUT = "/kaggle/working/motion"; os.makedirs(OUT, exist_ok=True)
 WORK = "/kaggle/temp"; os.makedirs(WORK, exist_ok=True)
@@ -41,15 +42,21 @@ subprocess.run(["nvidia-smi", "-L"])
 
 def render(shape, gpu):
     fr = f"{WORK}/frames_{shape}"
-    env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu))
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu), REQUIRE_GPU="1")
     with open(f"{OUT}/{shape}_render.log", "w") as lf:
-        p = subprocess.run([BL, "-b", "--python-exit-code", "1", "-P", f"{WORK}/scene.py", "--",
-                            "--shape", shape, "--out", fr, "--samples", str(SAMPLES)], env=env, stdout=lf, stderr=subprocess.STDOUT)
+        p = subprocess.Popen([BL, "-b", "--python-exit-code", "1", "-P", f"{WORK}/scene.py", "--",
+                              "--shape", shape, "--out", fr, "--samples", str(SAMPLES), "--scale", SCALE], env=env, stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, text=True)
+        for line in p.stdout:
+            lf.write(line)
+            if any(k in line for k in ("render device", " frame ", "done ", "Error", "Traceback")):
+                log(shape, line.strip()[:160])
+        p.wait()
     if p.returncode != 0:
         log("RENDER FAILED", shape); return
     shutil.copy(f"{fr}/events.json", f"{OUT}/{shape}_events.log")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "30", "-i", f"{fr}/f%04d.png", "-c:v", "libx264",
-                    "-crf", "14", "-preset", "medium", "-pix_fmt", "yuv420p", f"{OUT}/{shape}.mp4"], check=False)
+                    "-vf", "scale=1080:1920:flags=lanczos", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuv420p", f"{OUT}/{shape}.mp4"], check=False)
     shutil.rmtree(fr, ignore_errors=True)
     log("done", shape, os.path.getsize(f"{OUT}/{shape}.mp4") if os.path.exists(f"{OUT}/{shape}.mp4") else "NO MP4")
 

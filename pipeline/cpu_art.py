@@ -12,7 +12,7 @@ import torch  # noqa: E402
 from diffusers import DiffusionPipeline  # noqa: E402
 from PIL import Image  # noqa: E402
 
-STYLE_3D = "3D Pixar style animated movie still, CGI render, soft cinematic lighting"
+STYLE_3D = "pixar 3d animation still, disney pixar movie character, 3d cartoon render, blender, octane render, stylized cute proportions, smooth shading"
 STYLE_2D = "storybook anime illustration, soft painterly lighting"
 
 

@@ -93,7 +93,8 @@ def main(src, ev_path, out):
     a[int(fwd * SR):int(fwd * SR) + L] += seg[:len(a) - int(fwd * SR)]
     for f in (1046.5, 1318.5, 1568.0):  # final 'ding' right at the loop point
         add(a, bell(f, 1.0, 0.22), total - 0.12)
-    a = a / max(1e-6, np.abs(a).max()) * 0.89
+    a = a / max(1e-6, np.sqrt(np.mean(a ** 2))) * 0.16  # RMS about -16 dBFS
+    a = np.tanh(a * 1.4) / np.tanh(1.4) * 0.95  # soft limiter
     tmp = tempfile.mkdtemp()
     write_wav(f"{tmp}/a.wav", a[:int(total * SR)])
     vf = (f"[0:v]split[f][r];[r]reverse,setpts=PTS/{REWIND_SPEED},fps={fps}[rw];[f][rw]concat=n=2:v=1:a=0,"
