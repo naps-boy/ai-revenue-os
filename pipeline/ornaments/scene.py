@@ -401,12 +401,11 @@ def setup_lights_camera(scale, samples):
 
 
 def key_vis(o, frame, before, after):
-    """Instant scale switch at `frame` (before -> after)."""
-    o.scale = (before,) * 3; o.keyframe_insert("scale", frame=max(0, frame - 1))
-    o.scale = (after,) * 3; o.keyframe_insert("scale", frame=frame)
-    for fc in _fcurves(o):
-        for kp in fc.keyframe_points:
-            kp.interpolation = "CONSTANT"
+    """Show/hide switch at `frame` (1 = visible). Uses hide_render, never scale 0: zero-scale instances have
+    singular transforms that make GPU (OptiX) ray traversal crawl."""
+    o.hide_render = not before; o.keyframe_insert("hide_render", frame=max(0, frame - 1))
+    o.hide_render = not after; o.keyframe_insert("hide_render", frame=frame)
+    o.hide_viewport = False
 
 
 def _fcurves(o):
@@ -540,10 +539,8 @@ def build(shape, frames_hint=None):
             sh = mesh_obj(f"sh{k}_{s}", shards[s % len(shards)], p, m if rnd.random() > 0.08 else silver)
             sh.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
             sc_ = rnd.uniform(0.7, 1.4)
-            sh.scale = (0,) * 3
-            sh.keyframe_insert("scale", frame=hit - 1)
             sh.scale = (sc_,) * 3
-            sh.keyframe_insert("scale", frame=hit)
+            key_vis(sh, hit, 0, 1)
             v = d * rnd.uniform(1.5, 3.8) + Vector((0, 0, rnd.uniform(0.3, 1.8)))
             v.y = min(v.y, 1.5)  # keep the burst in front, not hidden behind the figure
             _fall(sh, p, v, hit, nframes, g, rnd, spin=14)
