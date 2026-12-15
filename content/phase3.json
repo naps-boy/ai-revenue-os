@@ -1,8 +1,8 @@
 [
  {
-  "id": "OR-1214-5",
-  "date": "2026-12-14",
-  "slot": 5,
+  "id": "OR-1215-3",
+  "date": "2026-12-15",
+  "slot": 3,
   "phase": "phase3",
   "format": "ornament-loop",
   "shape": "santa",
@@ -22,9 +22,9 @@
   "made_for_kids": false
  },
  {
-  "id": "OR-1215-3",
+  "id": "OR-1215-5",
   "date": "2026-12-15",
-  "slot": 3,
+  "slot": 5,
   "phase": "phase3",
   "format": "ornament-loop",
   "shape": "reindeer",
@@ -44,9 +44,9 @@
   "made_for_kids": false
  },
  {
-  "id": "OR-1215-5",
+  "id": "OR-1215-6",
   "date": "2026-12-15",
-  "slot": 5,
+  "slot": 6,
   "phase": "phase3",
   "format": "ornament-loop",
   "shape": "snowman",
@@ -66,9 +66,9 @@
   "made_for_kids": false
  },
  {
-  "id": "OR-1215-6",
-  "date": "2026-12-15",
-  "slot": 6,
+  "id": "OR-1216-3",
+  "date": "2026-12-16",
+  "slot": 3,
   "phase": "phase3",
   "format": "ornament-loop",
   "shape": "tree",
@@ -88,9 +88,9 @@
   "made_for_kids": false
  },
  {
-  "id": "OR-1216-3",
+  "id": "OR-1216-5",
   "date": "2026-12-16",
-  "slot": 3,
+  "slot": 5,
   "phase": "phase3",
   "format": "ornament-loop",
   "shape": "bell",
@@ -110,9 +110,9 @@
   "made_for_kids": false
  },
  {
-  "id": "OR-1216-5",
+  "id": "OR-1216-6",
   "date": "2026-12-16",
-  "slot": 5,
+  "slot": 6,
   "phase": "phase3",
   "format": "ornament-loop",
   "shape": "gingerbread",
@@ -132,9 +132,9 @@
   "made_for_kids": false
  },
  {
-  "id": "OR-1216-6",
-  "date": "2026-12-16",
-  "slot": 6,
+  "id": "OR-1217-3",
+  "date": "2026-12-17",
+  "slot": 3,
   "phase": "phase3",
   "format": "ornament-loop",
   "shape": "penguin",
@@ -154,9 +154,9 @@
   "made_for_kids": false
  },
  {
-  "id": "OR-1217-3",
+  "id": "OR-1217-5",
   "date": "2026-12-17",
-  "slot": 3,
+  "slot": 5,
   "phase": "phase3",
   "format": "ornament-loop",
   "shape": "gift",
@@ -176,9 +176,9 @@
   "made_for_kids": false
  },
  {
-  "id": "OR-1217-5",
+  "id": "OR-1217-6",
   "date": "2026-12-17",
-  "slot": 5,
+  "slot": 6,
   "phase": "phase3",
   "format": "ornament-loop",
   "shape": "star",
@@ -198,9 +198,9 @@
   "made_for_kids": false
  },
  {
-  "id": "OR-1217-6",
-  "date": "2026-12-17",
-  "slot": 6,
+  "id": "OR-1218-3",
+  "date": "2026-12-18",
+  "slot": 3,
   "phase": "phase3",
   "format": "ornament-loop",
   "shape": "wreath",

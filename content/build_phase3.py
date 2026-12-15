@@ -11,10 +11,10 @@ EMOJI = {"santa": "🎅", "reindeer": "🦌", "snowman": "☃️", "tree": "🎄
 NAME = {"santa": "Santa", "reindeer": "Reindeer", "snowman": "Snowman", "tree": "Christmas Tree", "bell": "Christmas Bell",
         "gingerbread": "Gingerbread Man", "gift": "Christmas Present", "star": "Christmas Star", "penguin": "Penguin",
         "wreath": "Christmas Wreath"}
-PLAN = [("2026-12-14", 5, "santa"),
-        ("2026-12-15", 3, "reindeer"), ("2026-12-15", 5, "snowman"), ("2026-12-15", 6, "tree"),
-        ("2026-12-16", 3, "bell"), ("2026-12-16", 5, "gingerbread"), ("2026-12-16", 6, "penguin"),
-        ("2026-12-17", 3, "gift"), ("2026-12-17", 5, "star"), ("2026-12-17", 6, "wreath")]
+PLAN = [("2026-12-15", 3, "santa"), ("2026-12-15", 5, "reindeer"), ("2026-12-15", 6, "snowman"),
+        ("2026-12-16", 3, "tree"), ("2026-12-16", 5, "bell"), ("2026-12-16", 6, "gingerbread"),
+        ("2026-12-17", 3, "penguin"), ("2026-12-17", 5, "gift"), ("2026-12-17", 6, "star"),
+        ("2026-12-18", 3, "wreath")]
 CAPTIONS = ["Wait for the rebuild 👀", "Watch it till the end 👀", "The rebuild is so satisfying 😌",
             "Which one should shatter next? 👇", "Turn the sound on 🔊"]
 TAGS = ["#satisfying", "#christmas", "#jinglebells", "#oddlysatisfying", "#asmr", "#3danimation", "#christmasvibes"]
