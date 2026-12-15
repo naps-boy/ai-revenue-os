@@ -3,7 +3,7 @@ loops with Blender Cycles on the T4s. Scene code: pipeline/ornaments/scene.py (f
 Output: /kaggle/working/motion/<shape>.mp4 (shatter half, silent) + <shape>_events.log (note timings, JSON)."""
 import glob, json, os, shutil, subprocess, sys, tarfile, threading, time, urllib.request
 
-SHAPES = ["santa", "reindeer", "snowman", "tree", "bell", "gingerbread", "penguin", "gift", "star", "wreath"]
+SHAPES = ["santa"]  # quick batch: post today; the other 9 follow in the next run
 SAMPLES = 16
 SCALE = "0.6667"  # 720x1280, upscaled to 1080x1920 when encoding
 REPO_RAW = "https://raw.githubusercontent.com/naps-boy/ai-revenue-os/main/pipeline/ornaments/scene.py"
@@ -40,28 +40,44 @@ log("blender ready", BL)
 subprocess.run(["nvidia-smi", "-L"])
 
 
-def render(shape, gpu):
+def render_chunk(shape, gpu, lo, hi):
     fr = f"{WORK}/frames_{shape}"
     env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu), REQUIRE_GPU="1")
-    with open(f"{OUT}/{shape}_render.log", "w") as lf:
+    with open(f"{OUT}/{shape}_{lo}_render.log", "w") as lf:
         p = subprocess.Popen([BL, "-b", "--python-exit-code", "1", "-P", f"{WORK}/scene.py", "--",
-                              "--shape", shape, "--out", fr, "--samples", str(SAMPLES), "--scale", SCALE], env=env, stdout=subprocess.PIPE,
-                             stderr=subprocess.STDOUT, text=True)
+                              "--shape", shape, "--out", fr, "--samples", str(SAMPLES), "--scale", SCALE,
+                              "--frames", f"{lo}-{hi}"], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         for line in p.stdout:
             lf.write(line)
             if any(k in line for k in ("render device", " frame ", "done ", "Error", "Traceback")):
-                log(shape, line.strip()[:160])
+                log(shape, lo, line.strip()[:160])
         p.wait()
     if p.returncode != 0:
-        log("RENDER FAILED", shape); return
+        log("RENDER FAILED", shape, lo)
+
+
+def encode(shape):
+    fr = f"{WORK}/frames_{shape}"
+    if not os.path.exists(f"{fr}/events.json"):
+        log("no frames", shape); return
     shutil.copy(f"{fr}/events.json", f"{OUT}/{shape}_events.log")
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "30", "-i", f"{fr}/f%04d.png", "-c:v", "libx264",
-                    "-vf", "scale=1080:1920:flags=lanczos", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuv420p", f"{OUT}/{shape}.mp4"], check=False)
-    shutil.rmtree(fr, ignore_errors=True)
+    n = json.load(open(f"{fr}/events.json"))["frames"]
+    missing = [f for f in range(n) if not os.path.exists(f"{fr}/f{f:04d}.png")]
+    if missing:
+        log("MISSING FRAMES", shape, len(missing)); return
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "30", "-i", f"{fr}/f%04d.png",
+                    "-vf", "scale=1080:1920:flags=lanczos", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuv420p",
+                    f"{OUT}/{shape}.mp4"], check=False)
     log("done", shape, os.path.getsize(f"{OUT}/{shape}.mp4") if os.path.exists(f"{OUT}/{shape}.mp4") else "NO MP4")
 
 
-queue = list(SHAPES)
+ngpu = max(1, len([l for l in subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout.splitlines() if "GPU" in l]))
+NFR = 330  # frames per figure (scene.py: lead + 26 notes + tail at 30 fps)
+queue = []
+for s in SHAPES:  # every figure is split across all GPUs, so figures finish one after another
+    step = -(-NFR // ngpu)
+    for k in range(ngpu):
+        queue.append((s, k * step, min(NFR, (k + 1) * step) - 1))
 lock = threading.Lock()
 
 
@@ -70,12 +86,13 @@ def worker(gpu):
         with lock:
             if not queue:
                 return
-            s = queue.pop(0)
-        log("gpu", gpu, "start", s)
-        render(s, gpu)
+            s, lo, hi = queue.pop(0)
+        log("gpu", gpu, "start", s, lo, hi)
+        render_chunk(s, gpu, lo, hi)
 
 
-ngpu = max(1, len([l for l in subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout.splitlines() if "GPU" in l]))
 ths = [threading.Thread(target=worker, args=(g,)) for g in range(ngpu)]
 [t.start() for t in ths]; [t.join() for t in ths]
+for s in SHAPES:
+    encode(s)
 log("all done", sorted(os.listdir(OUT)))
