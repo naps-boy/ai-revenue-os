@@ -6,7 +6,7 @@ draws the shattering half; assemble.py adds the rewind (rebuild) half so the vid
 
 Works with bpy 4.2+ (pip install bpy). Uses every GPU Cycles can see, else the CPU.
 """
-import argparse, math, os, random, sys, json
+import argparse, math, os, random, sys, json, zlib
 
 import bpy
 from mathutils import Vector, Euler
@@ -522,7 +522,7 @@ def build(shape, frames_hint=None):
     ringm = make_sphere_mesh("loop", 0.06, 12, 8)
     silver = mat_simple("capsilver", (0.88, 0.88, 0.9), rough=0.25, metal=1)
     shards = make_shard_meshes()
-    rnd = random.Random(hash(shape) & 0xffff)
+    rnd = random.Random(zlib.crc32(shape.encode()))  # same in every process (hash() is salted per run)
     g = 9.8 * 1.5
     events = []
     for k, ((x, z, st), (t, note)) in enumerate(zip(orn, notes)):
