@@ -1,0 +1,28 @@
+[
+ {
+  "id": "CA-1216-4",
+  "date": "2026-12-16",
+  "slot": 4,
+  "phase": "phase3",
+  "format": "carousel",
+  "title": "Which Glass Ornament Figure Is Your Favourite? 🎄 1, 2, 3, 4 or 5",
+  "caption": "Which one is your favourite? Comment 1–5 👇🎄",
+  "hashtags": [
+   "#christmas",
+   "#satisfying",
+   "#3danimation",
+   "#christmasdecor",
+   "#christmasvibes",
+   "#ornaments"
+  ],
+  "images": [
+   "https://raw.githubusercontent.com/naps-boy/ai-revenue-os/main/carousels/CA-1216-4/1.jpg",
+   "https://raw.githubusercontent.com/naps-boy/ai-revenue-os/main/carousels/CA-1216-4/2.jpg",
+   "https://raw.githubusercontent.com/naps-boy/ai-revenue-os/main/carousels/CA-1216-4/3.jpg",
+   "https://raw.githubusercontent.com/naps-boy/ai-revenue-os/main/carousels/CA-1216-4/4.jpg",
+   "https://raw.githubusercontent.com/naps-boy/ai-revenue-os/main/carousels/CA-1216-4/5.jpg"
+  ],
+  "ai_label": true,
+  "made_for_kids": false
+ }
+]

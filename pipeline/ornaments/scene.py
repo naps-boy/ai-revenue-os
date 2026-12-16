@@ -279,6 +279,26 @@ def make_cyl_mesh(name, r, h, seg=24):
     return me
 
 
+ORN = "ball"  # "ball" = round ornaments, "bell" = glass bell ornaments (set by --orn)
+
+
+def make_bell_mesh(name="bellorn", seg=48):
+    """Christmas-bell shaped ornament, about the size of a ball ornament (mouth down, crown at +0.42)."""
+    import bmesh
+    prof = [(0.001, 0.42), (0.16, 0.41), (0.22, 0.34), (0.25, 0.2), (0.28, 0.02), (0.34, -0.18),
+            (0.45, -0.34), (0.52, -0.42), (0.5, -0.47), (0.44, -0.44), (0.001, -0.3)]
+    bm = bmesh.new()
+    vs = [bm.verts.new((r, 0, z)) for r, z in prof]
+    es = [bm.edges.new((a, b)) for a, b in zip(vs, vs[1:])]
+    bmesh.ops.spin(bm, geom=vs + es, angle=2 * math.pi, steps=seg, axis=(0, 0, 1), cent=(0, 0, 0))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+    for f in bm.faces:
+        f.smooth = True
+    bm.normal_update()
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    return me
+
+
 def make_cone_mesh(name, r1, r2, h, seg=24):
     import bmesh
     bm = bmesh.new()
@@ -517,7 +537,8 @@ def build(shape, frames_hint=None):
     sc = bpy.context.scene
     sc.frame_start, sc.frame_end = 0, nframes - 1
     setup_world_and_floor()
-    sph = make_sphere_mesh("orn", R)
+    sph = make_bell_mesh() if ORN == "bell" else make_sphere_mesh("orn", R)
+    clap = make_sphere_mesh("clap", 0.1, 16, 8)
     capm = make_cyl_mesh("cap", 0.13, 0.16)
     ringm = make_sphere_mesh("loop", 0.06, 12, 8)
     silver = mat_simple("capsilver", (0.88, 0.88, 0.9), rough=0.25, metal=1)
@@ -530,7 +551,15 @@ def build(shape, frames_hint=None):
         m = mat_style(st)
         jitter_y = rnd.uniform(-0.15, 0.15)
         o = mesh_obj(f"orn{k}", sph, (x, jitter_y, z), m)
-        o.rotation_euler = Euler((rnd.uniform(-.3, .3), rnd.uniform(-.3, .3), rnd.uniform(0, 6.28)))
+        if ORN == "bell":
+            o.rotation_euler = Euler((0, 0, rnd.uniform(0, 6.28)))
+            # each bell rings (swings) just before it breaks
+            for df, ang in ((-9, 0.0), (-6, 0.3), (-3, -0.3), (-1, 0.15)):
+                o.rotation_euler[1] = ang; o.keyframe_insert("rotation_euler", frame=max(0, hit + df))
+            cl = mesh_obj(f"clap{k}", clap, (x, jitter_y, z - 0.36), silver)
+            key_vis(cl, hit, 1, 0)
+        else:
+            o.rotation_euler = Euler((rnd.uniform(-.3, .3), rnd.uniform(-.3, .3), rnd.uniform(0, 6.28)))
         cap = mesh_obj(f"cap{k}", capm, (x, jitter_y, z + R + 0.04), silver)
         lp = mesh_obj(f"loop{k}", ringm, (x, jitter_y, z + R + 0.15), silver)
         key_vis(o, hit, 1, 0); key_vis(lp, hit, 1, 0)
@@ -609,8 +638,11 @@ def main():
     ap.add_argument("--samples", type=int, default=48)
     ap.add_argument("--frames", default="")
     ap.add_argument("--step", type=int, default=1)
+    ap.add_argument("--orn", default="ball", choices=["ball", "bell"])
     a = ap.parse_args(argv)
     clear()
+    global ORN
+    ORN = a.orn
     events, nframes = build(a.shape)
     setup_lights_camera(a.scale, a.samples)
     os.makedirs(a.out, exist_ok=True)

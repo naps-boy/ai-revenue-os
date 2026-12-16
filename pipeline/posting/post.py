@@ -59,7 +59,39 @@ def _hosted_url(meta):
     return f"https://github.com/{repo}/releases/download/{tag}/{meta['id']}.mp4" if tag and repo else None
 
 
+def instagram_carousel(meta, dry):
+    """Photo carousel (2-10 JPEGs at public URLs in meta['images'])."""
+    if dry:
+        return "dry-run"
+    ig, tok = os.environ["META_IG_USER_ID"], os.environ["META_PAGE_TOKEN"]
+    kids = []
+    for url in meta["images"][:10]:
+        r = requests.post(f"{GRAPH}/{ig}/media", data={"image_url": url, "is_carousel_item": "true",
+                                                      "access_token": tok}).json()
+        if "id" not in r:
+            raise RuntimeError(f"carousel item {url}: {r}")
+        kids.append(r["id"])
+    r = requests.post(f"{GRAPH}/{ig}/media", data={"media_type": "CAROUSEL", "children": ",".join(kids),
+                                                  "caption": caption_text(meta)[:2200], "access_token": tok}).json()
+    if "id" not in r:
+        raise RuntimeError(f"carousel container: {r}")
+    cid = r["id"]
+    for _ in range(30):
+        st = requests.get(f"{GRAPH}/{cid}", params={"fields": "status_code", "access_token": tok}).json()
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") == "ERROR":
+            raise RuntimeError(st)
+        time.sleep(5)
+    pub = requests.post(f"{GRAPH}/{ig}/media_publish", data={"creation_id": cid, "access_token": tok}).json()
+    if "id" not in pub:
+        raise RuntimeError(f"publish: {pub}")
+    return pub["id"]
+
+
 def instagram(meta, dry):
+    if meta.get("images"):
+        return instagram_carousel(meta, dry)
     if dry:
         return "dry-run"
     ig, tok = os.environ["META_IG_USER_ID"], os.environ["META_PAGE_TOKEN"]
@@ -95,7 +127,29 @@ def instagram(meta, dry):
 
 
 # ---------------- Facebook Page Reels ----------------
+def facebook_photos(meta, dry):
+    """Multi-photo Page post from public image URLs in meta['images']."""
+    if dry:
+        return "dry-run"
+    page, tok = os.environ["META_PAGE_ID"], os.environ["META_PAGE_TOKEN"]
+    ids = []
+    for url in meta["images"][:10]:
+        r = requests.post(f"{GRAPH}/{page}/photos", data={"url": url, "published": "false", "access_token": tok}).json()
+        if "id" not in r:
+            raise RuntimeError(f"photo {url}: {r}")
+        ids.append(r["id"])
+    data = {"message": caption_text(meta)[:5000], "access_token": tok}
+    for i, pid in enumerate(ids):
+        data[f"attached_media[{i}]"] = json.dumps({"media_fbid": pid})
+    r = requests.post(f"{GRAPH}/{page}/feed", data=data).json()
+    if "id" not in r:
+        raise RuntimeError(f"feed: {r}")
+    return r["id"]
+
+
 def facebook(meta, dry):
+    if meta.get("images"):
+        return facebook_photos(meta, dry)
     if dry:
         return "dry-run"
     page, tok = os.environ["META_PAGE_ID"], os.environ["META_PAGE_TOKEN"]
