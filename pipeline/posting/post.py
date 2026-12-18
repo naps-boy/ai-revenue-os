@@ -174,7 +174,12 @@ if __name__ == "__main__":
     a = ap.parse_args()
     meta = json.load(open(a.meta))
     results = {}
+    pf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "paused.txt")
+    paused = {l.split("#")[0].strip() for l in open(pf)} - {""} if os.path.exists(pf) else set()
     for name in a.only.split(","):
+        if name in paused:
+            results[name] = "PAUSED"  # see pipeline/posting/paused.txt
+            continue
         try:
             results[name] = TARGETS[name](meta, a.dry_run)
         except Exception as e:  # one platform failing must not stop the others
