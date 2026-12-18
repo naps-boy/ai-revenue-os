@@ -1,1 +1,1 @@
-﻿# platforms listed here are skipped by post.py (one per line). Empty = all on.
+﻿youtube  # Dec 18 09:41 UTC: upload API still says the account is suspended
