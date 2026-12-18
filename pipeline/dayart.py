@@ -198,7 +198,15 @@ def flip_plan(vids, pl):
 
 
 def prepare(jobs, kdir):
-    vids = json.load(open(jobs)); os.makedirs(kdir, exist_ok=True)
+    vids = [v for v in json.load(open(jobs)) if v.get("shots")]  # ornament loops render on this runner (render())
+    os.makedirs(kdir, exist_ok=True)
+    if not vids:  # nothing to draw: a tiny CPU kernel keeps the workflow's Kaggle step quick and green
+        open(os.path.join(kdir, "gen_day.py"), "w").write("import os\nos.makedirs('/kaggle/working/day', exist_ok=True)\nopen('/kaggle/working/day/none.txt','w').write('no story art today')\n")
+        json.dump({"id": f"{KUSER}/hollyhop-day", "title": "hollyhop-day", "code_file": "gen_day.py", "language": "python",
+                   "kernel_type": "script", "is_private": True, "enable_gpu": False, "enable_internet": False,
+                   "dataset_sources": [], "competition_sources": [], "kernel_sources": []},
+                  open(os.path.join(kdir, "kernel-metadata.json"), "w"))
+        print("no story videos - CPU no-op kernel"); return
     pl = plan(vids)
     is3d = {v["id"] for v in vids if v.get("model") == "3d"}
     jl = [(n, p, sd, neg) for n, p, sd, v, _s, _r, neg in pl if v not in is3d]
@@ -334,6 +342,55 @@ def resound(jobs, video_dir, dist):
             print("FAILED", v["id"], repr(e))
 
 
+def render_ornament(v, out):
+    """Ornament-figure loop, rendered with Blender (pip bpy) on this machine's CPU, then sound + rewind loop."""
+    import subprocess, tempfile, glob
+    try:
+        import bpy  # noqa: F401
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "bpy"], check=True)
+    tmp = tempfile.mkdtemp()
+    fr = os.path.join(tmp, "frames")
+    scene = os.path.join(HERE, "ornaments", "scene.py")
+    subprocess.run([sys.executable, scene, "--shape", v["shape"], "--orn", v.get("orn", "ball"), "--out", fr,
+                    "--scale", os.environ.get("ORN_SCALE", "0.5"), "--samples", os.environ.get("ORN_SAMPLES", "8")], check=True)
+    raw = os.path.join(tmp, "raw.mp4")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "30", "-i", os.path.join(fr, "f%04d.png"),
+                    "-vf", "scale=1080:1920:flags=lanczos", "-c:v", "libx264", "-crf", "16", "-preset", "veryfast",
+                    "-pix_fmt", "yuv420p", raw], check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, "ornaments", "assemble.py"), raw, os.path.join(fr, "events.json"), out], check=True)
+
+
+def render_carousel(v, out):
+    """Picture post: the YouTube/TikTok copy is a slideshow of the same images with Jingle Bells on bells."""
+    import subprocess, tempfile, urllib.request
+    import numpy as np
+    from PIL import Image
+    sys.path.insert(0, os.path.join(HERE, "ornaments"))
+    import assemble as asm
+    tmp = tempfile.mkdtemp(); pics = []
+    for i, url in enumerate(v["images"]):
+        p = os.path.join(tmp, f"{i}.jpg"); urllib.request.urlretrieve(url, p)
+        im = Image.open(p).convert("RGB"); bg = im.resize((1080, 1920)).filter(__import__("PIL.ImageFilter", fromlist=["x"]).GaussianBlur(40))
+        fg = im.resize((1080, int(im.height * 1080 / im.width))); bg.paste(fg, (0, (1920 - fg.height) // 2))
+        q = os.path.join(tmp, f"{i}.png"); bg.save(q); pics.append(q)
+    per = 2.8; n = len(pics); dur = per * n - 0.4 * (n - 1)
+    a = np.zeros(int((dur + .5) * asm.SR)); rng = np.random.default_rng(3); t = .3; beat = 60 / 160
+    MELODY = [("E5", 1), ("E5", 1), ("E5", 2), ("E5", 1), ("E5", 1), ("E5", 2), ("E5", 1), ("G5", 1), ("C5", 1.5), ("D5", .5), ("E5", 4)]
+    for nt, b_ in MELODY * 2:
+        if t > dur - .8: break
+        asm.add(a, asm.bell(asm.NOTE_HZ[nt], amp=.5), t); t += b_ * beat
+    a = a / max(1e-6, np.sqrt(np.mean(a ** 2))) * .14; a = np.tanh(a * 1.4) / np.tanh(1.4) * .9
+    wav = os.path.join(tmp, "m.wav"); asm.write_wav(wav, a)
+    args = []; [args.extend(["-loop", "1", "-t", str(per), "-i", q]) for q in pics]
+    chain, last = [], "[0]"
+    for i in range(1, n):
+        chain.append(f"{last}[{i}]xfade=transition=slideleft:duration=0.4:offset={i * (per - .4):.2f}[x{i}]"); last = f"[x{i}]"
+    fc = ";".join(chain) + f";{last}format=yuv420p,fps=30[v]" if chain else "[0]format=yuv420p,fps=30[v]"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *args, "-i", wav, "-filter_complex", fc, "-map", "[v]", "-map", f"{n}:a",
+                    "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-c:a", "aac", "-shortest", out], check=True)
+
+
 def render(jobs, imgdir, dist):
     sys.path.insert(0, HERE)
     import stillshort
@@ -341,22 +398,24 @@ def render(jobs, imgdir, dist):
     for v in json.load(open(jobs)):
         out = os.path.join(dist, f"{v['id']}.mp4")
         try:
-            stillshort.render(spec_for(v, imgdir), out)
+            if v.get("format") == "ornament-loop":
+                render_ornament(v, out)
+            elif v.get("format") == "carousel":
+                render_carousel(v, out)
+            else:
+                stillshort.render(spec_for(v, imgdir), out)
         except Exception as e:  # one broken video must not stop the day
             print("FAILED", v["id"], repr(e)); continue
-        meta = {k: v[k] for k in ("id", "title", "caption", "hashtags", "date", "slot")}
+        meta = {k: v[k] for k in ("id", "title", "caption", "hashtags", "date", "slot") if k in v}
+        for k in ("format", "images", "ai_label", "made_for_kids"):
+            if k in v:
+                meta[k] = v[k]
         meta["file"] = f"dist/{v['id']}.mp4"
         json.dump(meta, open(os.path.join(dist, f"{v['id']}.json"), "w"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
-    if len(sys.argv) > 2 and sys.argv[2].endswith(".json") and os.path.exists(sys.argv[2]):
-        _all = json.load(open(sys.argv[2]))
-        _drawn = [v for v in _all if v.get("shots")]  # ornament loops / picture posts are made elsewhere
-        if len(_drawn) != len(_all):
-            print("dayart: skipping", [v["id"] for v in _all if not v.get("shots")])
-            json.dump(_drawn, open(sys.argv[2], "w"), ensure_ascii=False)
     if cmd == "prepare":
         prepare(sys.argv[2], sys.argv[3])
     elif cmd == "render":
