@@ -1,1 +1,1 @@
-youtube  # Dec 18: YouTube says the channel's account is suspended; uploads paused until the owner resolves it
+﻿# platforms listed here are skipped by post.py (one per line). Empty = all on.
