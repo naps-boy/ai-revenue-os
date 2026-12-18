@@ -351,6 +351,12 @@ def render(jobs, imgdir, dist):
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
+    if len(sys.argv) > 2 and sys.argv[2].endswith(".json") and os.path.exists(sys.argv[2]):
+        _all = json.load(open(sys.argv[2]))
+        _drawn = [v for v in _all if v.get("shots")]  # ornament loops / picture posts are made elsewhere
+        if len(_drawn) != len(_all):
+            print("dayart: skipping", [v["id"] for v in _all if not v.get("shots")])
+            json.dump(_drawn, open(sys.argv[2], "w"), ensure_ascii=False)
     if cmd == "prepare":
         prepare(sys.argv[2], sys.argv[3])
     elif cmd == "render":

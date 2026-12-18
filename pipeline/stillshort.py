@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 W, H, FPS, SR = 1080, 1920, 30, 24000
 FONT = os.environ.get("CAPTION_FONT", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+NOTEXT = True
 KDIR = os.environ.get("KOKORO_DIR", "/home/claude/tts")
 YELLOW, WHITE = (255, 214, 64), (255, 255, 255)
 
@@ -229,6 +230,8 @@ def chunks(text, n=3):
 
 
 def render(spec, out, video_in=None):
+    global NOTEXT
+    NOTEXT = not spec.get("text", False)  # owner, Dec 16: no writing on the videos (opt back in with "text": true)
     """video_in: an already-rendered video whose pictures are kept; only its sound is rebuilt."""
     rng = random.Random(3)
     art = spec["art_dir"]
@@ -345,11 +348,11 @@ def render(spec, out, video_in=None):
             # vignette for drama
             d = ImageDraw.Draw(fr)
             bt = s.get("beat", 0)
-            if caps and (tt - t0) >= bt + .1:
+            if caps and not NOTEXT and (tt - t0) >= bt + .1:
                 uu = ((tt - t0) - bt) / max(.1, s["dur"] - bt)
                 ci = min(len(caps) - 1, int(uu * len(caps) * 1.05))
                 caption(d, caps[ci], int(H * .64), s.get("size", 90), set(spec.get("hl", [])))
-            if tt < spec.get("hook_secs", 2.4) and spec.get("hook"):
+            if tt < spec.get("hook_secs", 2.4) and spec.get("hook") and not NOTEXT:
                 f = font(58); txt = plain(spec["hook"])
                 lines = []
                 cur = ""
@@ -361,7 +364,7 @@ def render(spec, out, video_in=None):
                 d.rounded_rectangle((60, 170, W - 60, 170 + bh), 28, fill=(15, 20, 45))
                 for li, l in enumerate(lines):
                     d.text(((W - d.textlength(l, font=f)) / 2, 195 + li * 74), l, font=f, fill=WHITE)
-            if s.get("card"):
+            if s.get("card") and not NOTEXT:
                 k = min(1, fi / 8)
                 for li, (txt, sz, col) in enumerate(s["card"]):
                     txt = plain(txt)

@@ -1,0 +1,792 @@
+[
+ {
+  "id": "ST-1218-2",
+  "date": "2026-12-18",
+  "slot": 2,
+  "phase": "phase3",
+  "category": "p3-town",
+  "title": "Every Present Shows What It Really Cost",
+  "hook": "In this village, every present shows what it REALLY cost",
+  "question": "What would your tag say?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "close-up of a christmas gift tag hanging from a red present, glowing golden letters appearing on the tag, snowy village window behind, magical sparkles",
+    "narration": "In Hollyhop Village, every Christmas present has a tag that shows what it really cost. Not the money. The real price."
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, opening a small present from a classmate, reading the glowing tag, surprised face, cozy living room, christmas lights",
+    "narration": "My friend's tag said: three weeks of lunch money. She'd skipped lunch to buy it."
+   },
+   {
+    "type": "V",
+    "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, holding up a hand-carved wooden toy horse with a glowing tag, proud smile, clock workshop, lamp light",
+    "narration": "Grandpa's tag said: forty nights of carving after I fell asleep."
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, holding a tiny lumpy present wrapped in leaves, a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, sitting beside her looking shy, fireplace glow",
+    "narration": "Then Bramble gave me his. A lumpy little thing wrapped in leaves.",
+    "beat": 0.5
+   },
+   {
+    "type": "V",
+    "prompt": "close-up of a christmas gift tag glowing with golden letters, tiny paw print on it, snowy background, emotional lighting",
+    "narration": "The tag said: everything I had.",
+    "beat": 0.6,
+    "sfx": [
+     "heartbeat@0"
+    ]
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, looking at a single shiny acorn in her mittens, tears in her eyes, smiling, a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, warm firelight",
+    "narration": "Inside was one acorn. His winter food. The only one he'd found all month."
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, hugging a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, watching from the snowy window outside and smiling, cozy room, christmas lights",
+    "narration": "It was the cheapest present I got that year. And the most expensive one anyone ever gave me."
+   }
+  ],
+  "caption": "The cheapest gift. The most expensive tag. 🎁\n\nWhat would your tag say?",
+  "hashtags": [
+   "#christmas",
+   "#christmasstory",
+   "#storytime",
+   "#animation",
+   "#hollyhopvillage",
+   "#emotional",
+   "#wholesome"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Hollyhop Rule Story",
+  "look": "3D animated Christmas movie still, Pixar-style CGI render, cozy snowy storybook village, warm golden window light, soft global illumination, subsurface scattering, ultra detailed, 8k",
+  "voice": "af_heart",
+  "music": "cozy_village",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
+  "moves": [
+   "eyes blinking softly",
+   "slight head movement",
+   "warm light flickering"
+  ],
+  "source_script": "P3-1214-5"
+ },
+ {
+  "id": "SA-1218-4",
+  "date": "2026-12-18",
+  "slot": 4,
+  "phase": "phase3",
+  "category": "p3-santa",
+  "title": "Santa's Message to Last-Minute Shoppers",
+  "hook": "Santa's message to everyone who hasn't bought gifts yet",
+  "question": "Tag the last-minute shopper",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, sitting at a desk covered in finished wrapped presents, looking at viewer, unimpressed raised eyebrow, workshop",
+    "narration": "I've known about Christmas for 1,700 years. You've known for 365 days."
+   },
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, holding a phone showing a shopping cart, squinting at it, judgmental face, workshop lights",
+    "narration": "And yet here you are. December 15th. Adding socks to your cart at 2 a.m."
+   },
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, giving a big thumbs up with a cheeky grin, elves laughing in background, christmas lights",
+    "narration": "Don't worry. I'll be over here. Done. Relaxed. Eating your cookies. Merry Christmas!"
+   }
+  ],
+  "caption": "Santa is done shopping. Are you? 🎅\n\nTag the last-minute shopper",
+  "hashtags": [
+   "#santa",
+   "#christmas",
+   "#funny",
+   "#comedy",
+   "#santaclaus",
+   "#relatable",
+   "#christmasmemes"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Funny Santa",
+  "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
+  "voice": "am_santa",
+  "music": "joyful_payoff",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
+  "moves": [
+   "eyes blinking softly",
+   "slight smile, head tilting a little",
+   "hand moving gently",
+   "warm light flickering"
+  ],
+  "card_sub": "Tag them below",
+  "source_script": "P3-1215-6"
+ },
+ {
+  "id": "ST-1219-1",
+  "date": "2026-12-19",
+  "slot": 1,
+  "phase": "phase3",
+  "category": "p3-town",
+  "title": "Every 'I Love You' Lights a Bulb",
+  "hook": "In this village, every 'I love you' lights a bulb on your house",
+  "question": "Who would light up your house?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "a snowy storybook village at night, houses covered in glowing christmas bulbs, one small house completely dark, magical",
+    "narration": "In Hollyhop Village, every time someone says I love you, a light bulb turns on somewhere on your house."
+   },
+   {
+    "type": "V",
+    "prompt": "a huge glowing house covered in thousands of warm christmas lights, families cheering outside, snow",
+    "narration": "The baker's house glows so bright you can see it from the hills."
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, standing in the snow looking sadly at a small dark house with only three tiny glowing bulbs, night",
+    "narration": "Ours had three bulbs. Just three. I counted them every night."
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, peeking through a crack in a workshop door at night, curious, lantern light",
+    "narration": "On Christmas Eve, I heard Grandpa in his workshop. Talking to someone.",
+    "beat": 0.5,
+    "sfx": [
+     "heartbeat@0"
+    ]
+   },
+   {
+    "type": "V",
+    "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, sitting alone at a workbench at night, holding an old photo of a smiling woman, whispering, tear on cheek, lamp light",
+    "narration": "He was holding Grandma's photo. Whispering I love you. Over and over. Every night for six years."
+   },
+   {
+    "type": "V",
+    "prompt": "an old attic full of thousands of glowing christmas bulbs, warm light pouring through the roof boards, magical",
+    "narration": "The lights weren't missing. They were all in the attic, where he whispered it."
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, hugging a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, the whole little house suddenly blazing with warm christmas lights, santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, smiling from a sleigh in the sky",
+    "narration": "So I hugged him and said it too. That night our whole house lit up. Brighter than the baker's."
+   }
+  ],
+  "caption": "Three bulbs. Until Christmas Eve. 💡\n\nWho would light up your house?",
+  "hashtags": [
+   "#christmas",
+   "#christmasstory",
+   "#storytime",
+   "#animation",
+   "#hollyhopvillage",
+   "#emotional",
+   "#wholesome"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Hollyhop Rule Story",
+  "look": "3D animated Christmas movie still, Pixar-style CGI render, cozy snowy storybook village, warm golden window light, soft global illumination, subsurface scattering, ultra detailed, 8k",
+  "voice": "af_heart",
+  "music": "cozy_village",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
+  "moves": [
+   "eyes blinking softly",
+   "slight head movement",
+   "warm light flickering"
+  ],
+  "source_script": "P3-1215-5"
+ },
+ {
+  "id": "SA-1219-2",
+  "date": "2026-12-19",
+  "slot": 2,
+  "phase": "phase3",
+  "category": "p3-santa",
+  "title": "Santa's Message to Short People",
+  "hook": "Santa has a message for all my short friends…",
+  "question": "Tag your short friend",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, leaning down toward the camera with a warm smile, hands on knees, workshop full of toys",
+    "narration": "To all my short friends out there. I see you. I respect you."
+   },
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, holding up an official-looking scroll application form, raising eyebrows, cheeky grin, elves peeking behind",
+    "narration": "And I just want you to know: my elves have already sent you an application."
+   },
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, laughing hard, belly shaking, elves laughing too, christmas lights",
+    "narration": "Dental plan. Free cookies. And finally, people your own height. Ho ho ho!"
+   }
+  ],
+  "caption": "Santa is recruiting. 🎅\n\nTag your short friend",
+  "hashtags": [
+   "#santa",
+   "#christmas",
+   "#funny",
+   "#comedy",
+   "#santaclaus",
+   "#relatable",
+   "#christmasmemes"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Funny Santa",
+  "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
+  "voice": "am_santa",
+  "music": "joyful_payoff",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
+  "moves": [
+   "eyes blinking softly",
+   "slight smile, head tilting a little",
+   "hand moving gently",
+   "warm light flickering"
+  ],
+  "card_sub": "Tag them below",
+  "source_script": "P3-1216-6"
+ },
+ {
+  "id": "ST-1220-1",
+  "date": "2026-12-20",
+  "slot": 1,
+  "phase": "phase3",
+  "category": "p3-town",
+  "title": "'When I Was Your Age' Makes You That Age",
+  "hook": "In this village, saying 'when I was your age' makes you that age",
+  "question": "What would you do as a kid again?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, wagging his finger and lecturing, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, rolling her eyes, cozy clock workshop, lamp light",
+    "narration": "In Hollyhop Village, if you say when I was your age, you instantly become that age. For one whole day."
+   },
+   {
+    "type": "V",
+    "prompt": "a magical burst of golden sparkles swirling around an old man in a workshop, mid transformation, glowing",
+    "narration": "Grandpa forgot. He said it at breakfast."
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old boy with curly white hair, round brass glasses too big for his face, oversized brown wool waistcoat, standing in a workshop, shocked face",
+    "narration": "And suddenly he was nine. With his glasses sliding off his nose.",
+    "sfx": [
+     "glow@0"
+    ]
+   },
+   {
+    "type": "V",
+    "prompt": "the curly-haired 9-year-old boy with big brass glasses and a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, sledding down a snowy hill together, laughing wildly, a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, running beside them",
+    "narration": "So we sledded. We had a snowball war. He ate four candy canes and nobody stopped him."
+   },
+   {
+    "type": "V",
+    "prompt": "the curly-haired 9-year-old boy with big brass glasses sitting quietly in the snow at sunset, looking at an empty bench, thoughtful",
+    "narration": "At sunset he got quiet. He said he'd forgotten how it feels to play without worrying.",
+    "beat": 0.5
+   },
+   {
+    "type": "V",
+    "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, old again, sitting in the snow beside a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, both laughing, snowy hill at dusk, santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, sledding past in the background",
+    "narration": "When he turned old again, he didn't lecture me once."
+   },
+   {
+    "type": "V",
+    "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, holding a sled under his arm, winking at viewer, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, laughing, village lights",
+    "narration": "Now every Sunday he says it on purpose. Just to come sledding."
+   }
+  ],
+  "caption": "Grandpa said the forbidden sentence. ❄️\n\nWhat would you do as a kid again?",
+  "hashtags": [
+   "#christmas",
+   "#christmasstory",
+   "#storytime",
+   "#animation",
+   "#hollyhopvillage",
+   "#emotional",
+   "#wholesome"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Hollyhop Rule Story",
+  "look": "3D animated Christmas movie still, Pixar-style CGI render, cozy snowy storybook village, warm golden window light, soft global illumination, subsurface scattering, ultra detailed, 8k",
+  "voice": "af_heart",
+  "music": "cozy_village",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
+  "moves": [
+   "eyes blinking softly",
+   "slight head movement",
+   "warm light flickering"
+  ],
+  "source_script": "P3-1216-5"
+ },
+ {
+  "id": "SA-1220-2",
+  "date": "2026-12-20",
+  "slot": 2,
+  "phase": "phase3",
+  "category": "p3-santa",
+  "title": "Santa Checked the Naughty List",
+  "hook": "Santa checked his list. You were naughty 3 times…",
+  "question": "Which list are you on?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, reading a very long scroll list through reading glasses, eyebrows raised, workshop",
+    "narration": "I checked my list. You were naughty three times this year."
+   },
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, trying not to laugh, hand over mouth, scroll in other hand, cozy workshop",
+    "narration": "Twice was bad. But the third one? I laughed for a week."
+   },
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, stamping the scroll with a big NICE stamp, grinning, elves cheering",
+    "narration": "So you're on the nice list. Do it again next year. I need the entertainment."
+   }
+  ],
+  "caption": "Santa's list just got updated. 😂\n\nWhich list are you on?",
+  "hashtags": [
+   "#santa",
+   "#christmas",
+   "#funny",
+   "#comedy",
+   "#santaclaus",
+   "#relatable",
+   "#christmasmemes"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Funny Santa",
+  "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
+  "voice": "am_santa",
+  "music": "joyful_payoff",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
+  "moves": [
+   "eyes blinking softly",
+   "slight smile, head tilting a little",
+   "hand moving gently",
+   "warm light flickering"
+  ],
+  "card_sub": "Comment below",
+  "source_script": "P3-1217-6"
+ },
+ {
+  "id": "ST-1221-1",
+  "date": "2026-12-21",
+  "slot": 1,
+  "phase": "phase3",
+  "category": "p3-town",
+  "title": "Snow Only Falls Where Someone Is Happy",
+  "hook": "In this village, snow only falls on houses where someone is happy",
+  "question": "What makes your house snow?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "a snowy storybook village street, thick snow on every roof except one small house with green bare roof, magical",
+    "narration": "In Hollyhop Village, snow only falls on houses where someone is truly happy."
+   },
+   {
+    "type": "V",
+    "prompt": "the old baker woman sitting alone at a window in a house with no snow on the roof, sad, looking out",
+    "narration": "Mrs. Pell's roof hadn't seen snow in three winters. Not since her son moved away."
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, and a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, looking up at the bare roof, then at each other, determined faces",
+    "narration": "Bramble and I decided to fix it."
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, and a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, throwing handfuls of snow onto a roof from a ladder, failing comically, snow everywhere",
+    "narration": "First we tried throwing snow up there ourselves. It melted instantly.",
+    "sfx": [
+     "whoosh@0"
+    ]
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, writing a letter at a kitchen table by lamp light, stamped envelope, a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, watching",
+    "narration": "So I wrote a letter. Not to Santa. To her son.",
+    "beat": 0.5
+   },
+   {
+    "type": "V",
+    "prompt": "a young man with a suitcase knocking on the door of the little house on Christmas Eve, the baker woman opening the door, covering her mouth in joy",
+    "narration": "On Christmas Eve, someone knocked on her door."
+   },
+   {
+    "type": "V",
+    "prompt": "heavy snow suddenly falling only on that one little house, glowing windows, mother and son hugging inside, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, and a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, cheering, santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, smiling from the sky",
+    "narration": "It snowed so hard on her roof that night, it fell through the chimney. She didn't mind."
+   }
+  ],
+  "caption": "Three winters without snow. ❄️\n\nWhat makes your house snow?",
+  "hashtags": [
+   "#christmas",
+   "#christmasstory",
+   "#storytime",
+   "#animation",
+   "#hollyhopvillage",
+   "#emotional",
+   "#wholesome"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Hollyhop Rule Story",
+  "look": "3D animated Christmas movie still, Pixar-style CGI render, cozy snowy storybook village, warm golden window light, soft global illumination, subsurface scattering, ultra detailed, 8k",
+  "voice": "af_heart",
+  "music": "cozy_village",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
+  "moves": [
+   "eyes blinking softly",
+   "slight head movement",
+   "warm light flickering"
+  ],
+  "source_script": "P3-1218-5"
+ },
+ {
+  "id": "SA-1221-2",
+  "date": "2026-12-21",
+  "slot": 2,
+  "phase": "phase3",
+  "category": "p3-santa",
+  "title": "Santa vs Grandma's Healthy Cookies",
+  "hook": "Santa has a message for your grandma…",
+  "question": "Tag the grandma who does this",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, holding up a plate of sad dry oat cookies and carrot sticks, unimpressed face, cozy living room at night",
+    "narration": "Every year, your grandma leaves me cookies. Every year they're healthy."
+   },
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, taking a bite of a dry cookie, chewing slowly, eyes wide, christmas tree behind",
+    "narration": "Oats. Raisins. Zero sugar. Grandma. I am seventeen hundred years old."
+   },
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, sneaking a big chocolate chip cookie from his pocket, winking at viewer, playful grin",
+    "narration": "Let me live. P.S. I brought my own. Merry Christmas."
+   }
+  ],
+  "caption": "Santa has notes for Grandma. 🍪\n\nTag the grandma who does this",
+  "hashtags": [
+   "#santa",
+   "#christmas",
+   "#funny",
+   "#comedy",
+   "#santaclaus",
+   "#relatable",
+   "#christmasmemes"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Funny Santa",
+  "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
+  "voice": "am_santa",
+  "music": "joyful_payoff",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
+  "moves": [
+   "eyes blinking softly",
+   "slight smile, head tilting a little",
+   "hand moving gently",
+   "warm light flickering"
+  ],
+  "card_sub": "Tag them below",
+  "source_script": "P3-1218-6"
+ },
+ {
+  "id": "ST-1222-1",
+  "date": "2026-12-22",
+  "slot": 1,
+  "phase": "phase3",
+  "category": "p3-town",
+  "title": "Your Shadow Shows What You Really Want",
+  "hook": "In this village, your shadow shows what you really want for Christmas",
+  "question": "What would your shadow show?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "a snowy village street at sunset, long shadows on the snow, the shadows shaped like toys, bikes and puppies, magical",
+    "narration": "In Hollyhop Village, in December, your shadow shows what you really want for Christmas."
+   },
+   {
+    "type": "V",
+    "prompt": "children in the snow whose shadows are shaped like bikes, puppies and rockets, laughing",
+    "narration": "Kids' shadows are easy. Bikes. Puppies. Rockets."
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, looking at her own shadow on the snow shaped like a pile of books and a telescope, smiling, sunset",
+    "narration": "Mine was a telescope. I'd been asking for months."
+   },
+   {
+    "type": "V",
+    "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, walking ahead in the snow, his long shadow on the snow shaped like him holding hands with a woman, a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, behind him noticing, sunset",
+    "narration": "Then I looked at Grandpa's shadow. It was holding hands with someone.",
+    "beat": 0.6,
+    "sfx": [
+     "heartbeat@0"
+    ]
+   },
+   {
+    "type": "V",
+    "prompt": "an old framed photo of a smiling grandmother on a mantelpiece, christmas lights, soft focus",
+    "narration": "It was Grandma. He didn't want anything for Christmas. Only her."
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, giving a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, a wrapped frame, inside a drawing of grandma and grandpa holding hands, Otto crying with joy, cozy firelight",
+    "narration": "I couldn't bring her back. So I drew them. Holding hands. Just like his shadow."
+   },
+   {
+    "type": "V",
+    "prompt": "a tall thin grandfather with a white curly beard, round brass glasses, a brown wool waistcoat, rolled sleeves and a pencil behind his ear, and a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, walking in the snow at sunset, both shadows holding hands with a third shadow, santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, waving from far away",
+    "narration": "That evening, his shadow looked happy. And so did he."
+   }
+  ],
+  "caption": "Grandpa's shadow had a secret. 🎄\n\nWhat would your shadow show?",
+  "hashtags": [
+   "#christmas",
+   "#christmasstory",
+   "#storytime",
+   "#animation",
+   "#hollyhopvillage",
+   "#emotional",
+   "#wholesome"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Hollyhop Rule Story",
+  "look": "3D animated Christmas movie still, Pixar-style CGI render, cozy snowy storybook village, warm golden window light, soft global illumination, subsurface scattering, ultra detailed, 8k",
+  "voice": "af_heart",
+  "music": "cozy_village",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
+  "moves": [
+   "eyes blinking softly",
+   "slight head movement",
+   "warm light flickering"
+  ],
+  "source_script": "P3-1219-5"
+ },
+ {
+  "id": "SA-1222-2",
+  "date": "2026-12-22",
+  "slot": 2,
+  "phase": "phase3",
+  "category": "p3-santa",
+  "title": "Santa Reads Your Christmas List",
+  "hook": "Santa is reading your Christmas list out loud…",
+  "question": "What's on your list?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, unrolling a long christmas list, reading glasses on, touched expression, workshop",
+    "narration": "Let's see your list. World peace. Wow. That's beautiful."
+   },
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, keeping reading, eyebrows rising higher and higher, scroll unrolling to the floor",
+    "narration": "Kindness for everyone. Lovely. And... a PS6. And a car. And another PS6, in case the first one breaks."
+   },
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, taking off his glasses and staring straight at viewer, deadpan face, elves giggling behind",
+    "narration": "There it is. Merry Christmas. I'll see what I can do about world peace."
+   }
+  ],
+  "caption": "Santa read the whole list. 📜\n\nWhat's on your list?",
+  "hashtags": [
+   "#santa",
+   "#christmas",
+   "#funny",
+   "#comedy",
+   "#santaclaus",
+   "#relatable",
+   "#christmasmemes"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Funny Santa",
+  "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
+  "voice": "am_santa",
+  "music": "joyful_payoff",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
+  "moves": [
+   "eyes blinking softly",
+   "slight smile, head tilting a little",
+   "hand moving gently",
+   "warm light flickering"
+  ],
+  "card_sub": "Comment below",
+  "source_script": "P3-1219-6"
+ },
+ {
+  "id": "ST-1223-1",
+  "date": "2026-12-23",
+  "slot": 1,
+  "phase": "phase3",
+  "category": "p3-town",
+  "title": "Wishes Come True for the Person Next to You",
+  "hook": "In this village, your wish comes true for the person next to you",
+  "question": "Who would you stand next to?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "a tall old clock tower in a snowy village at midnight, glowing clock face, people gathered below, magical sparkles",
+    "narration": "In Hollyhop Village, if you whisper a wish to the clock tower at midnight, it comes true. For the person standing next to you."
+   },
+   {
+    "type": "V",
+    "prompt": "villagers pushing to stand next to the richest-looking man in town under the clock tower, funny chaos, snow",
+    "narration": "So every year, people fight to stand next to someone who'll wish for something good."
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, standing alone at the edge of the crowd under the clock tower, small and quiet, snow",
+    "narration": "Nobody wanted to stand next to me. I always wished for silly things."
+   },
+   {
+    "type": "V",
+    "prompt": "a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, quietly stepping next to a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, looking up at her, snow, clock tower glow",
+    "narration": "This year, Bramble stood next to me.",
+    "beat": 0.5
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, closing her eyes and whispering a wish, hands together, golden sparkles rising toward the clock",
+    "narration": "I wished for a warm home for the one who stood next to me."
+   },
+   {
+    "type": "V",
+    "prompt": "a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, in a tiny cozy wooden house with a glowing window and a little chimney, built next to Mira's front door, delighted, snow",
+    "narration": "At midnight, a tiny house with a chimney appeared next to our front door. Just Bramble's size."
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, and a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, sitting on the doorstep between their two houses, sharing cocoa, santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, sleigh crossing the moon",
+    "narration": "Bramble had wished too. He wished I'd never be alone. So now we're neighbours. Forever."
+   }
+  ],
+  "caption": "The wish that went to the wrong person. Or the right one. ✨\n\nWho would you stand next to?",
+  "hashtags": [
+   "#christmas",
+   "#christmasstory",
+   "#storytime",
+   "#animation",
+   "#hollyhopvillage",
+   "#emotional",
+   "#wholesome"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Hollyhop Rule Story",
+  "look": "3D animated Christmas movie still, Pixar-style CGI render, cozy snowy storybook village, warm golden window light, soft global illumination, subsurface scattering, ultra detailed, 8k",
+  "voice": "af_heart",
+  "music": "cozy_village",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
+  "moves": [
+   "eyes blinking softly",
+   "slight head movement",
+   "warm light flickering"
+  ],
+  "source_script": "P3-1221-5"
+ },
+ {
+  "id": "SA-1223-2",
+  "date": "2026-12-23",
+  "slot": 2,
+  "phase": "phase3",
+  "category": "p3-santa",
+  "title": "Santa vs Trees Up in November",
+  "hook": "Santa has a message for people who put the tree up in November…",
+  "question": "When did your tree go up?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, standing next to a christmas tree covered in cobwebs and pumpkins, raising an eyebrow, cozy living room",
+    "narration": "To everyone who put the tree up in November. Respect. Bold. Your tree has seen Halloween."
+   },
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, standing next to a completely empty corner with a tree still in its box, arms crossed",
+    "narration": "And to everyone whose tree is still in the box. It's December 21st. I'm literally packing the sleigh."
+   },
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, shrugging and smiling warmly at viewer, cozy fire, elves waving",
+    "narration": "Honestly? I don't care when. Just leave cookies under it. Merry Christmas."
+   }
+  ],
+  "caption": "Team November or team December 24th? 🎄\n\nWhen did your tree go up?",
+  "hashtags": [
+   "#santa",
+   "#christmas",
+   "#funny",
+   "#comedy",
+   "#santaclaus",
+   "#relatable",
+   "#christmasmemes"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Funny Santa",
+  "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
+  "voice": "am_santa",
+  "music": "joyful_payoff",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
+  "moves": [
+   "eyes blinking softly",
+   "slight smile, head tilting a little",
+   "hand moving gently",
+   "warm light flickering"
+  ],
+  "card_sub": "Comment below",
+  "source_script": "P3-1221-6"
+ }
+]
