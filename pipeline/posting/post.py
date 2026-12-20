@@ -175,7 +175,7 @@ if __name__ == "__main__":
     meta = json.load(open(a.meta))
     results = {}
     pf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "paused.txt")
-    paused = {l.split("#")[0].strip() for l in open(pf)} - {""} if os.path.exists(pf) else set()
+    paused = {l.split("#")[0].strip() for l in open(pf, encoding="utf-8-sig")} - {""} if os.path.exists(pf) else set()
     for name in a.only.split(","):
         if name in paused:
             results[name] = "PAUSED"  # see pipeline/posting/paused.txt

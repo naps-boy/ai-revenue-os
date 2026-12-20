@@ -1,1 +1,1 @@
-﻿youtube  # Dec 18 09:41 UTC: upload API still says the account is suspended
+youtube  # YouTube says the uploading account is suspended (Dec 18); remove this line when it is lifted
