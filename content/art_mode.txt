@@ -1,0 +1,1 @@
+cpu  # story/Santa art: cpu = drawn on the GitHub runner (pipeline/cpu_sdxl.py); kaggle = Kaggle GPU job

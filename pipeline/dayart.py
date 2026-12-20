@@ -197,9 +197,17 @@ def flip_plan(vids, pl):
     return out
 
 
+def art_mode():
+    """'cpu' (default since Dec 20: Kaggle's GPU queue held story jobs for hours) or 'kaggle'. See content/art_mode.txt."""
+    p = os.path.join(HERE, "..", "content", "art_mode.txt")
+    return open(p).read().split()[0].strip().lower() if os.path.exists(p) else "cpu"
+
+
 def prepare(jobs, kdir):
     vids = [v for v in json.load(open(jobs)) if v.get("shots")]  # ornament loops render on this runner (render())
     os.makedirs(kdir, exist_ok=True)
+    if art_mode() == "cpu":
+        vids = []  # story art is drawn on this runner in render() (cpu_sdxl.py); Kaggle gets a no-op
     if not vids:  # nothing to draw: a tiny CPU kernel keeps the workflow's Kaggle step quick and green
         open(os.path.join(kdir, "gen_day.py"), "w").write("import os\nos.makedirs('/kaggle/working/day', exist_ok=True)\nopen('/kaggle/working/day/none.txt','w').write('no story art today')\n")
         json.dump({"id": f"{KUSER}/hollyhop-day", "title": "hollyhop-day", "code_file": "gen_day.py", "language": "python",
@@ -400,6 +408,19 @@ def render(jobs, imgdir, dist):
     os.makedirs(dist, exist_ok=True)
     vids = json.load(open(jobs))
     vids.sort(key=lambda v: v.get("format") == "ornament-loop")  # stories first, slow Blender renders last
+    drawn = [v for v in vids if v.get("shots")]
+    missing = [p for p in plan(drawn) if not os.path.exists(os.path.join(imgdir, f"{p[0]}.png"))]
+    if missing:  # no Kaggle art (or partial): draw it here on the CPU, in an isolated venv
+        import subprocess
+        venv = os.environ.get("SD_VENV", "/tmp/sdenv"); py = os.path.join(venv, "bin", "python")
+        if not os.path.exists(py):
+            subprocess.run([sys.executable, "-m", "venv", venv], check=True)
+            subprocess.run([py, "-m", "pip", "install", "-q", "torch", "--index-url", "https://download.pytorch.org/whl/cpu"], check=True)
+            subprocess.run([py, "-m", "pip", "install", "-q", "diffusers", "transformers", "accelerate", "peft", "pillow", "numpy", "safetensors"], check=True)
+        print("drawing", len(missing), "scene images on CPU", flush=True)
+        r = subprocess.run([py, os.path.join(HERE, "cpu_sdxl.py"), jobs, imgdir])
+        if r.returncode:
+            print("cpu_sdxl failed with", r.returncode)
     for v in vids:
         out = os.path.join(dist, f"{v['id']}.mp4")
         try:
