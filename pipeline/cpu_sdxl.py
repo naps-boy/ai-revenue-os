@@ -15,8 +15,8 @@ from diffusers import StableDiffusionXLPipeline, LCMScheduler  # noqa: E402
 
 import dayart  # noqa: E402  (plan() only: pure python)
 
-STEPS = int(os.environ.get("CPU_SDXL_STEPS", "6"))
-W, H = int(os.environ.get("CPU_SDXL_W", "768")), int(os.environ.get("CPU_SDXL_H", "1344"))
+STEPS = int(os.environ.get("CPU_SDXL_STEPS", "5"))
+W, H = int(os.environ.get("CPU_SDXL_W", "640")), int(os.environ.get("CPU_SDXL_H", "1120"))
 DTYPE = {"bf16": torch.bfloat16, "fp32": torch.float32}[os.environ.get("CPU_SDXL_DTYPE", "bf16")]
 
 
