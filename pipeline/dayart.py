@@ -418,9 +418,15 @@ def render(jobs, imgdir, dist):
             subprocess.run([py, "-m", "pip", "install", "-q", "torch", "--index-url", "https://download.pytorch.org/whl/cpu"], check=True)
             subprocess.run([py, "-m", "pip", "install", "-q", "diffusers", "transformers", "accelerate", "peft", "pillow", "numpy", "safetensors"], check=True)
         print("drawing", len(missing), "scene images on CPU", flush=True)
-        r = subprocess.run([py, os.path.join(HERE, "cpu_sdxl.py"), jobs, imgdir])
-        if r.returncode:
-            print("cpu_sdxl failed with", r.returncode)
+        # hard time limit + one retry: on Dec 21 a runner hung on the first image and the build ran out of time
+        for attempt, limit in ((1, 95 * 60), (2, 60 * 60)):
+            try:
+                r = subprocess.run([py, os.path.join(HERE, "cpu_sdxl.py"), jobs, imgdir], timeout=limit)
+                if r.returncode == 0:
+                    break
+                print("cpu_sdxl failed with", r.returncode)
+            except subprocess.TimeoutExpired:
+                print(f"cpu_sdxl attempt {attempt} hit its {limit // 60}-min limit; retrying what is still missing")
     for v in vids:
         out = os.path.join(dist, f"{v['id']}.mp4")
         try:
