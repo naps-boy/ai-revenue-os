@@ -788,5 +788,738 @@
   ],
   "card_sub": "Comment below",
   "source_script": "P3-1221-6"
+ },
+ {
+  "id": "BI-1224-1",
+  "date": "2026-12-24",
+  "slot": 1,
+  "phase": "phase3",
+  "category": "p3-bible",
+  "title": "Why Bethlehem? A 700-Year-Old Promise",
+  "hook": "Why was Jesus born in Bethlehem? A 700-year-old promise",
+  "question": "Did you know about this prophecy?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "Mary heavily pregnant riding a donkey on a rocky road, Joseph walking beside, sunset, hills",
+    "narration": "Mary and Joseph lived in Nazareth. So why was Jesus born ninety miles away, in tiny Bethlehem?"
+   },
+   {
+    "type": "V",
+    "prompt": "an ancient prophet writing on a scroll by lamp light, Micah, old man with a beard",
+    "narration": "Seven hundred years earlier, a prophet named Micah wrote something strange."
+   },
+   {
+    "type": "V",
+    "prompt": "glowing ancient scroll text, close-up, warm light",
+    "narration": "Bethlehem, you are small among the clans of Judah. But out of you will come a ruler for Israel."
+   },
+   {
+    "type": "V",
+    "prompt": "Roman soldiers posting a census decree on a stone wall, crowds reading it, ancient town",
+    "narration": "Then the most powerful man on earth, Caesar Augustus, ordered a census.",
+    "beat": 0.4
+   },
+   {
+    "type": "V",
+    "prompt": "crowds of families travelling on dusty roads to their hometowns, donkeys, carts",
+    "narration": "Everyone had to go to their ancestral town. Joseph was from the family of David. David's town was Bethlehem."
+   },
+   {
+    "type": "V",
+    "prompt": "Mary and Joseph arriving at the small town of Bethlehem at night, star in the sky",
+    "narration": "An emperor's paperwork moved a pregnant girl ninety miles, to exactly the town named seven centuries before."
+   },
+   {
+    "type": "V",
+    "prompt": "baby Jesus in a stone manger, warm golden light, Mary smiling",
+    "narration": "Small town. Ordinary family. Exactly on time."
+   }
+  ],
+  "caption": "Micah 5:2. Written 700 years before.\n\nDid you know about this prophecy?",
+  "hashtags": [
+   "#jesus",
+   "#christmas",
+   "#bible",
+   "#biblestories",
+   "#christian",
+   "#faith",
+   "#nativity"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Bible Facts",
+  "look": "3D animated movie still, Pixar-style CGI render, ancient Judea, biblical era clothing, warm cinematic lighting, soft global illumination, dramatic composition, ultra detailed, 8k",
+  "voice": "am_fenrir",
+  "music": "tension_build",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore, modern clothing, santa claus, christmas tree, cartoonish disrespect",
+  "moves": [
+   "eyes blinking softly",
+   "slight head movement",
+   "warm light flickering"
+  ],
+  "source_script": "P3-1218-3"
+ },
+ {
+  "id": "BI-1224-2",
+  "date": "2026-12-24",
+  "slot": 2,
+  "phase": "phase3",
+  "category": "p3-bible",
+  "title": "What Was the Christmas Star?",
+  "hook": "What was the Christmas star, really?",
+  "question": "What do you think it was?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "a very bright star shining over Bethlehem at night, light beam, ancient town below",
+    "narration": "The wise men followed a star to Jesus. But what was it?"
+   },
+   {
+    "type": "V",
+    "prompt": "two bright planets close together in the night sky over an ancient desert, astronomers pointing",
+    "narration": "Some astronomers point to Jupiter and Saturn meeting three times in 7 BC. Jupiter was the king's planet."
+   },
+   {
+    "type": "V",
+    "prompt": "a comet with a long glowing tail over ancient Jerusalem at night",
+    "narration": "Others think it was a comet. Chinese astronomers recorded one around 5 BC."
+   },
+   {
+    "type": "V",
+    "prompt": "magi studying star charts and scrolls on a rooftop observatory, lamps, night sky",
+    "narration": "But Matthew says something no planet or comet does.",
+    "beat": 0.5,
+    "sfx": [
+     "drone@0"
+    ]
+   },
+   {
+    "type": "V",
+    "prompt": "a star moving ahead of travelers and stopping directly above a small house, glowing light",
+    "narration": "The star went ahead of them, and stopped over the place where the child was."
+   },
+   {
+    "type": "V",
+    "prompt": "wise men kneeling in awe outside a small house under a hovering star, joy on their faces",
+    "narration": "Stars don't stop over one house. Which is why many believe it was a miracle, not just astronomy."
+   },
+   {
+    "type": "V",
+    "prompt": "starry night sky over Bethlehem, one star brighter than all others",
+    "narration": "Science or miracle, it did its job. It led the right people to the right child."
+   }
+  ],
+  "caption": "Planets, a comet, or a miracle? Matthew 2:9.\n\nWhat do you think it was?",
+  "hashtags": [
+   "#jesus",
+   "#christmas",
+   "#bible",
+   "#biblestories",
+   "#christian",
+   "#faith",
+   "#nativity"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Bible Facts",
+  "look": "3D animated movie still, Pixar-style CGI render, ancient Judea, biblical era clothing, warm cinematic lighting, soft global illumination, dramatic composition, ultra detailed, 8k",
+  "voice": "am_fenrir",
+  "music": "tension_build",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore, modern clothing, santa claus, christmas tree, cartoonish disrespect",
+  "moves": [
+   "eyes blinking softly",
+   "slight head movement",
+   "warm light flickering"
+  ],
+  "source_script": "P3-1219-3"
+ },
+ {
+  "id": "BI-1225-1",
+  "date": "2026-12-25",
+  "slot": 1,
+  "phase": "phase3",
+  "category": "p3-bible",
+  "title": "Jesus Probably Wasn't Born in a Stable",
+  "hook": "Jesus probably wasn't born in a stable",
+  "question": "Did you know this?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "a traditional nativity scene with a wooden barn stable, donkey, hay, soft light, classic christmas card look",
+    "narration": "Every Christmas card shows a wooden stable. But the Bible never says stable."
+   },
+   {
+    "type": "V",
+    "prompt": "an ancient Bethlehem street at night, small stone houses, oil lamps, crowds of travelers, starry sky",
+    "narration": "Luke says there was no room in the kataluma. That word usually means a guest room, not an inn."
+   },
+   {
+    "type": "V",
+    "prompt": "cross-section view of an ancient Judean stone house, upper guest room full of relatives, lower family room, animal stall area inside the house, oil lamps",
+    "narration": "Houses in Bethlehem often had a guest room, a family room, and a lower area where animals slept at night, inside the house."
+   },
+   {
+    "type": "V",
+    "prompt": "a stone manger carved into the floor of an ancient house, straw, oil lamp glow, close-up",
+    "narration": "Mangers were often carved right into that lower floor. Some homes were even built over caves."
+   },
+   {
+    "type": "V",
+    "prompt": "young Mary in simple blue robe holding newborn baby Jesus wrapped in cloth, Joseph kneeling beside, inside a warm stone room, lamp light, other family in background",
+    "narration": "So Jesus was most likely born inside a crowded family home, among people, with the animals nearby.",
+    "beat": 0.4
+   },
+   {
+    "type": "V",
+    "prompt": "Mary laying baby Jesus gently into a stone manger, soft golden light, quiet holy atmosphere",
+    "narration": "Not alone in a cold barn. Surrounded by family who had no other room to give."
+   },
+   {
+    "type": "V",
+    "prompt": "wide shot of ancient Bethlehem at night under a bright star, warm windows glowing",
+    "narration": "The story didn't get smaller. It got closer. God came into an ordinary, crowded house."
+   }
+  ],
+  "caption": "Not a barn. A crowded family home. Luke 2:7.\n\nDid you know this?",
+  "hashtags": [
+   "#jesus",
+   "#christmas",
+   "#bible",
+   "#biblestories",
+   "#christian",
+   "#faith",
+   "#nativity"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Bible Facts",
+  "look": "3D animated movie still, Pixar-style CGI render, ancient Judea, biblical era clothing, warm cinematic lighting, soft global illumination, dramatic composition, ultra detailed, 8k",
+  "voice": "am_fenrir",
+  "music": "tension_build",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore, modern clothing, santa claus, christmas tree, cartoonish disrespect",
+  "moves": [
+   "eyes blinking softly",
+   "slight head movement",
+   "warm light flickering"
+  ],
+  "source_script": "P3-1215-3"
+ },
+ {
+  "id": "BI-1225-2",
+  "date": "2026-12-25",
+  "slot": 2,
+  "phase": "phase3",
+  "category": "p3-bible",
+  "title": "Why King Herod Feared a Baby",
+  "hook": "Why was the most powerful king in Judea afraid of a baby?",
+  "question": "Why do you think he was so afraid?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "a powerful king on a golden throne in a dark marble palace, suspicious eyes, guards",
+    "narration": "Herod had armies, palaces, and Rome on his side. So why was he terrified of a baby?"
+   },
+   {
+    "type": "V",
+    "prompt": "king Herod pacing in a palace at night, shadows, paranoid",
+    "narration": "History remembers him as deeply paranoid. Ancient records say he executed members of his own family."
+   },
+   {
+    "type": "V",
+    "prompt": "wise men standing before king Herod, asking a question, courtiers shocked",
+    "narration": "Then foreign wise men arrived and asked: where is the one who has been born king of the Jews?",
+    "beat": 0.4
+   },
+   {
+    "type": "V",
+    "prompt": "king Herod gripping his throne, face full of fear and anger, dramatic shadows",
+    "narration": "Born king. Herod wasn't born a king. He was appointed by Rome. This child had a claim he never had.",
+    "sfx": [
+     "drone@0"
+    ]
+   },
+   {
+    "type": "V",
+    "prompt": "Joseph waking up from a dream, an angel glowing in the dark room",
+    "narration": "An angel warned Joseph in a dream. Leave. Tonight."
+   },
+   {
+    "type": "V",
+    "prompt": "Joseph leading Mary and the young child on a donkey through the desert at night toward Egypt",
+    "narration": "The family escaped to Egypt as refugees, while Herod's soldiers searched Bethlehem."
+   },
+   {
+    "type": "V",
+    "prompt": "an empty throne in a dusty palace, and a sunrise over a quiet hillside",
+    "narration": "Herod died soon after. His palaces are ruins. The baby he feared is still worshipped by billions."
+   }
+  ],
+  "caption": "The king who feared a baby. Matthew 2.\n\nWhy do you think he was so afraid?",
+  "hashtags": [
+   "#jesus",
+   "#christmas",
+   "#bible",
+   "#biblestories",
+   "#christian",
+   "#faith",
+   "#nativity"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Bible Facts",
+  "look": "3D animated movie still, Pixar-style CGI render, ancient Judea, biblical era clothing, warm cinematic lighting, soft global illumination, dramatic composition, ultra detailed, 8k",
+  "voice": "am_fenrir",
+  "music": "tension_build",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore, modern clothing, santa claus, christmas tree, cartoonish disrespect",
+  "moves": [
+   "eyes blinking softly",
+   "slight head movement",
+   "warm light flickering"
+  ],
+  "source_script": "P3-1221-3"
+ },
+ {
+  "id": "ST-1226-1",
+  "date": "2026-12-26",
+  "slot": 1,
+  "phase": "phase3",
+  "category": "p3-town",
+  "title": "Every Lie Takes a Needle From Your Tree",
+  "hook": "In this village, every lie takes a needle off your Christmas tree",
+  "question": "Would your tree survive?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "a beautiful full christmas tree in a cozy living room, one pine needle falling slowly, magical glow",
+    "narration": "In Hollyhop Village, every time you tell a lie, your Christmas tree loses one needle."
+   },
+   {
+    "type": "V",
+    "prompt": "rows of christmas trees in house windows along a snowy street, some full, some thin",
+    "narration": "You can tell a lot about a family by their tree."
+   },
+   {
+    "type": "V",
+    "prompt": "a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, sitting next to a completely bare christmas tree with no needles, just ornaments on sticks, looking embarrassed, cozy den",
+    "narration": "Bramble's tree was bare. Not one needle left."
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, frowning, hands on hips, standing over a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, snowy den entrance",
+    "narration": "I thought he was the biggest liar in the village. So I followed him.",
+    "sfx": [
+     "heartbeat@0"
+    ]
+   },
+   {
+    "type": "V",
+    "prompt": "a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, giving his bowl of food to two tiny shivering fox cubs in the snow, his tummy rumbling",
+    "narration": "Every day, someone asked him: are you hungry? Every day he said no. And gave them his food.",
+    "beat": 0.5
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, kneeling and hugging a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, tears in her eyes, snow falling softly",
+    "narration": "His only lie was I'm not hungry. He told it every single day."
+   },
+   {
+    "type": "V",
+    "prompt": "the bare tree suddenly bursting with lush green needles and golden lights, a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, amazed, santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, winking from the doorway",
+    "narration": "On Christmas morning, Santa left him one gift. A brand new tree. Fuller than anyone's."
+   }
+  ],
+  "caption": "The bare tree had a secret. 🎄\n\nWould your tree survive?",
+  "hashtags": [
+   "#christmas",
+   "#christmasstory",
+   "#storytime",
+   "#animation",
+   "#hollyhopvillage",
+   "#emotional",
+   "#wholesome"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Hollyhop Rule Story",
+  "look": "3D animated Christmas movie still, Pixar-style CGI render, cozy snowy storybook village, warm golden window light, soft global illumination, subsurface scattering, ultra detailed, 8k",
+  "voice": "af_heart",
+  "music": "cozy_village",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
+  "moves": [
+   "eyes blinking softly",
+   "slight head movement",
+   "warm light flickering"
+  ],
+  "source_script": "P3-1217-5"
+ },
+ {
+  "id": "SA-1226-2",
+  "date": "2026-12-26",
+  "slot": 2,
+  "phase": "phase3",
+  "category": "p3-santa",
+  "title": "Santa's Message to People Who Regift",
+  "hook": "Santa has a message for everyone who regifts…",
+  "question": "Tag the regifter",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, holding a fancy scented candle in a gift box, narrowing his eyes suspiciously, workshop",
+    "narration": "To everyone who regifts. I see you."
+   },
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, holding a big old dusty ledger book open, pointing at a page, smug face",
+    "narration": "That candle you're wrapping right now? I gave it to your aunt in 2019. She gave it to your cousin. Your cousin gave it to you."
+   },
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, laughing and holding the candle up like a trophy, elves applauding",
+    "narration": "That candle has been to more homes than I have. Merry Christmas."
+   }
+  ],
+  "caption": "The candle has seen things. 🕯️\n\nTag the regifter",
+  "hashtags": [
+   "#santa",
+   "#christmas",
+   "#funny",
+   "#comedy",
+   "#santaclaus",
+   "#relatable",
+   "#christmasmemes"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Funny Santa",
+  "look": "3D animated Christmas movie still, Pixar-style CGI render, soft global illumination, subsurface scattering, warm cinematic lighting, bokeh christmas lights, ultra detailed, 8k",
+  "voice": "am_santa",
+  "music": "joyful_payoff",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
+  "moves": [
+   "eyes blinking softly",
+   "slight smile, head tilting a little",
+   "hand moving gently",
+   "warm light flickering"
+  ],
+  "card_sub": "Tag them below",
+  "source_script": "P3-1220-6"
+ },
+ {
+  "id": "ST-1227-1",
+  "date": "2026-12-27",
+  "slot": 1,
+  "phase": "phase3",
+  "category": "p3-town",
+  "title": "Santa's Naughty List Is in the Newspaper",
+  "hook": "In this village, Santa's naughty list is printed in the newspaper",
+  "question": "Who would be #1 on your street?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "a village newspaper with a big headline SANTA'S LIST and a long list of names, snowy doorstep, morning light",
+    "narration": "In Hollyhop Village, every December 20th, Santa's naughty list is printed in the newspaper."
+   },
+   {
+    "type": "V",
+    "prompt": "villagers in scarves reading newspapers in the snowy village square, gasping, pointing, funny reactions",
+    "narration": "The whole village reads it before breakfast."
+   },
+   {
+    "type": "V",
+    "prompt": "a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, seeing his own face on the front page of a newspaper under the word NUMBER ONE, shocked, ears down",
+    "narration": "This year, number one was Bramble. Reason: stealing.",
+    "beat": 0.5,
+    "sfx": [
+     "thump@0"
+    ]
+   },
+   {
+    "type": "V",
+    "prompt": "angry villagers in the square looking at a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, hiding behind a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, snow",
+    "narration": "Everyone stared at him. Even the baker."
+   },
+   {
+    "type": "V",
+    "prompt": "a 9-year-old girl with a short dark-brown bob, warm brown skin, amber eyes, a red knitted scarf with one white stripe, a mustard-yellow duffle coat and green mittens, reading the small print on the newspaper carefully, finger on the text, surprised face",
+    "narration": "But I read the small print. Stealing: one blanket from the market, every night, for a month."
+   },
+   {
+    "type": "V",
+    "prompt": "an old man asleep on a bench under a bridge covered by a pile of many colorful blankets, a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, tucking in the last one, snow",
+    "narration": "They were all on the old man who sleeps under the bridge. Thirty blankets. Thirty nights."
+   },
+   {
+    "type": "V",
+    "prompt": "santa claus, jolly old man with a big fluffy white beard, red suit with white fur trim, rosy cheeks, expressive face, at the village square crossing out a name in the newspaper and writing NICE, villagers cheering, a small fluffy orange-cream fox with one floppy ear, a tiny blue knitted pom-pom hat and a small bell on a ribbon, blushing",
+    "narration": "Santa printed a correction the next day. Bramble was moved to the nice list. Number one."
+   }
+  ],
+  "caption": "Bramble made the front page. 📰\n\nWho would be #1 on your street?",
+  "hashtags": [
+   "#christmas",
+   "#christmasstory",
+   "#storytime",
+   "#animation",
+   "#hollyhopvillage",
+   "#emotional",
+   "#wholesome"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Hollyhop Rule Story",
+  "look": "3D animated Christmas movie still, Pixar-style CGI render, cozy snowy storybook village, warm golden window light, soft global illumination, subsurface scattering, ultra detailed, 8k",
+  "voice": "af_heart",
+  "music": "cozy_village",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore",
+  "moves": [
+   "eyes blinking softly",
+   "slight head movement",
+   "warm light flickering"
+  ],
+  "source_script": "P3-1220-5"
+ },
+ {
+  "id": "BI-1227-2",
+  "date": "2026-12-27",
+  "slot": 2,
+  "phase": "phase3",
+  "category": "p3-bible",
+  "title": "The Wise Men Never Came to the Manger",
+  "hook": "The wise men never came to the manger",
+  "question": "Did you know this?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "a classic nativity scene with shepherds and three wise men kneeling around a manger together at night",
+    "narration": "In almost every nativity scene, the wise men kneel beside the shepherds. But that never happened."
+   },
+   {
+    "type": "V",
+    "prompt": "shepherds on a dark hillside at night looking up at a bright angel, sheep around them",
+    "narration": "The shepherds came the night Jesus was born. The wise men weren't there."
+   },
+   {
+    "type": "V",
+    "prompt": "wise men in rich robes riding camels across a vast desert at night following a bright star",
+    "narration": "They came from the east, on a journey that could take months."
+   },
+   {
+    "type": "V",
+    "prompt": "wise men standing at the doorway of a small stone house in Bethlehem, a young child inside with his mother, warm lamp light",
+    "narration": "Matthew says they found the child in a house. Not a manger. And he calls Jesus a child, not a baby.",
+    "beat": 0.4
+   },
+   {
+    "type": "V",
+    "prompt": "an angry king in a dark palace, ordering soldiers, map of Bethlehem, ominous light",
+    "narration": "Herod then ordered every boy under two killed, based on when the wise men had seen the star."
+   },
+   {
+    "type": "V",
+    "prompt": "a toddler Jesus with Mary receiving a golden box from a kneeling wise man, warm light, small stone house",
+    "narration": "That's why many scholars think Jesus could have been a toddler, maybe even two."
+   },
+   {
+    "type": "V",
+    "prompt": "wise men riding away on camels under the stars, star shining above Bethlehem",
+    "narration": "They traveled for months, maybe years, for one moment with him. Some of us won't cross the street."
+   }
+  ],
+  "caption": "Not a manger. A house. Matthew 2:11.\n\nDid you know this?",
+  "hashtags": [
+   "#jesus",
+   "#christmas",
+   "#bible",
+   "#biblestories",
+   "#christian",
+   "#faith",
+   "#nativity"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Bible Facts",
+  "look": "3D animated movie still, Pixar-style CGI render, ancient Judea, biblical era clothing, warm cinematic lighting, soft global illumination, dramatic composition, ultra detailed, 8k",
+  "voice": "am_fenrir",
+  "music": "tension_build",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore, modern clothing, santa claus, christmas tree, cartoonish disrespect",
+  "moves": [
+   "eyes blinking softly",
+   "slight head movement",
+   "warm light flickering"
+  ],
+  "source_script": "P3-1216-3"
+ },
+ {
+  "id": "BI-1228-1",
+  "date": "2026-12-28",
+  "slot": 1,
+  "phase": "phase3",
+  "category": "p3-bible",
+  "title": "There Were Never Three Wise Men",
+  "hook": "The Bible never says there were three wise men",
+  "question": "How many did you think?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "three wise men in rich robes riding camels in a line across desert dunes under a star",
+    "narration": "We all know there were three wise men. Except the Bible never says three."
+   },
+   {
+    "type": "V",
+    "prompt": "an old open scroll of Matthew's gospel on a table, lamp light, ancient writing",
+    "narration": "Matthew just says magi, from the east. No number. No names."
+   },
+   {
+    "type": "V",
+    "prompt": "three glowing gifts on a table, gold, a jar of frankincense, a jar of myrrh, warm light",
+    "narration": "We say three because there were three gifts. Gold, frankincense and myrrh."
+   },
+   {
+    "type": "V",
+    "prompt": "a large caravan of many magi with camels, servants and torches arriving at a city at night",
+    "narration": "Old traditions imagined twelve. And travelers that rich would have come with a whole caravan.",
+    "beat": 0.4
+   },
+   {
+    "type": "V",
+    "prompt": "a frightened king Herod on his throne hearing news, courtiers whispering, Jerusalem palace",
+    "narration": "Their arrival was big enough that all of Jerusalem was troubled. Three quiet men wouldn't do that."
+   },
+   {
+    "type": "V",
+    "prompt": "many magi kneeling before a young child and his mother in a small house, gifts laid on the floor",
+    "narration": "So it may have been a crowd of foreign scholars, bowing to a little boy in a small house."
+   },
+   {
+    "type": "V",
+    "prompt": "star shining over Bethlehem, caravan leaving in the night",
+    "narration": "The number doesn't matter. What matters is who they found."
+   }
+  ],
+  "caption": "Three gifts. Not three men. Matthew 2:1–11.\n\nHow many did you think?",
+  "hashtags": [
+   "#jesus",
+   "#christmas",
+   "#bible",
+   "#biblestories",
+   "#christian",
+   "#faith",
+   "#nativity"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Bible Facts",
+  "look": "3D animated movie still, Pixar-style CGI render, ancient Judea, biblical era clothing, warm cinematic lighting, soft global illumination, dramatic composition, ultra detailed, 8k",
+  "voice": "am_fenrir",
+  "music": "tension_build",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore, modern clothing, santa claus, christmas tree, cartoonish disrespect",
+  "moves": [
+   "eyes blinking softly",
+   "slight head movement",
+   "warm light flickering"
+  ],
+  "source_script": "P3-1217-3"
+ },
+ {
+  "id": "BI-1228-2",
+  "date": "2026-12-28",
+  "slot": 2,
+  "phase": "phase3",
+  "category": "p3-bible",
+  "title": "December 25 Isn't in the Bible",
+  "hook": "The Bible never says Jesus was born on December 25",
+  "question": "Did you know this?",
+  "hl": [],
+  "shots": [
+   {
+    "type": "V",
+    "prompt": "a calendar page showing December 25 with a nativity illustration, candle light",
+    "narration": "The Bible never gives Jesus' birthday. Not the day. Not the month."
+   },
+   {
+    "type": "V",
+    "prompt": "shepherds outside in a field at night watching sheep under the stars",
+    "narration": "Some point to the shepherds. Sheep out in the fields at night may suggest a warmer season."
+   },
+   {
+    "type": "V",
+    "prompt": "early christians in an ancient room writing on scrolls, oil lamps, fourth century",
+    "narration": "The first record of Christians celebrating on December 25 is from Rome, in the year 336."
+   },
+   {
+    "type": "V",
+    "prompt": "a winter festival in ancient Rome, torches, crowds, temple",
+    "narration": "Some say the date replaced a Roman winter festival. Others think it came from counting nine months after March 25.",
+    "beat": 0.4
+   },
+   {
+    "type": "V",
+    "prompt": "Mary and the angel Gabriel in a small room, bright holy light",
+    "narration": "That was the date many early Christians believed Mary first heard from the angel."
+   },
+   {
+    "type": "V",
+    "prompt": "a family today lighting candles around a nativity scene at christmas, warm home light",
+    "narration": "So we don't know the exact day. And the Bible never seemed worried about it."
+   },
+   {
+    "type": "V",
+    "prompt": "baby Jesus in the manger with a soft glow, Mary and Joseph watching, star above",
+    "narration": "It doesn't tell us when he came. It tells us why."
+   }
+  ],
+  "caption": "No date in the Bible. On purpose? 🎄\n\nDid you know this?",
+  "hashtags": [
+   "#jesus",
+   "#christmas",
+   "#bible",
+   "#biblestories",
+   "#christian",
+   "#faith",
+   "#nativity"
+  ],
+  "cta": "none",
+  "ai_label": true,
+  "made_for_kids": false,
+  "model": "3d",
+  "format": "Bible Facts",
+  "look": "3D animated movie still, Pixar-style CGI render, ancient Judea, biblical era clothing, warm cinematic lighting, soft global illumination, dramatic composition, ultra detailed, 8k",
+  "voice": "am_fenrir",
+  "music": "tension_build",
+  "neg": "anime, manga, 2d, flat illustration, sketch, painting, lowres, blurry, deformed face, bad hands, extra fingers, text, watermark, logo, signature, creepy, uncanny, nsfw, gore, modern clothing, santa claus, christmas tree, cartoonish disrespect",
+  "moves": [
+   "eyes blinking softly",
+   "slight head movement",
+   "warm light flickering"
+  ],
+  "source_script": "P3-1220-3"
  }
 ]

@@ -17,7 +17,9 @@ PLAN = [("2026-12-15", 3, "santa"), ("2026-12-15", 5, "reindeer"), ("2026-12-15"
         ("2026-12-18", 3, "wreath"),
         # bell-ornament versions (owner: "use bell"); slot 5 avoided - its cron fires before 02:00 UTC and posts nothing
         ("2026-12-18", 6, "santa:bell"), ("2026-12-19", 3, "reindeer:bell"), ("2026-12-19", 6, "snowman:bell"),
-        ("2026-12-20", 3, "tree:bell"), ("2026-12-20", 6, "gingerbread:bell"), ("2026-12-21", 3, "penguin:bell")]
+        ("2026-12-20", 3, "tree:bell"), ("2026-12-20", 6, "gingerbread:bell"), ("2026-12-21", 3, "penguin:bell"),
+        ("2026-12-22", 3, "gift:bell"), ("2026-12-23", 3, "star:bell"), ("2026-12-24", 3, "wreath:bell"),
+        ("2026-12-25", 3, "bell:bell"), ("2026-12-26", 3, "santa"), ("2026-12-27", 3, "tree")]
 CAPTIONS = ["Wait for the rebuild 👀", "Watch it till the end 👀", "The rebuild is so satisfying 😌",
             "Which one should shatter next? 👇", "Turn the sound on 🔊"]
 TAGS = ["#satisfying", "#christmas", "#jinglebells", "#oddlysatisfying", "#asmr", "#3danimation", "#christmasvibes"]
