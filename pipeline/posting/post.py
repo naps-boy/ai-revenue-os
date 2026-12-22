@@ -166,6 +166,53 @@ def facebook(meta, dry):
     return fin
 
 
+def account_report():
+    """Public numbers only (followers, recent posts, views) - printed in the run log; never prints tokens."""
+    out = {}
+    tok = os.environ.get("META_PAGE_TOKEN", "")
+    def g(path, **kw):
+        kw["access_token"] = tok
+        r = requests.get(f"{GRAPH}/{path}", params=kw, timeout=60).json()
+        return r
+    try:
+        ig = os.environ["META_IG_USER_ID"]
+        out["instagram"] = g(ig, fields="username,followers_count,media_count")
+        media = g(f"{ig}/media", fields="caption,timestamp,like_count,comments_count,media_product_type", limit=25).get("data", [])
+        rows = []
+        for m in media:
+            ins = g(f"{m['id']}/insights", metric="views,reach,saved,shares,total_interactions")
+            vals = {d["name"]: d["values"][0]["value"] for d in ins.get("data", [])} if "data" in ins else {"err": str(ins.get("error", {}).get("message", ""))[:80]}
+            rows.append({"t": m.get("timestamp"), "type": m.get("media_product_type"), "likes": m.get("like_count"),
+                         "comments": m.get("comments_count"), **vals, "cap": (m.get("caption") or "")[:50]})
+        out["instagram_recent"] = rows
+        acc = g(f"{ig}/insights", metric="reach,follower_count", period="day")
+        out["instagram_daily"] = acc.get("data", acc.get("error"))
+    except Exception as e:  # noqa: BLE001
+        out["instagram_error"] = repr(e)[:300]
+    try:
+        page = os.environ["META_PAGE_ID"]
+        out["facebook"] = g(page, fields="name,followers_count,fan_count")
+        vids = g(f"{page}/videos", fields="title,description,created_time,length", limit=25).get("data", [])
+        rows = []
+        for v in vids:
+            ins = g(f"{v['id']}/video_insights", metric="total_video_views,blue_reels_play_count,post_impressions_unique")
+            vals = {d["name"]: d["values"][0]["value"] for d in ins.get("data", [])} if "data" in ins else {"err": str(ins.get("error", {}).get("message", ""))[:80]}
+            rows.append({"t": v.get("created_time"), **vals, "cap": (v.get("title") or v.get("description") or "")[:50]})
+        out["facebook_recent"] = rows
+    except Exception as e:  # noqa: BLE001
+        out["facebook_error"] = repr(e)[:300]
+    try:
+        from google.oauth2.credentials import Credentials
+        from googleapiclient.discovery import build
+        creds = Credentials(None, refresh_token=os.environ["YT_REFRESH_TOKEN"], token_uri="https://oauth2.googleapis.com/token",
+                            client_id=os.environ["YT_CLIENT_ID"], client_secret=os.environ["YT_CLIENT_SECRET"])
+        yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+        out["youtube"] = yt.channels().list(part="snippet,statistics,status", mine=True).execute().get("items", [{}])[0].get("statistics")
+    except Exception as e:  # noqa: BLE001
+        out["youtube_error"] = repr(e)[:400]
+    return out
+
+
 TARGETS = {"youtube": youtube, "instagram": instagram, "facebook": facebook}
 
 if __name__ == "__main__":
@@ -173,6 +220,10 @@ if __name__ == "__main__":
     ap.add_argument("meta"); ap.add_argument("--only", default="youtube,instagram,facebook"); ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     meta = json.load(open(a.meta))
+    if meta.get("report"):  # release "account-report" holds a stub; run: gh workflow run post.yml -f video_id=REPORT -f tag=account-report
+        print("ACCOUNT REPORT", json.dumps(account_report(), indent=1, default=str))
+        json.dump({}, open(a.meta.replace(".json", ".posted.json"), "w"))
+        sys.exit(0)
     results = {}
     pf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "paused.txt")
     paused = {l.split("#")[0].strip() for l in open(pf, encoding="utf-8-sig")} - {""} if os.path.exists(pf) else set()
