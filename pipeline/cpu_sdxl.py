@@ -17,7 +17,17 @@ import dayart  # noqa: E402  (plan() only: pure python)
 
 STEPS = int(os.environ.get("CPU_SDXL_STEPS", "5"))
 W, H = int(os.environ.get("CPU_SDXL_W", "640")), int(os.environ.get("CPU_SDXL_H", "1120"))
-DTYPE = {"bf16": torch.bfloat16, "fp32": torch.float32}[os.environ.get("CPU_SDXL_DTYPE", "bf16")]
+try:
+    _cpu = open("/proc/cpuinfo").read()
+except OSError:
+    _cpu = ""
+_model = next((l.split(":", 1)[1].strip() for l in _cpu.splitlines() if l.startswith("model name")), "?")
+# bf16 is only fast on CPUs that have it in hardware; on others (some runners are AMD EPYC without it) one image
+# never finished in 95 min on Dec 21/22. Those get fp32 (about 10 GB RAM, fits the runner's 16 GB).
+_auto = "bf16" if ("avx512_bf16" in _cpu or "amx_bf16" in _cpu) else "fp32"
+DTYPE_NAME = os.environ.get("CPU_SDXL_DTYPE", _auto)
+DTYPE = {"bf16": torch.bfloat16, "fp32": torch.float32}[DTYPE_NAME]
+print(f"cpu_sdxl: {_model}, {os.cpu_count()} cores -> {DTYPE_NAME}", flush=True)
 
 
 def main(jobs, out):
