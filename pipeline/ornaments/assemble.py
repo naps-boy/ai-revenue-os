@@ -10,7 +10,7 @@ import numpy as np
 
 SR = 44100
 REWIND_SPEED = 2.6
-NOTE_HZ = {"C5": 523.25, "D5": 587.33, "E5": 659.25, "F5": 698.46, "G5": 783.99, "A5": 880.0, "C6": 1046.5}
+NOTE_HZ = {"G4": 392.0, "A4": 440.0, "B4": 493.88, "C5": 523.25, "D5": 587.33, "E5": 659.25, "F5": 698.46, "G5": 783.99, "A5": 880.0, "C6": 1046.5}
 
 
 def bell(f, dur=1.6, amp=1.0):
@@ -72,7 +72,7 @@ def main(src, ev_path, out):
     total = fwd + rew
     rng = np.random.default_rng(11)
     a = np.zeros(int((total + 0.05) * SR))
-    beat = 60.0 / 200
+    beat = 60.0 / (176 if ev.get("song") == "wish" else 200)
     # sleigh bells on every beat while the song plays
     t_first, t_last = ev["events"][0]["t"], ev["events"][-1]["t"]
     t = t_first

@@ -21,12 +21,21 @@ MELODY = [("E5", 1), ("E5", 1), ("E5", 2), ("E5", 1), ("E5", 1), ("E5", 2),
           ("F5", 1), ("F5", 1), ("F5", 1.5), ("F5", .5), ("F5", 1), ("E5", 1), ("E5", 1), ("E5", .5), ("E5", .5),
           ("E5", 1), ("D5", 1), ("D5", 1), ("E5", 1), ("D5", 2), ("G5", 2)]
 assert len(MELODY) == 26
+# We Wish You a Merry Christmas (traditional, public domain), 26 notes, 3/4: (note, beats)
+WISH = [("G4", 1), ("C5", 1), ("C5", .5), ("D5", .5), ("C5", .5), ("B4", .5), ("A4", 1), ("A4", 1),
+        ("A4", 1), ("D5", 1), ("D5", .5), ("E5", .5), ("D5", .5), ("C5", .5), ("B4", 1), ("G4", 1),
+        ("G4", 1), ("E5", 1), ("E5", .5), ("F5", .5), ("E5", .5), ("D5", .5), ("C5", 1), ("A4", 1),
+        ("B4", 1), ("C5", 3)]
+assert len(WISH) == 26
+SONGS = {"jingle_bells": (MELODY, 200), "wish": (WISH, 176)}
+SONG = "jingle_bells"
 
 
 def note_times():
     t, out = LEAD_S, []
-    for n, b in MELODY:
-        out.append((t, n)); t += b * 60.0 / BPM
+    mel, bpm = SONGS[SONG]
+    for n, b in mel:
+        out.append((t, n)); t += b * 60.0 / bpm
     return out, t + TAIL_S
 
 
@@ -639,14 +648,15 @@ def main():
     ap.add_argument("--frames", default="")
     ap.add_argument("--step", type=int, default=1)
     ap.add_argument("--orn", default="ball", choices=["ball", "bell"])
+    ap.add_argument("--song", default="jingle_bells", choices=sorted(SONGS))
     a = ap.parse_args(argv)
     clear()
-    global ORN
-    ORN = a.orn
+    global ORN, SONG
+    ORN, SONG = a.orn, a.song
     events, nframes = build(a.shape)
     setup_lights_camera(a.scale, a.samples)
     os.makedirs(a.out, exist_ok=True)
-    json.dump({"fps": FPS, "frames": nframes, "events": events}, open(os.path.join(a.out, "events.json"), "w"))
+    json.dump({"fps": FPS, "frames": nframes, "events": events, "song": SONG}, open(os.path.join(a.out, "events.json"), "w"))
     lo, hi = 0, nframes - 1
     if a.frames:
         lo, hi = map(int, a.frames.split("-"))
