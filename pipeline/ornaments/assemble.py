@@ -73,7 +73,7 @@ def whoosh(rng, dur=0.36, amp=0.16):
 def build_audio(ev, total):
     rng = np.random.default_rng(11); a = np.zeros(int((total + 0.05) * SR))
     for k in range(5):  # everything breaks at once
-        add(a, shatter(rng, dur=1.4, amp=0.42), ev["burst"] + 0.012 * k)
+        add(a, shatter(rng, dur=1.4, amp=1.5), ev["burst"] + 0.012 * k)
     beat = 60.0 / (176 if ev.get("song") == "wish" else 200)
     t, last = ev["events"][0]["t"], ev["events"][-1]["t"]
     while t < last + beat:
