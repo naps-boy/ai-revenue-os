@@ -21,13 +21,17 @@ PLAN = [("2026-12-15", 3, "santa"), ("2026-12-15", 5, "reindeer"), ("2026-12-15"
         ("2026-12-22", 3, "gift:bell"), ("2026-12-22", 4, "tree:wish"),
         # Christmas week: 3 loops a day, songs alternate between Jingle Bells and We Wish You a Merry Christmas
         ("2026-12-23", 3, "star:bell"), ("2026-12-23", 4, "reindeer:wish"),
-        ("2026-12-24", 2, "snowman"), ("2026-12-24", 3, "wreath:bell:wish"), ("2026-12-24", 4, "santa:bell"),
-        ("2026-12-25", 2, "reindeer:bell:wish"), ("2026-12-25", 3, "bell:bell"), ("2026-12-25", 4, "tree:wish"),
-        ("2026-12-26", 2, "gift"), ("2026-12-26", 3, "santa:wish"), ("2026-12-26", 4, "penguin:bell"),
-        ("2026-12-27", 2, "snowman:wish"), ("2026-12-27", 3, "tree"), ("2026-12-27", 4, "gingerbread:wish"),
-        ("2026-12-28", 2, "wreath"), ("2026-12-28", 3, "snowman:bell:wish"), ("2026-12-28", 4, "star")]
+        ("2026-12-24", 3, "wreath:bell:wish"),
+        # Dec 24 owner: only the loops, more creative. "up" = bursts at once, then builds up note by note (new night look).
+        # Santa is the top figure (12k views); weak shapes (star, gift, bell, wreath) dropped.
+        ("2026-12-24", 2, "santa:up"), ("2026-12-24", 4, "tree:wish:up"),
+        ("2026-12-25", 1, "snowman:bell:up"), ("2026-12-25", 2, "santa:bell:wish:up"), ("2026-12-25", 3, "reindeer:up"), ("2026-12-25", 4, "santa:wish"),
+        ("2026-12-26", 1, "tree:bell:up"), ("2026-12-26", 2, "gingerbread:up"), ("2026-12-26", 3, "santa:wish:up"), ("2026-12-26", 4, "penguin:bell:up"),
+        ("2026-12-27", 1, "snowman:wish:up"), ("2026-12-27", 2, "santa"), ("2026-12-27", 3, "tree:bell:wish"), ("2026-12-27", 4, "penguin:up"),
+        ("2026-12-28", 1, "gingerbread:bell:up"), ("2026-12-28", 2, "reindeer:bell"), ("2026-12-28", 3, "santa:bell:up"), ("2026-12-28", 4, "tree:up")]
 CAPTIONS = ["Wait for the rebuild 👀", "Watch it till the end 👀", "The rebuild is so satisfying 😌",
             "Which one should shatter next? 👇", "Turn the sound on 🔊"]
+CAPTIONS_UP = ["Wait for the last note 👀", "He watches every piece come back 👀", "Turn the sound on 🔊", "So satisfying 😌"]
 TAGS = ["#satisfying", "#christmas", "#jinglebells", "#oddlysatisfying", "#asmr", "#3danimation", "#christmasvibes"]
 
 
@@ -39,11 +43,13 @@ def main():
         song = "wish" if "wish" in opts else "jingle_bells"
         tune = "We Wish You a Merry Christmas" if song == "wish" else "Jingle Bells"
         what = "Glass Bells" if orn == "bell" else "Glass Ornaments"
+        up = "up" in opts
         out.append({
-            "id": f"OR-{d[5:7]}{d[8:10]}-{slot}", "date": d, "slot": slot, "phase": "phase3", "format": "ornament-loop",
+            "mode": "build" if up else "shatter",
+            "id": f"{'UP' if up else 'OR'}-{d[5:7]}{d[8:10]}-{slot}", "date": d, "slot": slot, "phase": "phase3", "format": "ornament-loop",
             "shape": shape, "orn": orn or "ball", "song": song,
-            "title": f"{NAME[shape]} of 26 {what} Shatters to {tune}… Then Rebuilds {EMOJI[shape]}",
-            "caption": f"{CAPTIONS[i % len(CAPTIONS)]} {EMOJI[shape]}",
+            "title": f"{NAME[shape]} Builds Himself Note by Note to {tune} {EMOJI[shape]}".replace("Himself", "Itself" if shape == "tree" else "Himself") if up else f"{NAME[shape]} of 26 {what} Shatters to {tune}… Then Rebuilds {EMOJI[shape]}",
+            "caption": f"{(CAPTIONS_UP if up and shape != 'tree' else CAPTIONS_UP[2:] if up else CAPTIONS)[i % (4 if up and shape != 'tree' else 2 if up else 5)]} {EMOJI[shape]}",
             "hashtags": TAGS if song != "wish" else [t if t != "#jinglebells" else "#wewishyouamerrychristmas" for t in TAGS], "ai_label": True, "made_for_kids": False,
         })
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "phase3.json")

@@ -64,8 +64,41 @@ def write_wav(path, x):
         w.writeframes((st * 32767).astype(np.int16).tobytes())
 
 
+def whoosh(rng, dur=0.36, amp=0.16):
+    """glass pieces flying back together: a shatter played backwards"""
+    y = shatter(rng, dur=dur + 0.55)[:int(dur * SR)][::-1]
+    return amp * y / max(1e-6, np.abs(y).max())
+
+
+def build_audio(ev, total):
+    rng = np.random.default_rng(11); a = np.zeros(int((total + 0.05) * SR))
+    for k in range(5):  # everything breaks at once
+        add(a, shatter(rng, dur=1.4, amp=0.42), ev["burst"] + 0.012 * k)
+    beat = 60.0 / (176 if ev.get("song") == "wish" else 200)
+    t, last = ev["events"][0]["t"], ev["events"][-1]["t"]
+    while t < last + beat:
+        add(a, jingle(rng), t); add(a, jingle(rng, 0.04), t + beat / 2); t += beat
+    for e in ev["events"]:
+        add(a, whoosh(rng), e["t"] - 0.36); add(a, bell(NOTE_HZ[e["note"]], amp=0.6), e["t"])
+    for f in (1046.5, 1318.5, 1568.0, 2093.0):
+        add(a, bell(f, 1.4, 0.2), last + 0.45)
+    return a
+
+
+def master(a):
+    a = a / max(1e-6, np.sqrt(np.mean(a ** 2))) * 0.16
+    return np.tanh(a * 1.4) / np.tanh(1.4) * 0.95
+
+
 def main(src, ev_path, out):
     ev = json.load(open(ev_path))
+    if ev.get("mode") == "build":
+        total = ev["frames"] / ev["fps"]; tmp = tempfile.mkdtemp()
+        write_wav(f"{tmp}/a.wav", master(build_audio(ev, total))[:int(total * SR)])
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-i", f"{tmp}/a.wav", "-map", "0:v", "-map", "1:a",
+                        "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                        "-shortest", "-movflags", "+faststart", out], check=True)
+        print("wrote", out, round(total, 2), "s"); return
     fps, nfr = ev["fps"], ev["frames"]
     fwd = nfr / fps
     rew = fwd / REWIND_SPEED

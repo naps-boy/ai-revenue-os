@@ -538,6 +538,168 @@ def _star_mesh(r1, r2, depth):
     return me
 
 
+# ---------- "build" mode: the figure bursts at once, then every note rebuilds one ornament from its own shards ----------
+BURST_F, FIRST_NOTE_S, HOLD_S, FLY = 11, 1.9, 1.7, 11
+
+
+def night_set(cx, cz):
+    """Dark Christmas night: warm glow behind the figure, snowy ground, pines with fairy lights, soft light dots."""
+    sc = bpy.context.scene
+    for n in sc.world.node_tree.nodes:
+        if n.type == "VALTORGB":
+            n.color_ramp.elements[0].color = (0.10, 0.12, 0.34, 1); n.color_ramp.elements[1].color = (0.008, 0.014, 0.07, 1)
+    fl = bpy.data.materials["floor_flat"].node_tree.nodes
+    for n in fl:
+        if n.type == "EMISSION":
+            n.inputs["Color"].default_value = (0.10, 0.12, 0.34, 1)
+        elif n.type == "BSDF_DIFFUSE":
+            n.inputs["Color"].default_value = (0.75, 0.82, 1.0, 1)
+        elif n.type == "MIX_SHADER":
+            n.inputs[0].default_value = 0.4
+    import bmesh
+
+    def disc(name, r, loc, col, strength, soft):
+        bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, radius=r, segments=48)
+        me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+        m = bpy.data.materials.new(name); nodes, links = _nodes(m)
+        for n in list(nodes):
+            nodes.remove(n)
+        tc = nodes.new("ShaderNodeTexCoord"); vl = nodes.new("ShaderNodeVectorMath"); vl.operation = "LENGTH"
+        links.new(tc.outputs["Object"], vl.inputs[0])
+        mr = nodes.new("ShaderNodeMapRange"); mr.interpolation_type = "SMOOTHERSTEP"
+        mr.inputs["From Min"].default_value = r * (0.0 if soft else 0.75); mr.inputs["From Max"].default_value = r
+        mr.inputs["To Min"].default_value = 0.75 if soft else 0.5; mr.inputs["To Max"].default_value = 0.0
+        links.new(vl.outputs["Value"], mr.inputs["Value"])
+        em = nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (*col, 1); em.inputs["Strength"].default_value = strength
+        tr = nodes.new("ShaderNodeBsdfTransparent"); mx = nodes.new("ShaderNodeMixShader")
+        links.new(mr.outputs["Result"], mx.inputs[0]); links.new(tr.outputs[0], mx.inputs[1]); links.new(em.outputs[0], mx.inputs[2])
+        o_ = nodes.new("ShaderNodeOutputMaterial"); links.new(mx.outputs[0], o_.inputs[0])
+        if hasattr(m, "emission_sampling"):
+            m.emission_sampling = "NONE"
+        o = mesh_obj(name, me, loc, m); o.rotation_euler = Euler((math.radians(90), 0, 0)); o.visible_shadow = False
+        return o
+    disc("glow", 11, (cx, 19, cz + 1), (1.0, 0.36, 0.08), 0.6, True)
+    r = random.Random(5)
+    cols = [(1.0, 0.72, 0.3), (1.0, 0.25, 0.15), (0.3, 0.9, 0.45), (1.0, 0.85, 0.55), (0.35, 0.55, 1.0)]
+    for i in range(26):
+        disc(f"bokeh{i}", r.uniform(0.3, 0.75), (r.uniform(-11, 11), 24 + i * 0.1, r.uniform(5.5, 19)), cols[i % 5], 0.9, False)
+    pine = mat_simple("pine", (0.015, 0.13, 0.06), rough=0.8)
+    for tx, ty, h in ((-5.6, 9, 7.5), (5.9, 10, 8.5), (-8.2, 14, 10), (8.6, 15, 10.5)):
+        for j in range(4):
+            mesh_obj("pine", make_cone_mesh("pine", h * (0.27 - 0.055 * j), 0.0, h * 0.38), (tx, ty, h * (0.22 + 0.2 * j)), pine)
+        for i in range(24):
+            a = r.uniform(0.02, 0.95); w = h * 0.27 * (1 - a)
+            ang = r.uniform(math.pi, 2 * math.pi)
+            c = cols[r.randrange(4)]
+            mesh_obj("fairy", make_sphere_mesh("fairy", 0.1, 10, 8), (tx + w * math.cos(ang), ty + w * math.sin(ang) - 0.25, h * (0.06 + 0.86 * a)),
+                     mat_simple(f"fairy{cols.index(c)}", c, emit=5))
+
+
+def build_notes():
+    t, out = FIRST_NOTE_S, []
+    mel, bpm = SONGS[SONG]
+    for n, b in mel:
+        out.append((t, n)); t += b * 60.0 / bpm
+    return out, out[-1][0] + HOLD_S
+
+
+def build_up(shape):
+    orn, feat = SHAPES[shape]()
+    assert len(orn) == 26
+    lift = min(z for _, z, _ in orn) - 1.55
+    orn = [(x, z - lift, st) for x, z, st in orn]
+    feat = [(k, (x, z - lift)) for k, (x, z) in feat]
+    orn = orn[::-1]  # bottom to top: the most telling part (Santa's hat) comes last
+    notes, total = build_notes()
+    nframes = int(round(total * FPS))
+    sc = bpy.context.scene; sc.frame_start, sc.frame_end = 0, nframes - 1
+    setup_world_and_floor()
+    top = max(z for _, z, _ in orn) + 0.8 + (2.6 if shape in ("reindeer",) else 0.9 if shape in ("tree", "snowman") else 0)
+    night_set(0, top * 0.55)
+    sph = make_bell_mesh() if ORN == "bell" else make_sphere_mesh("orn", R)
+    clap = make_sphere_mesh("clap", 0.1, 16, 8)
+    capm = make_cyl_mesh("cap", 0.13, 0.16); ringm = make_sphere_mesh("loop", 0.06, 12, 8)
+    silver = mat_simple("capsilver", (0.88, 0.88, 0.9), rough=0.25, metal=1)
+    gold = mat_simple("spark", (1.0, 0.7, 0.25), rough=0.3, emit=4)
+    shards = make_shard_meshes(); spm = make_sphere_mesh("sp", 0.05, 8, 6)
+    rnd = random.Random(zlib.crc32(("up" + shape).encode())); g = 9.8 * 1.5
+    events = []
+    for k, ((x, z, st), (t, note)) in enumerate(zip(orn, notes)):
+        hit = int(round(t * FPS)); m = mat_style(st); jy = rnd.uniform(-0.15, 0.15)
+        parts = [mesh_obj(f"orn{k}", sph, (x, jy, z), m), mesh_obj(f"cap{k}", capm, (x, jy, z + R + 0.04), silver),
+                 mesh_obj(f"loop{k}", ringm, (x, jy, z + R + 0.15), silver)]
+        if ORN == "bell":
+            parts.append(mesh_obj(f"clap{k}", clap, (x, jy, z - 0.36), silver))
+        rz = rnd.uniform(0, 6.28); parts[0].rotation_euler = Euler((0, 0, rz))
+        for o in parts:
+            for f, hid in ((0, False), (BURST_F, True), (hit, False)):
+                o.hide_render = hid; o.keyframe_insert("hide_render", frame=f)
+        for df, sc_ in ((0, 0.8), (2, 1.2), (5, 0.95), (8, 1.0)):  # pops into place on the note
+            parts[0].scale = (sc_,) * 3; parts[0].keyframe_insert("scale", frame=hit + df)
+        parts[0].scale = (1,) * 3; parts[0].keyframe_insert("scale", frame=0); parts[0].keyframe_insert("scale", frame=BURST_F)
+        if ORN == "bell":
+            for df, ang in ((0, 0.0), (3, 0.32), (7, -0.24), (11, 0.12), (15, 0.0)):
+                parts[0].rotation_euler[1] = ang; parts[0].keyframe_insert("rotation_euler", frame=hit + df)
+        events.append({"frame": hit, "t": t, "note": note, "x": x, "z": z, "style": st})
+        go = hit - FLY  # shards leave the ground here and meet at the ornament's place on the note
+        for s in range(34):
+            d = Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0, 1))).normalized()
+            p = Vector((x, jy, z)) + d * R
+            sh = mesh_obj(f"sh{k}_{s}", shards[s % len(shards)], p, m if rnd.random() > 0.08 else silver)
+            q0 = d.to_track_quat("Z", "Y").to_euler(); sh.rotation_euler = q0; sh.scale = (rnd.uniform(0.7, 1.4),) * 3
+            for f, hid in ((0, True), (BURST_F, False), (hit, True)):
+                sh.hide_render = hid; sh.keyframe_insert("hide_render", frame=f)
+            v = d * rnd.uniform(2.0, 5.0) + Vector((0, 0, rnd.uniform(0.5, 3.0))); v.y = min(v.y, 1.5)
+            _fall(sh, p, v, BURST_F, go, g, rnd, spin=14)
+            a = Vector(sh.location); ra = Vector(sh.rotation_euler[:])
+            sh.keyframe_insert("location", frame=go); sh.keyframe_insert("rotation_euler", frame=go)
+            side = Vector((rnd.uniform(-1.3, 1.3), rnd.uniform(-1.2, 0.2), rnd.uniform(-0.3, 0.6)))
+            for i in range(1, 5):
+                u = i / 4; e = u * u * (3 - 2 * u)
+                sh.location = a.lerp(p, e) + side * math.sin(math.pi * u); sh.rotation_euler = Euler(ra.lerp(Vector(q0), u))
+                sh.keyframe_insert("location", frame=go + FLY * u); sh.keyframe_insert("rotation_euler", frame=go + FLY * u)
+        for s in range(9):  # gold sparkle on every note
+            a = s / 9 * 6.283 + rnd.random(); far = rnd.uniform(0.9, 1.5)
+            sp = mesh_obj("spark", spm, (x, -0.7, z), gold)
+            for f, hid in ((0, True), (hit, False), (hit + 10, True)):
+                sp.hide_render = hid; sp.keyframe_insert("hide_render", frame=f)
+            sp.keyframe_insert("location", frame=hit); sp.scale = (1.5,) * 3; sp.keyframe_insert("scale", frame=hit)
+            sp.location = (x + far * math.cos(a), -0.9, z + far * math.sin(a)); sp.scale = (0.2,) * 3
+            sp.keyframe_insert("location", frame=hit + 10); sp.keyframe_insert("scale", frame=hit + 10)
+    build_features(feat)
+    # the face stays when the body is gone: eyes look around, blink, then follow every new ornament
+    for o in [o for o in bpy.data.objects if o.name.startswith(("pupil", "eyew"))]:
+        base = Vector(o.location)
+        if o.name.startswith("pupil"):
+            def look(f, dx, dz):
+                o.location = base + Vector((dx, 0, dz)); o.keyframe_insert("location", frame=f)
+            look(0, 0, 0); look(BURST_F + 5, 0, 0); look(BURST_F + 8, 0, -0.07); look(BURST_F + 17, 0, -0.07)
+            look(BURST_F + 20, -0.08, 0); look(BURST_F + 27, -0.08, 0); look(BURST_F + 30, 0.08, 0); look(BURST_F + 36, 0.08, 0)
+            for e in events:
+                v = Vector((e["x"] - base.x, e["z"] - base.z)); v = v.normalized() * 0.08 if v.length > .01 else v
+                look(e["frame"], v.x, v.y)
+            look(nframes - 32, 0, 0); look(nframes - 1, 0, 0)
+        for f in (BURST_F + 23, nframes - 24):
+            for df, sz in ((-2, 1), (0, 0.1), (2, 0.1), (4, 1)):
+                o.scale[2] = sz; o.keyframe_insert("scale", frame=f + df)
+    _snow(nframes, rnd)
+    for o in bpy.data.objects:
+        for fc in _fcurves(o):
+            for kp in fc.keyframe_points:
+                kp.interpolation = "CONSTANT" if fc.data_path == "hide_render" else "LINEAR"
+    half = max(abs(x) for x, _, _ in orn) + R
+    return events, nframes, top, half
+
+
+def fit_camera(top, half):
+    """Figure fills ~3/4 of the width (it was ~half before)."""
+    cam = bpy.context.scene.camera; vh = max(half * 2 / 0.76 * 16 / 9, (top + 0.2) / 0.84)
+    dist = vh * 50 / 36; cz = vh * 0.5 - 0.6
+    cam.location = (0, -dist, cz + 1.2); cam.rotation_euler = Euler((math.pi / 2 - math.atan2(1.2, dist), 0, 0))
+    for n, e in (("key", 3600), ("fill", 1300), ("rim", 2600)):
+        bpy.data.lights[n].energy = e
+
+
 def build(shape, frames_hint=None):
     orn, feat = SHAPES[shape]()
     assert len(orn) == 26, (shape, len(orn))
@@ -649,14 +811,19 @@ def main():
     ap.add_argument("--step", type=int, default=1)
     ap.add_argument("--orn", default="ball", choices=["ball", "bell"])
     ap.add_argument("--song", default="jingle_bells", choices=sorted(SONGS))
+    ap.add_argument("--mode", default="shatter", choices=["shatter", "build"])
     a = ap.parse_args(argv)
     clear()
     global ORN, SONG
     ORN, SONG = a.orn, a.song
-    events, nframes = build(a.shape)
-    setup_lights_camera(a.scale, a.samples)
+    if a.mode == "build":
+        events, nframes, top, half = build_up(a.shape)
+        setup_lights_camera(a.scale, a.samples); fit_camera(top, half)
+    else:
+        events, nframes = build(a.shape)
+        setup_lights_camera(a.scale, a.samples)
     os.makedirs(a.out, exist_ok=True)
-    json.dump({"fps": FPS, "frames": nframes, "events": events, "song": SONG}, open(os.path.join(a.out, "events.json"), "w"))
+    json.dump({"fps": FPS, "frames": nframes, "events": events, "song": SONG, "mode": a.mode, "burst": BURST_F / FPS}, open(os.path.join(a.out, "events.json"), "w"))
     lo, hi = 0, nframes - 1
     if a.frames:
         lo, hi = map(int, a.frames.split("-"))
