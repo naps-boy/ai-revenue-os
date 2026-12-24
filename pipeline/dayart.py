@@ -350,6 +350,20 @@ def resound(jobs, video_dir, dist):
             print("FAILED", v["id"], repr(e))
 
 
+def black_frames(fr):
+    """Now and then Blender's renderer loses a material mid-run and ornaments turn pure black (Dec 27-28 sets).
+    Returns the numbers of frames with far more near-black pixels than the video's median frame."""
+    import glob
+    import numpy as np
+    from PIL import Image
+    n = []
+    for p in sorted(glob.glob(os.path.join(fr, "f*.png"))):
+        a = np.asarray(Image.open(p).convert("RGB").resize((270, 480), Image.NEAREST))
+        n.append((int(os.path.basename(p)[1:-4]), int((a.max(2) < 6).sum())))
+    base = float(np.median([c for _, c in n]))
+    return [f for f, c in n if c > base + 120]
+
+
 def render_ornament(v, out):
     """Ornament-figure loop, rendered with Blender (pip bpy) on this machine's CPU, then sound + rewind loop."""
     import subprocess, tempfile, glob
@@ -363,8 +377,22 @@ def render_ornament(v, out):
     tmp = tempfile.mkdtemp()
     fr = os.path.join(tmp, "frames")
     scene = os.path.join(HERE, "ornaments", "scene.py")
-    subprocess.run([bpy_python, scene, "--shape", v["shape"], "--orn", v.get("orn", "ball"), "--song", v.get("song", "jingle_bells"), "--mode", v.get("mode", "shatter"), "--out", fr,
-                    "--scale", str(v.get("scale") or os.environ.get("ORN_SCALE", "0.45")), "--samples", os.environ.get("ORN_SAMPLES", "6")], check=True)
+    cmd = [bpy_python, scene, "--shape", v["shape"], "--orn", v.get("orn", "ball"), "--song", v.get("song", "jingle_bells"), "--mode", v.get("mode", "shatter"), "--out", fr,
+                    "--scale", str(v.get("scale") or os.environ.get("ORN_SCALE", "0.45")), "--samples", os.environ.get("ORN_SAMPLES", "6")]
+    subprocess.run(cmd, check=True)
+    for _ in range(4):  # redraw faulty frames in fresh processes, a few at a time
+        bad = black_frames(fr)
+        if not bad:
+            break
+        print(v["id"], "redrawing", len(bad), "faulty frames", bad[:3], "...", flush=True)
+        while bad:
+            k = 1
+            while k < min(10, len(bad)) and bad[k] == bad[0] + k:
+                k += 1
+            subprocess.run(cmd + ["--frames", f"{bad[0]}-{bad[k - 1]}"], check=True)
+            bad = bad[k:]
+    if black_frames(fr):
+        raise RuntimeError(f"{v['id']}: black ornaments remain after redrawing")
     raw = os.path.join(tmp, "raw.mp4")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "30", "-i", os.path.join(fr, "f%04d.png"),
                     "-vf", "scale=1080:1920:flags=lanczos", "-c:v", "libx264", "-crf", "16", "-preset", "veryfast",
