@@ -27,7 +27,12 @@ WISH = [("G4", 1), ("C5", 1), ("C5", .5), ("D5", .5), ("C5", .5), ("B4", .5), ("
         ("G4", 1), ("E5", 1), ("E5", .5), ("F5", .5), ("E5", .5), ("D5", .5), ("C5", 1), ("A4", 1),
         ("B4", 1), ("C5", 3)]
 assert len(WISH) == 26
-SONGS = {"jingle_bells": (MELODY, 200), "wish": (WISH, 176)}
+# Auld Lang Syne (traditional, public domain), first verse, 28 notes: used with the 28-ornament New Year figures
+AULD = [("C5", 1), ("F5", 1.5), ("F5", .5), ("F5", 1), ("A5", 1), ("G5", 1.5), ("F5", .5), ("G5", 1), ("A5", 1),
+        ("F5", 1.5), ("F5", .5), ("A5", 1), ("C6", 1), ("D6", 3), ("D6", 1), ("C6", 1.5), ("A5", .5), ("A5", 1), ("F5", 1),
+        ("G5", 1.5), ("F5", .5), ("G5", 1), ("A5", 1), ("F5", 1.5), ("D5", .5), ("D5", 1), ("C5", 1), ("F5", 3)]
+assert len(AULD) == 28
+SONGS = {"jingle_bells": (MELODY, 200), "wish": (WISH, 176), "auld": (AULD, 190)}
 SONG = "jingle_bells"
 
 
@@ -153,7 +158,41 @@ def shape_wreath():
     return orn, feat
 
 
-SHAPES = {"santa": shape_santa, "reindeer": shape_reindeer, "snowman": shape_snowman, "tree": shape_tree,
+# New Year figures (28 ornaments, one per note of Auld Lang Syne); lists are top->bottom like the others
+def shape_clock():
+    Au, GD, W, R_ = "gold", "gold_dot", "pearl", "red"
+    cz, r = 7.0, 3.3
+    ring = []
+    for k in range(20):
+        a = math.pi / 2 + 2 * math.pi * k / 20
+        ring.append((r * math.cos(a), cz + r * math.sin(a), R_ if k % 5 == 0 else (GD if k % 2 else Au)))
+    ring.sort(key=lambda q: -q[1])
+    top = [(0.0, cz + r + 1.0, R_), (-1.75, cz + r + 0.55, "silver"), (1.75, cz + r + 0.55, "silver")]
+    hands = [(0.0, cz + 2.0, "black"), (0.0, cz + 1.0, "black"), (0.0, cz, "black")]  # hands on midnight come last but for the bells
+    feet = [(-1.7, cz - r - 0.75, "silver"), (1.7, cz - r - 0.75, "silver")]
+    feat = [("dial", (0.0, cz)), ("eye_big", (-1.2, cz + 0.35)), ("eye_big", (1.2, cz + 0.35)), ("smile_big", (0.0, cz - 1.25))]
+    return top + hands + ring + feet, feat
+
+
+def shape_bottle():
+    G, GD, Au, AD, W = "green", "green_dot", "gold", "gold_dot", "pearl"
+    spec = [["caramel"], [Au, Au], [G, GD], [GD, G, GD], [G, GD, G, GD], [Au] * 4, [W] * 4, [W] * 4, [Au] * 4]  # square grid: straight sides
+    orn = [((j - (len(row) - 1) / 2) * DX, 11.4 - i, st) for i, row in enumerate(spec) for j, st in enumerate(row)]
+    z = 11.4 - 6.4
+    return orn, [("eye_big", (-0.75, z + 0.15)), ("eye_big", (0.75, z + 0.15)), ("smile_front", (0.0, z - 0.6))]
+
+
+def shape_firework():
+    cz, orn = 8.0, []
+    for i, (r, cs) in enumerate(((3.4, ("gold", "red")), (2.35, ("red_stripe", "gold_dot")), (1.25, ("gold", "gold")))):
+        for k in range(8):
+            a = math.pi / 2 + k * math.pi / 4
+            orn.append((r * math.cos(a), cz + r * math.sin(a), cs[k % 2]))
+    orn.append((0.0, cz, "red"))
+    return orn + [(0.0, cz - 4.5, "silver"), (0.0, cz - 5.5, "gold_dot"), (0.0, cz - 6.5, "silver")], [("streaks", (0.0, cz))]
+
+
+SHAPES = {"clock": shape_clock, "bottle": shape_bottle, "firework": shape_firework, "santa": shape_santa, "reindeer": shape_reindeer, "snowman": shape_snowman, "tree": shape_tree,
           "bell": shape_bell,
           "gingerbread": shape_gingerbread, "gift": shape_gift, "star": shape_star, "penguin": shape_penguin,
           "wreath": shape_wreath}
@@ -459,7 +498,16 @@ def _fcurves(o):
 
 def build_features(feat):
     for kind, (x, z) in feat:
-        if kind == "eye":
+        if kind == "eye_big":
+            mesh_obj("eyew", make_sphere_mesh("eyew", 0.4, 32, 16), (x, -0.45, z), mat_simple("eyewhite", (0.95, 0.95, 0.95), rough=0.2, coat=1))
+            mesh_obj("pupil", make_sphere_mesh("pupil", 0.22, 24, 12), (x + 0.02, -0.76, z - 0.02), mat_simple("black", (0.01, 0.01, 0.012), rough=0.15, coat=1))
+        elif kind == "streaks":
+            gl = mat_simple("streak", (1.0, 0.55, 0.15), emit=3)
+            for i in range(16):
+                a = math.pi / 16 + i * math.pi / 8
+                r0, r1 = (1.9, 3.9) if i % 2 else (2.1, 3.3)
+                _branch(gl, (x + r0 * math.cos(a), z + r0 * math.sin(a)), (x + r1 * math.cos(a), z + r1 * math.sin(a)), 0.05)
+        elif kind == "eye":
             white = mat_simple("eyewhite", (0.95, 0.95, 0.95), rough=0.2, coat=1)
             blk = mat_simple("black", (0.01, 0.01, 0.012), rough=0.15, coat=1)
             mesh_obj("eyew", make_sphere_mesh("eyew", 0.21, 32, 16), (x, -0.45, z), white)
@@ -492,6 +540,16 @@ def build_features(feat):
             mesh_obj("btn", make_sphere_mesh("btn", 0.12, 24, 12), (x, -0.55, z), mat_simple("black", (0.01, 0.01, 0.012), rough=0.15, coat=1))
         elif kind == "star":
             mesh_obj("star", _star_mesh(0.75, 0.33, 0.22), (x, 0, z), mat_simple("star", (1.0, 0.78, 0.3), rough=0.15, metal=1, emit=0.6))
+        elif kind == "dial":
+            o = mesh_obj("dial", make_cyl_mesh("dial", 2.95, 0.12, 96), (x, 0.55, z), mat_simple("dial", (0.62, 0.52, 0.36), rough=0.5))
+            o.rotation_euler = Euler((math.radians(90), 0, 0))
+            for i in range(12):
+                a = i * math.pi / 6; b_ = 1.95 if i % 3 == 0 else 2.2
+                _branch(mat_simple("black", (0.01, 0.01, 0.012), rough=0.15, coat=1), (x + b_ * math.cos(a), z + b_ * math.sin(a)), (x + 2.55 * math.cos(a), z + 2.55 * math.sin(a)), 0.07, 0.46)
+        elif kind in ("smile_big", "smile_front"):
+            for i in range(9):
+                a = math.radians(205 + i * 16.25)
+                mesh_obj("sm", make_sphere_mesh("sm", 0.1, 12, 8), (x + 0.9 * math.cos(a), -0.1 if kind == "smile_big" else -0.62, z + 0.9 * math.sin(a) + 0.5), mat_simple("black", (0.01, 0.01, 0.012), rough=0.15, coat=1))
         elif kind == "smile":
             blk = mat_simple("black", (0.01, 0.01, 0.012), rough=0.15, coat=1)
             for i in range(5):
@@ -514,10 +572,10 @@ def build_features(feat):
             mesh_obj("knot", make_sphere_mesh("knot", 0.22), (x, -0.05, z), m)
 
 
-def _branch(mat, a, b, r):
+def _branch(mat, a, b, r, y=0.1):
     (x0, z0), (x1, z1) = a, b
     L = math.hypot(x1 - x0, z1 - z0)
-    o = mesh_obj("br", make_cyl_mesh("br", r, L, 16), ((x0 + x1) / 2, 0.1, (z0 + z1) / 2), mat)
+    o = mesh_obj("br", make_cyl_mesh("br", r, L, 16), ((x0 + x1) / 2, y, (z0 + z1) / 2), mat)
     o.rotation_euler = Euler((0, math.atan2(x1 - x0, z1 - z0), 0))
 
 
@@ -605,7 +663,7 @@ def build_notes():
 
 def build_up(shape):
     orn, feat = SHAPES[shape]()
-    assert len(orn) == 26
+    assert len(orn) == len(SONGS[SONG][0])
     lift = min(z for _, z, _ in orn) - 1.55
     orn = [(x, z - lift, st) for x, z, st in orn]
     feat = [(k, (x, z - lift)) for k, (x, z) in feat]
@@ -702,7 +760,7 @@ def fit_camera(top, half):
 
 def build(shape, frames_hint=None):
     orn, feat = SHAPES[shape]()
-    assert len(orn) == 26, (shape, len(orn))
+    assert len(orn) == len(SONGS[SONG][0]), (shape, len(orn))
     notes, total = note_times()
     nframes = int(round(total * FPS))
     sc = bpy.context.scene

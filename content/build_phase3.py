@@ -7,10 +7,10 @@ No voice, no text on screen. Rendered by pipeline/ornaments (Blender on Kaggle),
 import json, os
 
 EMOJI = {"santa": "🎅", "reindeer": "🦌", "snowman": "☃️", "tree": "🎄", "bell": "🔔", "gingerbread": "🍪",
-         "gift": "🎁", "star": "⭐", "penguin": "🐧", "wreath": "🎄"}
+         "gift": "🎁", "star": "⭐", "penguin": "🐧", "wreath": "🎄", "clock": "🕛", "bottle": "🍾", "firework": "🎆"}
 NAME = {"santa": "Santa", "reindeer": "Reindeer", "snowman": "Snowman", "tree": "Christmas Tree", "bell": "Christmas Bell",
         "gingerbread": "Gingerbread Man", "gift": "Christmas Present", "star": "Christmas Star", "penguin": "Penguin",
-        "wreath": "Christmas Wreath"}
+        "wreath": "Christmas Wreath", "clock": "Midnight Clock", "bottle": "New Year Bottle", "firework": "New Year Firework"}
 PLAN = [("2026-12-15", 3, "santa"), ("2026-12-15", 5, "reindeer"), ("2026-12-15", 6, "snowman"),
         ("2026-12-16", 3, "tree"), ("2026-12-16", 5, "bell"), ("2026-12-16", 6, "gingerbread"),
         ("2026-12-17", 3, "penguin"), ("2026-12-17", 5, "gift"), ("2026-12-17", 6, "star"),
@@ -28,10 +28,16 @@ PLAN = [("2026-12-15", 3, "santa"), ("2026-12-15", 5, "reindeer"), ("2026-12-15"
         ("2026-12-25", 1, "snowman:bell:up"), ("2026-12-25", 2, "santa:bell:wish:up"), ("2026-12-25", 3, "reindeer:up"), ("2026-12-25", 4, "santa:wish"),
         ("2026-12-26", 1, "tree:bell:up"), ("2026-12-26", 2, "gingerbread:up"), ("2026-12-26", 3, "santa:wish:up"), ("2026-12-26", 4, "penguin:bell:up"),
         ("2026-12-27", 1, "snowman:wish:up"), ("2026-12-27", 2, "santa"), ("2026-12-27", 3, "tree:bell:wish"), ("2026-12-27", 4, "penguin:up"),
-        ("2026-12-28", 1, "gingerbread:bell:up"), ("2026-12-28", 2, "reindeer:bell"), ("2026-12-28", 3, "santa:bell:up"), ("2026-12-28", 4, "tree:up")]
+        ("2026-12-28", 1, "gingerbread:bell:up"), ("2026-12-28", 2, "reindeer:bell"), ("2026-12-28", 3, "santa:bell:up"), ("2026-12-28", 4, "tree:up"),
+        # New Year: 28-ornament figures to Auld Lang Syne, mixed with characters
+        ("2026-12-29", 1, "clock:auld:up"), ("2026-12-29", 2, "snowman:bell:wish:up"), ("2026-12-29", 3, "bottle:auld:up"), ("2026-12-29", 4, "penguin:wish:up"),
+        ("2026-12-30", 1, "firework:auld:up"), ("2026-12-30", 2, "clock:bell:auld:up"), ("2026-12-30", 3, "penguin:bell:up"), ("2026-12-30", 4, "bottle:auld"),
+        ("2026-12-31", 1, "bottle:bell:auld:up"), ("2026-12-31", 2, "firework:bell:auld:up"), ("2026-12-31", 3, "clock:auld"), ("2026-12-31", 4, "firework:auld")]
 CAPTIONS = ["Wait for the rebuild 👀", "Watch it till the end 👀", "The rebuild is so satisfying 😌",
             "Which one should shatter next? 👇", "Turn the sound on 🔊"]
 CAPTIONS_UP = ["Wait for the last note 👀", "He watches every piece come back 👀", "Turn the sound on 🔊", "So satisfying 😌"]
+THINGS = {"tree", "clock", "bottle", "firework"}  # "it", not "he"
+TAGS_NY = ["#satisfying", "#newyear", "#happynewyear2027", "#auldlangsyne", "#oddlysatisfying", "#asmr", "#3danimation"]
 TAGS = ["#satisfying", "#christmas", "#jinglebells", "#oddlysatisfying", "#asmr", "#3danimation", "#christmasvibes"]
 
 
@@ -40,17 +46,17 @@ def main():
     for i, (d, slot, shape) in enumerate(PLAN):
         shape, *opts = shape.split(":")
         orn = "bell" if "bell" in opts else ""
-        song = "wish" if "wish" in opts else "jingle_bells"
-        tune = "We Wish You a Merry Christmas" if song == "wish" else "Jingle Bells"
+        song = "auld" if "auld" in opts else "wish" if "wish" in opts else "jingle_bells"
+        tune = "Auld Lang Syne" if song == "auld" else "We Wish You a Merry Christmas" if song == "wish" else "Jingle Bells"
         what = "Glass Bells" if orn == "bell" else "Glass Ornaments"
         up = "up" in opts
         out.append({
             "mode": "build" if up else "shatter",
             "id": f"{'UP' if up else 'OR'}-{d[5:7]}{d[8:10]}-{slot}", "date": d, "slot": slot, "phase": "phase3", "format": "ornament-loop",
             "shape": shape, "orn": orn or "ball", "song": song,
-            "title": f"{NAME[shape]} Builds Himself Note by Note to {tune} {EMOJI[shape]}".replace("Himself", "Itself" if shape == "tree" else "Himself") if up else f"{NAME[shape]} of 26 {what} Shatters to {tune}… Then Rebuilds {EMOJI[shape]}",
-            "caption": f"{(CAPTIONS_UP if up and shape != 'tree' else CAPTIONS_UP[2:] if up else CAPTIONS)[i % (4 if up and shape != 'tree' else 2 if up else 5)]} {EMOJI[shape]}",
-            "hashtags": TAGS if song != "wish" else [t if t != "#jinglebells" else "#wewishyouamerrychristmas" for t in TAGS], "ai_label": True, "made_for_kids": False,
+            "title": f"{NAME[shape]} Builds Himself Note by Note to {tune} {EMOJI[shape]}".replace("Himself", "Itself" if shape in THINGS else "Himself") if up else f"{NAME[shape]} of {28 if song == "auld" else 26} {what} Shatters to {tune}… Then Rebuilds {EMOJI[shape]}",
+            "caption": f"{(CAPTIONS_UP if up and shape not in THINGS else CAPTIONS_UP[2:] if up else CAPTIONS)[i % (4 if up and shape not in THINGS else 2 if up else 5)]} {EMOJI[shape]}",
+            "hashtags": TAGS_NY if song == "auld" else TAGS if song != "wish" else [t if t != "#jinglebells" else "#wewishyouamerrychristmas" for t in TAGS], "ai_label": True, "made_for_kids": False,
         })
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "phase3.json")
     json.dump(out, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

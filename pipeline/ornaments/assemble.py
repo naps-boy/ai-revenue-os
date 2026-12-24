@@ -10,7 +10,7 @@ import numpy as np
 
 SR = 44100
 REWIND_SPEED = 2.6
-NOTE_HZ = {"G4": 392.0, "A4": 440.0, "B4": 493.88, "C5": 523.25, "D5": 587.33, "E5": 659.25, "F5": 698.46, "G5": 783.99, "A5": 880.0, "C6": 1046.5}
+NOTE_HZ = {"G4": 392.0, "A4": 440.0, "B4": 493.88, "C5": 523.25, "D5": 587.33, "E5": 659.25, "F5": 698.46, "G5": 783.99, "A5": 880.0, "C6": 1046.5, "D6": 1174.66}
 
 
 def bell(f, dur=1.6, amp=1.0):
@@ -74,7 +74,7 @@ def build_audio(ev, total):
     rng = np.random.default_rng(11); a = np.zeros(int((total + 0.05) * SR))
     for k in range(5):  # everything breaks at once
         add(a, shatter(rng, dur=1.4, amp=1.5), ev["burst"] + 0.012 * k)
-    beat = 60.0 / (176 if ev.get("song") == "wish" else 200)
+    beat = 60.0 / {"wish": 176, "auld": 190}.get(ev.get("song"), 200)
     t, last = ev["events"][0]["t"], ev["events"][-1]["t"]
     while t < last + beat:
         add(a, jingle(rng), t); add(a, jingle(rng, 0.04), t + beat / 2); t += beat
@@ -105,7 +105,7 @@ def main(src, ev_path, out):
     total = fwd + rew
     rng = np.random.default_rng(11)
     a = np.zeros(int((total + 0.05) * SR))
-    beat = 60.0 / (176 if ev.get("song") == "wish" else 200)
+    beat = 60.0 / {"wish": 176, "auld": 190}.get(ev.get("song"), 200)
     # sleigh bells on every beat while the song plays
     t_first, t_last = ev["events"][0]["t"], ev["events"][-1]["t"]
     t = t_first
