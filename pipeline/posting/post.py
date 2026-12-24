@@ -176,7 +176,7 @@ def account_report():
         return r
     try:
         ig = os.environ["META_IG_USER_ID"]
-        out["instagram"] = g(ig, fields="username,followers_count,media_count")
+        out["instagram"] = g(ig, fields="username,name,biography,website,followers_count,follows_count,media_count,profile_picture_url")
         media = g(f"{ig}/media", fields="caption,timestamp,like_count,comments_count,media_product_type", limit=25).get("data", [])
         rows = []
         for m in media:
@@ -191,7 +191,7 @@ def account_report():
         out["instagram_error"] = repr(e)[:300]
     try:
         page = os.environ["META_PAGE_ID"]
-        out["facebook"] = g(page, fields="name,followers_count,fan_count")
+        out["facebook"] = g(page, fields="name,about,website,link,category,followers_count,fan_count")
         vids = g(f"{page}/videos", fields="title,description,created_time,length", limit=25).get("data", [])
         rows = []
         for v in vids:
