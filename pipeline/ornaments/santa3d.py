@@ -64,7 +64,7 @@ def parts():
         for i in range(n):
             u = 0 if n == 1 else (i / (n - 1) * 2 - 1)
             beard.append(ball(.46 - row * .02, (u * w, y + .55 * u * u, z + (.32 * u * u if row < 2 else 0)), fur))
-    out.append(beard)
+    out.append(beard[13:]); out.append(beard[:13])  # two notes: lower half, upper half
     out.append([ball(.5, (s * .5, -1.62, 6.72), fur, (1.15, .55, .42), s * .3) for s in (-1, 1)])
     out.append([ball(.3, (0, -1.68, 7.05), rosy)])
     out[-2].append(ball(.24, (0, -1.72, 6.42), M('mouth', (0.45, 0.02, 0.03), rough=0.5), (1.2, .5, .7)))
@@ -76,6 +76,60 @@ def parts():
     out.append([tube("hat", [(0, 0, 8.2, 1.42), (0, 0, 8.9, 1.25), (.1, 0, 9.7, .85), (.7, -.1, 10.25, .55), (1.5, -.25, 10.1, .36), (2.0, -.35, 9.5, .22)], red)])
     out.append([ball(.42, (2.05, -.4, 9.2), fur)])
     return out
+
+
+def build_anim():
+    """Same rhythm as the 'build' loops: he comes apart at once, then every note brings one part back."""
+    import random
+    from mathutils import Vector
+    P = parts(); P = [P[i] for i in (0, 2, 1, 3, 4, 5, 14, 20, 21, 18, 17, 16, 15, 19, 22, 6, 7, 8, 11, 9, 12, 10, 13, 23, 24, 25)]  # face early, hat last
+    notes, total = S.build_notes(); assert len(P) == len(notes), (len(P), len(notes))
+    nf = int(round(total * S.FPS)); sc = bpy.context.scene; sc.frame_start, sc.frame_end = 0, nf - 1
+    S.setup_world_and_floor(); S.night_set(0, 6)
+    rnd = random.Random(8); events = []; B = S.BURST_F
+    gold = S.mat_simple("spark", (1.0, 0.7, 0.25), rough=0.3, emit=4); spm = S.make_sphere_mesh("sp", 0.06, 8, 6)
+    bpy.context.view_layer.update()
+    for k, (grp, (t, note)) in enumerate(zip(P, notes)):
+        hit = int(round(t * S.FPS)); go = hit - 12
+        pts = [o.matrix_world @ Vector(c) for o in grp for c in o.bound_box]
+        lo = Vector([min(p[i] for p in pts) for i in range(3)]); hi = Vector([max(p[i] for p in pts) for i in range(3)])
+        c = (lo + hi) / 2; big = max(hi - lo); small = min(0.5, 1.15 / big) if big > 1 else 0.9; low = min(hi - lo) / 2 * small
+        e = bpy.data.objects.new(f"grp{k}", None); sc.collection.objects.link(e); e.location = c
+        for o in grp:
+            o.location = Vector(o.location) - c; o.parent = e
+        def key(f, loc=None, rot=None, scl=None):
+            if loc is not None: e.location = loc; e.keyframe_insert("location", frame=f)
+            if rot is not None: e.rotation_euler = Euler(rot); e.keyframe_insert("rotation_euler", frame=f)
+            if scl is not None: e.scale = (scl,) * 3; e.keyframe_insert("scale", frame=f)
+        key(0, c, (0, 0, 0), 1); key(B, c, (0, 0, 0), 1)
+        # thrown out in a ring around the spot where he stands, resting on the snow
+        a = 2.4 * k + rnd.uniform(-.2, .2); rr = 1.6 + 2.0 * ((k * 7) % 26) / 26
+        land = Vector((rr * 1.0 * math.cos(a), -0.6 + rr * 0.95 * math.sin(a), max(0.25, low)))
+        top = max(c.z, 3) + rnd.uniform(0.8, 2.6); lf = B + rnd.randint(20, 27); rot = (rnd.uniform(-1.4, 1.4), rnd.uniform(-1.4, 1.4), rnd.uniform(-2, 2))
+        for i in range(1, 9):
+            u = i / 8; z = (1 - u) ** 2 * c.z + 2 * u * (1 - u) * (top + 2) + u * u * land.z
+            key(B + (lf - B) * u, Vector((c.x + (land.x - c.x) * u, c.y + (land.y - c.y) * u, z)), [r * u for r in rot], 1 + (small - 1) * u)
+        key(lf + 3, land + Vector((0, 0, .28)), rot); key(lf + 6, land, rot, small)
+        key(max(go, lf + 7), land, rot, small)
+        s0 = max(go, lf + 7)
+        for i in range(1, 7):
+            u = i / 6; q = u * u * (3 - 2 * u)
+            key(s0 + (hit - s0) * u, land.lerp(c, q) + Vector((0, -2.2 * math.sin(math.pi * u), 1.0 * math.sin(math.pi * u))), [r * (1 - q) for r in rot], small + (1 - small) * q)
+        key(hit, scl=1); key(hit + 2, scl=1.14); key(hit + 5, scl=.97); key(hit + 8, scl=1)
+        events.append({"frame": hit, "t": t, "note": note, "x": c.x, "z": c.z, "style": "part"})
+        for s_ in range(10):
+            b = s_ / 10 * 6.283; far = rnd.uniform(1.2, 2.0); sp = S.mesh_obj("spark", spm, (c.x, -2.6, c.z), gold)
+            for f, hid in ((0, True), (hit, False), (hit + 10, True)):
+                sp.hide_render = hid; sp.keyframe_insert("hide_render", frame=f)
+            sp.keyframe_insert("location", frame=hit); sp.scale = (1.6,) * 3; sp.keyframe_insert("scale", frame=hit)
+            sp.location = (c.x + far * math.cos(b), -2.7, c.z + far * math.sin(b)); sp.scale = (.2,) * 3
+            sp.keyframe_insert("location", frame=hit + 10); sp.keyframe_insert("scale", frame=hit + 10)
+    S._snow(nf, rnd)
+    for o in bpy.data.objects:
+        for fc in S._fcurves(o):
+            for kp in fc.keyframe_points:
+                kp.interpolation = "CONSTANT" if fc.data_path == "hide_render" else "LINEAR"
+    return events, nf, 10.7, 3.6
 
 
 if __name__ == "__main__":

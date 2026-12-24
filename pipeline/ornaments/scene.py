@@ -662,6 +662,11 @@ def build_notes():
 
 
 def build_up(shape):
+    if shape == "santa3d":  # solid Santa, one part per note
+        import santa3d
+        for n in ("ORN", "SONG"):
+            setattr(santa3d.S, n, globals()[n])
+        return santa3d.build_anim()
     orn, feat = SHAPES[shape]()
     assert len(orn) == len(SONGS[SONG][0])
     lift = min(z for _, z, _ in orn) - 1.55
