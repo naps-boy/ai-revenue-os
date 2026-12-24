@@ -88,6 +88,16 @@ def build_audio(ev, total):
         add(a, 0.55 * np.sin(2 * np.pi * (70 - 40 * tt) * tt) * np.exp(-9 * tt), tf)
         add(a, shatter(rng, dur=0.8, amp=0.22), tf + 0.08)
         add(a, bell((784.0, 1046.5, 1318.5, 1568.0, 1318.5, 2093.0)[i % 6], 1.4, 0.32), tf + 0.12)
+    if "voice" in ev["events"][-1]:  # "Ho ho ho, Merry Christmas!" with the music turned down under it
+        with wave.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice_merry.wav")) as w:
+            v = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16) / 32768.0
+        tv = ev["events"][-1]["voice"]; i0, i1 = int((tv - .15) * SR), int((tv + len(v) / SR) * SR)
+        t = last + beat
+        while t < total - 0.5:
+            add(a, jingle(rng), t); t += beat
+        g = np.ones(len(a)); g[i0:i1] = 0.3; k = int(.12 * SR); g = np.convolve(g, np.ones(k) / k, "same"); a *= g
+        add(a, v * 1.5, tv)
+        fw = []
     if fw:
         t = last + beat
         while t < total - 0.5:

@@ -78,13 +78,57 @@ def parts():
     return out
 
 
+def flat(name, pts, mat, depth=.13, bev=.07):
+    """thick rounded 2D shape facing the camera"""
+    cu = bpy.data.curves.new(name, "CURVE"); cu.dimensions = "2D"; cu.fill_mode = "BOTH"; cu.extrude = depth; cu.bevel_depth = bev; cu.bevel_resolution = 3
+    sp = cu.splines.new("POLY"); sp.points.add(len(pts) - 1); sp.use_cyclic_u = True
+    for q, (x, y) in zip(sp.points, pts):
+        q.co = (x, y, 0, 1)
+    cu.materials.append(mat); return cu
+
+
+def flying(f0, f1, rnd):
+    """hearts, stars, gifts and little trees burst out from behind Santa and float all over the picture"""
+    from mathutils import Vector
+    M = lambda n, c, e: S.mat_simple(n, c, rough=0.25, coat=1, emit=e) if e else S.mat_simple(n, c, rough=0.25, coat=1)
+    heart = [(.052 * 16 * math.sin(t) ** 3, .052 * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t))) for t in [i / 40 * 2 * math.pi for i in range(40)]]
+    star = [((.95 if i % 2 == 0 else .42) * math.sin(i * math.pi / 5), (.95 if i % 2 == 0 else .42) * math.cos(i * math.pi / 5)) for i in range(10)]
+    tree = [(0, 1), (.45, .4), (.25, .4), (.65, -.15), (.4, -.15), (.85, -.7), (.16, -.7), (.16, -1), (-.16, -1), (-.16, -.7), (-.85, -.7), (-.4, -.15), (-.65, -.15), (-.25, .4), (-.45, .4)]
+    sq = lambda a, b: [(-a, -b), (a, -b), (a, b), (-a, b)]
+    red, pink, gold, green = M("e_red", (.85, .01, .03), .35), M("e_pink", (1, .2, .35), .3), M("e_gold", (1, .6, .05), .35), M("e_green", (.02, .45, .1), .25)
+    kinds = [[flat("h", heart, red)], [flat("s", star, gold)], [flat("h2", heart, pink)], [flat("t", tree, green)],
+             [flat("g", sq(.7, .6), red, .45), flat("g1", sq(.14, .64), gold, .5), flat("g2", sq(.74, .12), gold, .5)], [flat("h", heart, red)]]
+    N = 54
+    for i in range(N):
+        e = bpy.data.objects.new("emo", None); bpy.context.scene.collection.objects.link(e)
+        obs = []
+        for cu in kinds[i % len(kinds)]:
+            o = bpy.data.objects.new("emo_", cu); bpy.context.scene.collection.objects.link(o); o.parent = e; o.rotation_euler = Euler((math.radians(90), 0, 0)); obs.append(o)
+        a = i * 2.39996; front = i % 4 == 0
+        rad = rnd.uniform(4.0, 7.5); tx, tz = rad * .72 * math.cos(a), 7.2 + rad * 1.05 * math.sin(a); ty = -3.5 if front else rnd.uniform(1.5, 4.5)
+        if front:  # never over his face
+            tx = math.copysign(max(abs(tx), 2.9), tx)
+        st = f0 + int(rnd.uniform(0, 34)); sz = rnd.uniform(.38, .68); w = rnd.uniform(0, 6); tilt = rnd.uniform(-.5, .5)
+        for f, hid in ((0, True), (st, False), (f1, True)):
+            for o in obs:
+                o.hide_render = hid; o.keyframe_insert("hide_render", frame=f)
+        src = Vector((0, 2.4, 6)) if not front else Vector((math.copysign(2.6, tx), -1.5, 4.5))
+        for f in list(range(st, f1, 4)) + [f1]:
+            u = (f - st) / 30; q = 1 - math.exp(-3.2 * u)
+            e.location = src.lerp(Vector((tx, ty, tz)), q) + Vector((.3 * math.sin(3 * u + w), 0, .55 * u))
+            e.rotation_euler = Euler((0, tilt + .25 * math.sin(4 * u + w), .7 * math.sin(2.5 * u + w)))
+            pop = min(1, q * 1.5) * min(1, max(0, (f1 - f) / 12)); e.scale = (max(.001, sz * pop),) * 3
+            for c in ("location", "rotation_euler", "scale"):
+                e.keyframe_insert(c, frame=f)
+
+
 def build_anim(finale=True):
     """Same rhythm as the 'build' loops: he comes apart at once, then every note brings one part back."""
     import random
     from mathutils import Vector
     P = parts(); P = [P[i] for i in (0, 2, 1, 3, 4, 5, 14, 20, 21, 18, 17, 16, 15, 19, 22, 6, 7, 8, 11, 9, 12, 10, 13, 23, 24, 25)]  # face early, hat last
     if finale:
-        S.HOLD_S = 3.4
+        S.HOLD_S = 4.9
     notes, total = S.build_notes(); assert len(P) == len(notes), (len(P), len(notes))
     nf = int(round(total * S.FPS)); sc = bpy.context.scene; sc.frame_start, sc.frame_end = 0, nf - 1
     S.setup_world_and_floor(); S.night_set(0, 6)
@@ -133,7 +177,7 @@ def build_anim(finale=True):
         last = events[-1]["frame"]; piv = Vector((1.25, 0, 5.1)); f0, f1 = last + 12, nf - 6
         for e, c in arm.values():
             for f in range(f0, f1 + 1, 2):
-                u = (f - f0) / (f1 - f0); th = 0.2 * math.sin(u * 4 * 2 * math.pi) * min(1, 6 * u, 6 * (1 - u))
+                u = (f - f0) / (f1 - f0); th = 0.2 * math.sin(u * 6 * 2 * math.pi) * min(1, 6 * u, 6 * (1 - u))
                 e.location = piv + Matrix.Rotation(th, 3, "Y") @ (c - piv); e.rotation_euler = Euler((0, th, 0))
                 e.keyframe_insert("location", frame=f); e.keyframe_insert("rotation_euler", frame=f)
         cols = [(1.0, 0.45, 0.04), (1.0, 0.04, 0.05), (0.05, 0.75, 0.15), (1.0, 0.6, 0.15)]
@@ -148,6 +192,24 @@ def build_anim(finale=True):
                     for f, q, z in ((h, 0.05, 1.0), (h + 5, .62, 1.3), (h + 12, .9, 1.0), (h + 27, 1.0, 0.05)):
                         sp.location = (fx + ring * q * math.cos(b), 13, fz + ring * q * math.sin(b) - 0.0016 * (f - h) ** 2)
                         sp.scale = (z,) * 3; sp.keyframe_insert("location", frame=f); sp.keyframe_insert("scale", frame=f)
+        # he speaks: mouth follows the loudness of the recording
+        import wave
+        import numpy as np
+        with wave.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice_merry.wav")) as w:
+            y = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16) / 32768.0; sr = w.getframerate()
+        say = last + 14; n = sr // S.FPS
+        env = [float(np.sqrt((y[i:i + n] ** 2).mean())) for i in range(0, len(y) - n, n)]; mx = max(env)
+        mouth = next(o for o in bpy.data.objects if any(m.material and "mouth" in m.material.name for m in o.material_slots))
+        b0 = Vector(mouth.scale); l0 = Vector(mouth.location)
+        mouth.keyframe_insert("scale", frame=say - 2); mouth.keyframe_insert("location", frame=say - 2)
+        for i, v in enumerate(env + [0, 0]):
+            q = min(1, v / mx * 1.3)
+            mouth.scale = (b0.x * (1.0 - .1 * q), b0.y, b0.z * (0.7 + 1.9 * q)); mouth.location = l0 + Vector((0, -.05, -.2 * q))
+            mouth.keyframe_insert("scale", frame=say + i); mouth.keyframe_insert("location", frame=say + i)
+        mouth.scale = b0; mouth.location = l0
+        mouth.keyframe_insert("scale", frame=say + len(env) + 5); mouth.keyframe_insert("location", frame=say + len(env) + 5)
+        events[-1]["voice"] = say / S.FPS
+        flying(say + 6, nf - 3, rnd)
         santa_fw = [(last + d) / S.FPS for d, _, _ in FW]; events[-1]["fireworks"] = santa_fw
     S._snow(nf, rnd)
     for o in bpy.data.objects:
