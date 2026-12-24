@@ -78,17 +78,19 @@ def parts():
     return out
 
 
-def build_anim():
+def build_anim(finale=True):
     """Same rhythm as the 'build' loops: he comes apart at once, then every note brings one part back."""
     import random
     from mathutils import Vector
     P = parts(); P = [P[i] for i in (0, 2, 1, 3, 4, 5, 14, 20, 21, 18, 17, 16, 15, 19, 22, 6, 7, 8, 11, 9, 12, 10, 13, 23, 24, 25)]  # face early, hat last
+    if finale:
+        S.HOLD_S = 3.4
     notes, total = S.build_notes(); assert len(P) == len(notes), (len(P), len(notes))
     nf = int(round(total * S.FPS)); sc = bpy.context.scene; sc.frame_start, sc.frame_end = 0, nf - 1
     S.setup_world_and_floor(); S.night_set(0, 6)
     rnd = random.Random(8); events = []; B = S.BURST_F
     gold = S.mat_simple("spark", (1.0, 0.7, 0.25), rough=0.3, emit=4); spm = S.make_sphere_mesh("sp", 0.06, 8, 6)
-    bpy.context.view_layer.update()
+    bpy.context.view_layer.update(); arm = {}
     for k, (grp, (t, note)) in enumerate(zip(P, notes)):
         hit = int(round(t * S.FPS)); go = hit - 12
         pts = [o.matrix_world @ Vector(c) for o in grp for c in o.bound_box]
@@ -115,6 +117,8 @@ def build_anim():
         for i in range(1, 7):
             u = i / 6; q = u * u * (3 - 2 * u)
             key(s0 + (hit - s0) * u, land.lerp(c, q) + Vector((0, -2.2 * math.sin(math.pi * u), 1.0 * math.sin(math.pi * u))), [r * (1 - q) for r in rot], small + (1 - small) * q)
+        if k in (18, 20, 22):
+            arm[k] = (e, c.copy())
         key(hit, scl=1); key(hit + 2, scl=1.14); key(hit + 5, scl=.97); key(hit + 8, scl=1)
         events.append({"frame": hit, "t": t, "note": note, "x": c.x, "z": c.z, "style": "part"})
         for s_ in range(10):
@@ -124,6 +128,27 @@ def build_anim():
             sp.keyframe_insert("location", frame=hit); sp.scale = (1.6,) * 3; sp.keyframe_insert("scale", frame=hit)
             sp.location = (c.x + far * math.cos(b), -2.7, c.z + far * math.sin(b)); sp.scale = (.2,) * 3
             sp.keyframe_insert("location", frame=hit + 10); sp.keyframe_insert("scale", frame=hit + 10)
+    if finale:  # he waves, fireworks open above the trees; all calm again before the loop point
+        from mathutils import Matrix
+        last = events[-1]["frame"]; piv = Vector((1.25, 0, 5.1)); f0, f1 = last + 12, nf - 6
+        for e, c in arm.values():
+            for f in range(f0, f1 + 1, 2):
+                u = (f - f0) / (f1 - f0); th = 0.2 * math.sin(u * 4 * 2 * math.pi) * min(1, 6 * u, 6 * (1 - u))
+                e.location = piv + Matrix.Rotation(th, 3, "Y") @ (c - piv); e.rotation_euler = Euler((0, th, 0))
+                e.keyframe_insert("location", frame=f); e.keyframe_insert("rotation_euler", frame=f)
+        cols = [(1.0, 0.45, 0.04), (1.0, 0.04, 0.05), (0.05, 0.75, 0.15), (1.0, 0.6, 0.15)]
+        dot = S.make_sphere_mesh("fw", 0.1, 8, 6); FW = ((0, -4.6, 15.5), (9, 4.8, 17), (20, 0.4, 18.5), (32, -5.2, 18), (42, 5.0, 14.8), (54, -1.5, 16.5))
+        for j, (df, fx, fz) in enumerate(FW):
+            m = S.mat_simple(f"fw{j % 4}", cols[j % 4], emit=1.8); h = last + df
+            for ring0, n in ((3.1, 26), (2.3, 20), (1.4, 14), (0.7, 7)):
+                for i in range(n):
+                    b = i / n * 2 * math.pi + j + ring0 + rnd.uniform(-.09, .09); ring = ring0 * rnd.uniform(.9, 1.1); sp = S.mesh_obj("fw", dot, (fx, 13, fz), m)
+                    for f, hid in ((0, True), (h, False), (h + 27, True)):
+                        sp.hide_render = hid; sp.keyframe_insert("hide_render", frame=f)
+                    for f, q, z in ((h, 0.05, 1.0), (h + 5, .62, 1.3), (h + 12, .9, 1.0), (h + 27, 1.0, 0.05)):
+                        sp.location = (fx + ring * q * math.cos(b), 13, fz + ring * q * math.sin(b) - 0.0016 * (f - h) ** 2)
+                        sp.scale = (z,) * 3; sp.keyframe_insert("location", frame=f); sp.keyframe_insert("scale", frame=f)
+        santa_fw = [(last + d) / S.FPS for d, _, _ in FW]; events[-1]["fireworks"] = santa_fw
     S._snow(nf, rnd)
     for o in bpy.data.objects:
         for fc in S._fcurves(o):

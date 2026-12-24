@@ -1222,5 +1222,29 @@
   ],
   "ai_label": true,
   "made_for_kids": false
+ },
+ {
+  "mode": "build",
+  "id": "SP-1225-0",
+  "date": "2026-12-25",
+  "slot": 0,
+  "phase": "phase3",
+  "format": "ornament-loop",
+  "shape": "santa3d",
+  "orn": "ball",
+  "song": "wish",
+  "scale": 0.6,
+  "title": "We Wish You a Merry Christmas 🎅🎆 Santa Builds Himself Note by Note",
+  "caption": "Merry Christmas! 🎅🎄 Send this to someone you love ❤️",
+  "hashtags": [
+   "#merrychristmas",
+   "#wewishyouamerrychristmas",
+   "#santa",
+   "#satisfying",
+   "#christmas2026",
+   "#3danimation"
+  ],
+  "ai_label": true,
+  "made_for_kids": false
  }
 ]

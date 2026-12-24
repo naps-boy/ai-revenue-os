@@ -364,7 +364,7 @@ def render_ornament(v, out):
     fr = os.path.join(tmp, "frames")
     scene = os.path.join(HERE, "ornaments", "scene.py")
     subprocess.run([bpy_python, scene, "--shape", v["shape"], "--orn", v.get("orn", "ball"), "--song", v.get("song", "jingle_bells"), "--mode", v.get("mode", "shatter"), "--out", fr,
-                    "--scale", os.environ.get("ORN_SCALE", "0.45"), "--samples", os.environ.get("ORN_SAMPLES", "6")], check=True)
+                    "--scale", str(v.get("scale") or os.environ.get("ORN_SCALE", "0.45")), "--samples", os.environ.get("ORN_SAMPLES", "6")], check=True)
     raw = os.path.join(tmp, "raw.mp4")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "30", "-i", os.path.join(fr, "f%04d.png"),
                     "-vf", "scale=1080:1920:flags=lanczos", "-c:v", "libx264", "-crf", "16", "-preset", "veryfast",

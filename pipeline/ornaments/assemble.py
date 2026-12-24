@@ -82,6 +82,16 @@ def build_audio(ev, total):
         add(a, whoosh(rng), e["t"] - 0.36); add(a, bell(NOTE_HZ[e["note"]], amp=0.6), e["t"])
     for f in (1046.5, 1318.5, 1568.0, 2093.0):
         add(a, bell(f, 1.4, 0.2), last + 0.45)
+    fw = ev["events"][-1].get("fireworks", [])
+    for i, tf in enumerate(fw):  # soft boom + crackle, and a last run of bells over the wave
+        n = int(0.5 * SR); tt = np.arange(n) / SR
+        add(a, 0.55 * np.sin(2 * np.pi * (70 - 40 * tt) * tt) * np.exp(-9 * tt), tf)
+        add(a, shatter(rng, dur=0.8, amp=0.22), tf + 0.08)
+        add(a, bell((784.0, 1046.5, 1318.5, 1568.0, 1318.5, 2093.0)[i % 6], 1.4, 0.32), tf + 0.12)
+    if fw:
+        t = last + beat
+        while t < total - 0.5:
+            add(a, jingle(rng), t); t += beat
     return a
 
 

@@ -58,6 +58,12 @@ def main():
             "caption": f"{(CAPTIONS_UP if up and shape not in THINGS else CAPTIONS_UP[2:] if up else CAPTIONS)[i % (4 if up and shape not in THINGS else 2 if up else 5)]} {EMOJI[shape]}",
             "hashtags": TAGS_NY if song == "auld" else TAGS if song != "wish" else [t if t != "#jinglebells" else "#wewishyouamerrychristmas" for t in TAGS], "ai_label": True, "made_for_kids": False,
         })
+    # Specials: slot 0 = never posted by the timers, only by hand. Owner Dec 24: Merry Christmas special at 00:10 Cameroon time.
+    out.append({"mode": "build", "id": "SP-1225-0", "date": "2026-12-25", "slot": 0, "phase": "phase3", "format": "ornament-loop",
+                "shape": "santa3d", "orn": "ball", "song": "wish", "scale": 0.6, "title": "We Wish You a Merry Christmas 🎅🎆 Santa Builds Himself Note by Note",
+                "caption": "Merry Christmas! 🎅🎄 Send this to someone you love ❤️",
+                "hashtags": ["#merrychristmas", "#wewishyouamerrychristmas", "#santa", "#satisfying", "#christmas2026", "#3danimation"],
+                "ai_label": True, "made_for_kids": False})
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "phase3.json")
     json.dump(out, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(out), "videos ->", p)
