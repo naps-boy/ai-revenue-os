@@ -64,6 +64,12 @@ def main():
                 "caption": "Merry Christmas! 🎅🎄 Send this to someone you love ❤️",
                 "hashtags": ["#merrychristmas", "#wewishyouamerrychristmas", "#santa", "#satisfying", "#christmas2026", "#3danimation"],
                 "ai_label": True, "made_for_kids": False})
+    # Owner Dec 25: 3 girls + 2 boys singing and dancing (traditional song, synthetic voices, our own characters)
+    out.append({"mode": "build", "id": "CR-1225-7", "date": "2026-12-25", "slot": 7, "phase": "phase3", "format": "ornament-loop",
+                "shape": "carolers", "orn": "ball", "song": "wish", "scale": 0.55, "title": "We Wish You a Merry Christmas and a Happy New Year 🎄 Little Carolers Dance",
+                "caption": "We wish you a Merry Christmas and a Happy New Year 🎄 Which one are you? 1, 2, 3, 4 or 5 👇",
+                "hashtags": ["#merrychristmas", "#wewishyouamerrychristmas", "#happynewyear", "#christmasdance", "#christmas2026", "#3danimation"],
+                "ai_label": True, "made_for_kids": False})
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "phase3.json")
     json.dump(out, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(out), "videos ->", p)

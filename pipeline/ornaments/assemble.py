@@ -112,6 +112,11 @@ def master(a):
 
 def main(src, ev_path, out):
     ev = json.load(open(ev_path))
+    if ev["events"][0].get("style") == "sing":
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-i", os.path.join(os.path.dirname(os.path.abspath(__file__)), "carolers.wav"),
+                        "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
+        print("wrote", out); return
     if ev.get("mode") == "build":
         total = ev["frames"] / ev["fps"]; tmp = tempfile.mkdtemp()
         write_wav(f"{tmp}/a.wav", master(build_audio(ev, total))[:int(total * SR)])

@@ -662,6 +662,9 @@ def build_notes():
 
 
 def build_up(shape):
+    if shape == "carolers":  # five singing, dancing kids; ready-made sound
+        import carolers
+        return carolers.build_anim()
     if shape == "santa3d":  # solid Santa, one part per note
         import santa3d
         for n in ("ORN", "SONG"):
