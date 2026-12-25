@@ -70,6 +70,9 @@ def main():
                 "caption": "We wish you a Merry Christmas and a Happy New Year 🎄 Which one are you? 1, 2, 3, 4 or 5 👇",
                 "hashtags": ["#merrychristmas", "#wewishyouamerrychristmas", "#happynewyear", "#christmasdance", "#christmas2026", "#3danimation"],
                 "ai_label": True, "made_for_kids": False})
+    for v in out:  # Dec 25 evening: the carolers take the slot; this Santa is posted by hand later the same night
+        if v["id"] == "OR-1225-4":
+            v["slot"] = 0
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "phase3.json")
     json.dump(out, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(out), "videos ->", p)
