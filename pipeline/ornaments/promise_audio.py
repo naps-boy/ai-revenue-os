@@ -5,9 +5,9 @@ from kokoro_onnx import Kokoro
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import assemble as A
 SR = A.SR; k = Kokoro("/home/claude/tts/kokoro-v1.0.onnx", "/home/claude/tts/voices-v1.0.bin")
-LINES = [("santa", "Ho ho ho! I have a New Year wish!", .3), ("santa", "For every one hundred new followers, one child gets a New Year toy!", .25),
-         ("lamb", "Up to one hundred toys! Will you help us fill the sack?", .25), ("santa", "Follow us, and make a child smile!", .9)]
-VO = {"santa": ("am_santa", 1.0, .95), "lamb": ("af_heart", 1.02, 1.2)}
+LINES = [("santa", "Ho ho ho! We have a New Year wish.", .35), ("lamb", "For every one hundred new followers, one child gets a New Year toy.", .4),
+         ("lamb", "Up to one hundred toys! Will you help us fill the sack?", .45), ("lamb", "Follow us, and let's make a child smile.", 1.0)]
+VO = {"santa": ("am_santa", .95, .97), "lamb": ("af_heart", .92, 1.04)}  # owner: a sweet, communicative voice -> the lamb tells it, soft and natural
 t, parts, said = .35, [], []
 for who, txt, gap in LINES:
     v, sp, pitch = VO[who]; y, sr = k.create(txt, voice=v, speed=sp / pitch if pitch > 1 else sp, lang="en-us")
@@ -26,7 +26,7 @@ drops = [round(float(x), 3) for x in np.linspace(3.0, total - 2.1, 12)]  # a toy
 for j, x in enumerate(drops):
     n = int(.18 * SR); q = np.arange(n) / SR; A.add(mus, .5 * np.sin(2 * np.pi * (150 - 200 * q) * q) * np.exp(-22 * q), x); A.add(mus, A.bell((1318.5, 1568, 2093)[j % 3], .7, .3), x); A.add(mus, A.jingle(rng, .12), x)
 v = voc["santa"][:N] + voc["lamb"][:N]; h = SR // 30
-gate = np.convolve((abs(v) > .01).astype(float), np.ones(SR // 5) / (SR // 5), "same"); mix = v * 1.5 + mus[:N] * (.42 - .22 * np.clip(gate * 2, 0, 1))
+gate = np.convolve((abs(v) > .01).astype(float), np.ones(SR // 5) / (SR // 5), "same"); mix = v * 1.6 + mus[:N] * (.34 - .2 * np.clip(gate * 2, 0, 1))
 mix = np.tanh(mix / abs(mix).max() * 1.5) / np.tanh(1.5) * .95; f = int(.25 * SR); mix[-f:] *= np.linspace(1, 0, f)
 sf.write(os.path.join(HERE, "promise.wav"), mix, SR, subtype="PCM_16"); env = {}
 for w, y in voc.items():
