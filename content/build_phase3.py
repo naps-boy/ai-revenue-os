@@ -70,6 +70,12 @@ def main():
                 "caption": "We wish you a Merry Christmas and a Happy New Year 🎄 Which one are you? 1, 2, 3, 4 or 5 👇",
                 "hashtags": ["#merrychristmas", "#wewishyouamerrychristmas", "#happynewyear", "#christmasdance", "#christmas2026", "#3danimation"],
                 "ai_label": True, "made_for_kids": False})
+    # DRAFT for the owner's approval - slot 8 is never posted by the timers
+    out.append({"mode": "build", "id": "NY-1226-8", "date": "2026-12-26", "slot": 8, "phase": "phase3", "format": "ornament-loop",
+                "shape": "promise", "orn": "ball", "song": "wish", "scale": 0.45, "title": "Santa's New Year Wish: 1 Toy for Every 100 New Followers 🧸",
+                "caption": "Every 100 new followers = 1 child gets a New Year toy 🧸 Up to 100 toys. Help us fill the sack ❤️",
+                "hashtags": ["#newyear", "#giveback", "#santa", "#toys", "#happynewyear2027", "#3danimation"],
+                "ai_label": True, "made_for_kids": False})
     for v in out:  # Dec 25 evening: the carolers take the slot; this Santa is posted by hand later the same night
         if v["id"] == "OR-1225-4":
             v["slot"] = 0

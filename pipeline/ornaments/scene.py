@@ -662,6 +662,9 @@ def build_notes():
 
 
 def build_up(shape):
+    if shape == "promise":  # Santa + lamb: toys for new followers
+        import promise
+        return promise.build_anim()
     if shape == "carolers":  # five singing, dancing kids; ready-made sound
         import carolers
         return carolers.build_anim()
@@ -885,6 +888,8 @@ def main():
     if a.mode == "build":
         events, nframes, top, half = build_up(a.shape)
         setup_lights_camera(a.scale, a.samples); fit_camera(top, half)
+        if a.shape == "promise":
+            bpy.context.scene.camera.location.z -= 1.5
     else:
         events, nframes = build(a.shape)
         setup_lights_camera(a.scale, a.samples)

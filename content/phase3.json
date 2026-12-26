@@ -1270,5 +1270,29 @@
   ],
   "ai_label": true,
   "made_for_kids": false
+ },
+ {
+  "mode": "build",
+  "id": "NY-1226-8",
+  "date": "2026-12-26",
+  "slot": 8,
+  "phase": "phase3",
+  "format": "ornament-loop",
+  "shape": "promise",
+  "orn": "ball",
+  "song": "wish",
+  "scale": 0.45,
+  "title": "Santa's New Year Wish: 1 Toy for Every 100 New Followers 🧸",
+  "caption": "Every 100 new followers = 1 child gets a New Year toy 🧸 Up to 100 toys. Help us fill the sack ❤️",
+  "hashtags": [
+   "#newyear",
+   "#giveback",
+   "#santa",
+   "#toys",
+   "#happynewyear2027",
+   "#3danimation"
+  ],
+  "ai_label": true,
+  "made_for_kids": false
  }
 ]
