@@ -1293,5 +1293,27 @@
   ],
   "ai_label": true,
   "made_for_kids": false
+ },
+ {
+  "mode": "build",
+  "id": "RB-1228-8",
+  "date": "2026-12-28",
+  "slot": 8,
+  "phase": "phase3",
+  "format": "ornament-loop",
+  "shape": "redblue",
+  "orn": "ball",
+  "song": "auld",
+  "title": "Red or Blue? First to Fill the Glass Wins 🔴🔵",
+  "caption": "🔴 RED or 🔵 BLUE? Comment your team before the end 👇 Send this to a friend and make them pick the other side 😂 Follow for the rematch tomorrow!",
+  "hashtags": [
+   "#redvsblue",
+   "#satisfying",
+   "#simulation",
+   "#oddlysatisfying",
+   "#whowillwin"
+  ],
+  "ai_label": true,
+  "made_for_kids": false
  }
 ]

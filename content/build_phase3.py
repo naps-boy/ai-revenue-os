@@ -89,6 +89,12 @@ def main():
                 "caption": "Every time the clock hits a ball, there's one more. 1 becomes 2,027… then midnight 💥 What should we fill next? 👇",
                 "hashtags": ["#satisfying", "#newyear2027", "#countdown", "#simulation", "#oddlysatisfying", "#bouncingball"],
                 "ai_label": True, "made_for_kids": False})
+    # slot 8 = posted by hand / by the scheduled task, never by the timers
+    out.append({"mode": "build", "id": "RB-1228-8", "date": "2026-12-28", "slot": 8, "phase": "phase3", "format": "ornament-loop",
+                "shape": "redblue", "orn": "ball", "song": "auld", "title": "Red or Blue? First to Fill the Glass Wins 🔴🔵",
+                "caption": "🔴 RED or 🔵 BLUE? Comment your team before the end 👇 Send this to a friend and make them pick the other side 😂 Follow for the rematch tomorrow!",
+                "hashtags": ["#redvsblue", "#satisfying", "#simulation", "#oddlysatisfying", "#whowillwin"],
+                "ai_label": True, "made_for_kids": False})
     for v in out:  # Dec 25 evening: the carolers take the slot; this Santa is posted by hand later the same night
         if v["id"] == "OR-1225-4":
             v["slot"] = 0
