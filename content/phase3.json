@@ -793,30 +793,6 @@
  },
  {
   "mode": "build",
-  "id": "UP-1227-4",
-  "date": "2026-12-27",
-  "slot": 4,
-  "phase": "phase3",
-  "format": "ornament-loop",
-  "shape": "penguin",
-  "orn": "ball",
-  "song": "jingle_bells",
-  "title": "Penguin Builds Himself Note by Note to Jingle Bells 🐧",
-  "caption": "Turn the sound on 🔊 🐧",
-  "hashtags": [
-   "#satisfying",
-   "#christmas",
-   "#jinglebells",
-   "#oddlysatisfying",
-   "#asmr",
-   "#3danimation",
-   "#christmasvibes"
-  ],
-  "ai_label": true,
-  "made_for_kids": false
- },
- {
-  "mode": "build",
   "id": "UP-1228-1",
   "date": "2026-12-28",
   "slot": 1,
@@ -1291,6 +1267,29 @@
    "#marblemusic",
    "#oddlysatisfying",
    "#3danimation"
+  ],
+  "ai_label": true,
+  "made_for_kids": false
+ },
+ {
+  "mode": "build",
+  "id": "CB-1227-4",
+  "date": "2026-12-27",
+  "slot": 4,
+  "phase": "phase3",
+  "format": "ornament-loop",
+  "shape": "clockboom",
+  "orn": "ball",
+  "song": "auld",
+  "title": "1 Ball Becomes 2,027 Before Midnight 🕛💥",
+  "caption": "Every time the clock hits a ball, there's one more. 1 becomes 2,027… then midnight 💥 What should we fill next? 👇",
+  "hashtags": [
+   "#satisfying",
+   "#newyear2027",
+   "#countdown",
+   "#simulation",
+   "#oddlysatisfying",
+   "#bouncingball"
   ],
   "ai_label": true,
   "made_for_kids": false

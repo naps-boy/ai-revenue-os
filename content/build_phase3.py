@@ -83,6 +83,12 @@ def main():
                 "caption": "He only wants to play one song before New Year 🎉 Did you guess it? 👇",
                 "hashtags": ["#satisfying", "#newyear", "#auldlangsyne", "#marblemusic", "#oddlysatisfying", "#3danimation"],
                 "ai_label": True, "made_for_kids": False})
+    out = [v for v in out if v["id"] != "UP-1227-4"]
+    out.append({"mode": "build", "id": "CB-1227-4", "date": "2026-12-27", "slot": 4, "phase": "phase3", "format": "ornament-loop",
+                "shape": "clockboom", "orn": "ball", "song": "auld", "title": "1 Ball Becomes 2,027 Before Midnight 🕛💥",
+                "caption": "Every time the clock hits a ball, there's one more. 1 becomes 2,027… then midnight 💥 What should we fill next? 👇",
+                "hashtags": ["#satisfying", "#newyear2027", "#countdown", "#simulation", "#oddlysatisfying", "#bouncingball"],
+                "ai_label": True, "made_for_kids": False})
     for v in out:  # Dec 25 evening: the carolers take the slot; this Santa is posted by hand later the same night
         if v["id"] == "OR-1225-4":
             v["slot"] = 0
