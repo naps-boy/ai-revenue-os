@@ -769,30 +769,6 @@
  },
  {
   "mode": "shatter",
-  "id": "OR-1227-2",
-  "date": "2026-12-27",
-  "slot": 2,
-  "phase": "phase3",
-  "format": "ornament-loop",
-  "shape": "santa",
-  "orn": "ball",
-  "song": "jingle_bells",
-  "title": "Santa of 26 Glass Ornaments Shatters to Jingle Bells… Then Rebuilds 🎅",
-  "caption": "The rebuild is so satisfying 😌 🎅",
-  "hashtags": [
-   "#satisfying",
-   "#christmas",
-   "#jinglebells",
-   "#oddlysatisfying",
-   "#asmr",
-   "#3danimation",
-   "#christmasvibes"
-  ],
-  "ai_label": true,
-  "made_for_kids": false
- },
- {
-  "mode": "shatter",
   "id": "OR-1227-3",
   "date": "2026-12-27",
   "slot": 3,
@@ -1290,6 +1266,30 @@
    "#santa",
    "#toys",
    "#happynewyear2027",
+   "#3danimation"
+  ],
+  "ai_label": true,
+  "made_for_kids": false
+ },
+ {
+  "mode": "build",
+  "id": "BB-1227-2",
+  "date": "2026-12-27",
+  "slot": 2,
+  "phase": "phase3",
+  "format": "ornament-loop",
+  "shape": "bounce",
+  "orn": "ball",
+  "song": "auld",
+  "scale": 0.55,
+  "title": "This Little Ball Plays Auld Lang Syne 🎉🎶",
+  "caption": "He only wants to play one song before New Year 🎉 Did you guess it? 👇",
+  "hashtags": [
+   "#satisfying",
+   "#newyear",
+   "#auldlangsyne",
+   "#marblemusic",
+   "#oddlysatisfying",
    "#3danimation"
   ],
   "ai_label": true,

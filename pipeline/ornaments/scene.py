@@ -662,6 +662,12 @@ def build_notes():
 
 
 def build_up(shape):
+    if shape == "bounce":  # ball with a face bounces down musical bars
+        import bounce
+        bounce.S.SONG = SONG
+        global _bounce
+        ev_, nf_, *_bounce = bounce.build_anim()
+        return ev_, nf_, 12, 3
     if shape == "promise":  # Santa + lamb: toys for new followers
         import promise
         return promise.build_anim()
@@ -888,6 +894,9 @@ def main():
     if a.mode == "build":
         events, nframes, top, half = build_up(a.shape)
         setup_lights_camera(a.scale, a.samples); fit_camera(top, half)
+        if a.shape == "bounce":
+            import bounce
+            bounce.camera(_bounce[0], nframes, _bounce[1])
         if a.shape == "promise":
             bpy.context.scene.camera.location.z -= 1.5
     else:

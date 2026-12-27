@@ -76,6 +76,13 @@ def main():
                 "caption": "Every 100 new followers = 1 child gets a New Year toy 🧸 Up to 100 toys. Help us fill the sack ❤️",
                 "hashtags": ["#newyear", "#giveback", "#santa", "#toys", "#happynewyear2027", "#3danimation"],
                 "ai_label": True, "made_for_kids": False})
+    # Owner Dec 27: videos looked the same every day -> new formats, max one ornament rebuild a day
+    out = [v for v in out if v["id"] not in ("OR-1227-2",)]
+    out.append({"mode": "build", "id": "BB-1227-2", "date": "2026-12-27", "slot": 2, "phase": "phase3", "format": "ornament-loop",
+                "shape": "bounce", "orn": "ball", "song": "auld", "scale": 0.55, "title": "This Little Ball Plays Auld Lang Syne 🎉🎶",
+                "caption": "He only wants to play one song before New Year 🎉 Did you guess it? 👇",
+                "hashtags": ["#satisfying", "#newyear", "#auldlangsyne", "#marblemusic", "#oddlysatisfying", "#3danimation"],
+                "ai_label": True, "made_for_kids": False})
     for v in out:  # Dec 25 evening: the carolers take the slot; this Santa is posted by hand later the same night
         if v["id"] == "OR-1225-4":
             v["slot"] = 0

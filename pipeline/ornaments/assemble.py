@@ -70,6 +70,20 @@ def whoosh(rng, dur=0.36, amp=0.16):
     return amp * y / max(1e-6, np.abs(y).max())
 
 
+def bounce_audio(ev, total):
+    """bouncing ball: a round mallet note per bounce, soft bass, jingles, sparkle at the end"""
+    rng = np.random.default_rng(4); a = np.zeros(int((total + .1) * SR) + 3 * SR); evs = ev["events"]
+    for e in evs:
+        f = NOTE_HZ[e["note"]]; n = int(1.1 * SR); x = np.arange(n) / SR
+        add(a, .55 * (np.sin(2 * np.pi * f * x) * np.exp(-4.2 * x) + .35 * np.sin(2 * np.pi * 4 * f * x) * np.exp(-13 * x)) * np.clip(x * 900, 0, 1), e["t"])
+        add(a, bell(f * 2, .9, .13), e["t"]); add(a, .28 * np.sin(2 * np.pi * f / 4 * x) * np.exp(-5 * x) * np.clip(x * 300, 0, 1), e["t"])
+        m = int(.05 * SR); add(a, .16 * rng.normal(size=m) * np.exp(-np.arange(m) / SR * 90), e["t"]); add(a, jingle(rng, .05), e["t"])
+    last = evs[-1]["t"]
+    for i, f in enumerate((1046.5, 1318.5, 1568, 2093, 2637, 2093, 2637, 3136)): add(a, bell(f, 1.5, .2), last + .15 + i * .11)
+    for k in range(8): add(a, jingle(rng, .14), last + .3 + k * .28)
+    return a[:int((total + .05) * SR)]
+
+
 def build_audio(ev, total):
     rng = np.random.default_rng(11); a = np.zeros(int((total + 0.05) * SR))
     for k in range(5):  # everything breaks at once
@@ -119,7 +133,7 @@ def main(src, ev_path, out):
         print("wrote", out); return
     if ev.get("mode") == "build":
         total = ev["frames"] / ev["fps"]; tmp = tempfile.mkdtemp()
-        write_wav(f"{tmp}/a.wav", master(build_audio(ev, total))[:int(total * SR)])
+        write_wav(f"{tmp}/a.wav", master((bounce_audio if ev["events"][0].get("style") == "bounce" else build_audio)(ev, total))[:int(total * SR)])
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-i", f"{tmp}/a.wav", "-map", "0:v", "-map", "1:a",
                         "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                         "-shortest", "-movflags", "+faststart", out], check=True)
