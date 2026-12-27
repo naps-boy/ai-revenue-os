@@ -78,7 +78,8 @@ int main(int c,char**v){
     }
     if(boom>0&&last>0){fprintf(e,"%.4f -1 0\n",boom);last=-1;} if(boom>0&&t-boom>3.3f)break;
     {int a=0,bb=0;for(int i=0;i<n;i++){a+=b[i].c==0;bb+=b[i].c==1;}fprintf(e,"F %d %d %d %.3f %d\n",fr,a,bb,boom,win);if(nodraw)continue;}
-    // draw
+    // draw (on a copy, so drawing never changes the race)
+    static B keep[MAXN];memcpy(keep,b,sizeof(b));float kP0=PX[0],kP1=PX[1];
     float tens=full>0&&boom<0?(t-full):0;int sx=(int)((rg()-.5f)*(shake+tens*26)),sy=(int)((rg()-.5f)*(shake+tens*26));
     for(int y=0;y<H;y++){int yy=cl(y+sy,0,H-1);if(!sx){memcpy(fb+3*y*W,bg+3*yy*W,3*W);}else for(int x=0;x<W;x++){int xx=cl(x+sx,0,W-1);memcpy(fb+3*(y*W+x),bg+3*(yy*W+xx),3);}}
     float ox=CX,oy=CY;CX-=sx;CY-=sy;for(int i=0;i<n;i++){b[i].x-=sx;b[i].y-=sy;}
@@ -96,6 +97,7 @@ int main(int c,char**v){
     {int a=0,bb=0;for(int i=0;i<n;i++){a+=b[i].c==0;bb+=b[i].c==1;}float m0=(float)(a-bb)/(a+bb+1);for(int k=0;k<2;k++)press(k,PX[k]-sx,t,boom>0?(win==k?10:-1):(k?-m0:m0),boom>0?(win==k?.0f:0):hit[k]);}
     if(flash>.01f)for(int i=0;i<W*H*3;i++)fb[i]+=(255-fb[i])*flash;
     CX=ox;CY=oy;for(int i=0;i<n;i++){b[i].x+=sx;b[i].y+=sy;}
+    memcpy(b,keep,sizeof(b));PX[0]=kP0;PX[1]=kP1;
     fwrite(fb,1,W*H*3,o);
   }
   fclose(o);fclose(e);fprintf(stderr,"frames %d boom %.2f full %.2f n %d\n",fr,boom,full,n);return 0;}
