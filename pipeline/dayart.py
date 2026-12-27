@@ -367,6 +367,7 @@ def black_frames(fr):
 def render_ornament(v, out):
     """Ornament-figure loop, rendered with Blender (pip bpy) on this machine's CPU, then sound + rewind loop."""
     if v.get("shape") == "clockboom":  # one ball becomes 2027 inside a New Year clock, then midnight goes boom
+        import subprocess
         subprocess.run([sys.executable, os.path.join(HERE, "sim", "make.py"), out], check=True)
         return
     import subprocess, tempfile, glob
