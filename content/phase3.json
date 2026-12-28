@@ -1315,5 +1315,27 @@
   ],
   "ai_label": true,
   "made_for_kids": false
+ },
+ {
+  "mode": "build",
+  "id": "MB-1228-7",
+  "date": "2026-12-28",
+  "slot": 7,
+  "phase": "phase3",
+  "format": "ornament-loop",
+  "shape": "smash2027",
+  "orn": "ball",
+  "song": "auld",
+  "title": "Can One Little Ball Smash All 2,027? 🎵",
+  "caption": "Can one little ball smash through ALL of 2027? 💥 Every hit plays the next note. Name the song 👇 No cheating 😄\n\nGiant shape #1. What should he smash next? Follow to see if we pick yours.",
+  "hashtags": [
+   "#guessthesong",
+   "#satisfying",
+   "#oddlysatisfying",
+   "#newyear2027",
+   "#musicalball"
+  ],
+  "ai_label": true,
+  "made_for_kids": false
  }
 ]

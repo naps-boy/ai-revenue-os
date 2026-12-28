@@ -95,6 +95,11 @@ def main():
                 "caption": "🔴 RED or 🔵 BLUE? Comment your team before the end 👇 Send this to a friend and make them pick the other side 😂 Follow for the rematch tomorrow!",
                 "hashtags": ["#redvsblue", "#satisfying", "#simulation", "#oddlysatisfying", "#whowillwin"],
                 "ai_label": True, "made_for_kids": False})
+    out.append({"mode": "build", "id": "MB-1228-7", "date": "2026-12-28", "slot": 7, "phase": "phase3", "format": "ornament-loop",
+                "shape": "smash2027", "orn": "ball", "song": "auld", "title": "Can One Little Ball Smash All 2,027? 🎵",
+                "caption": "Can one little ball smash through ALL of 2027? 💥 Every hit plays the next note. Name the song 👇 No cheating 😄\n\nGiant shape #1. What should he smash next? Follow to see if we pick yours.",
+                "hashtags": ["#guessthesong", "#satisfying", "#oddlysatisfying", "#newyear2027", "#musicalball"],
+                "ai_label": True, "made_for_kids": False})
     for v in out:  # Dec 25 evening: the carolers take the slot; this Santa is posted by hand later the same night
         if v["id"] == "OR-1225-4":
             v["slot"] = 0
