@@ -100,6 +100,11 @@ def main():
                 "caption": "Can one little ball smash through ALL of 2027? 💥 Every hit plays the next note. Name the song 👇 No cheating 😄\n\nGiant shape #1. What should he smash next? Follow to see if we pick yours.",
                 "hashtags": ["#guessthesong", "#satisfying", "#oddlysatisfying", "#newyear2027", "#musicalball"],
                 "ai_label": True, "made_for_kids": False})
+    out.append({"mode": "build", "id": "CS-1228-0", "date": "2026-12-28", "slot": 0, "phase": "phase3", "format": "ornament-loop",
+                "shape": "strings", "orn": "ball", "song": "auld", "title": "6 Countries, 1 Winner: Don't Lose Your Last String!",
+                "caption": "Which country are you cheering for? 👇 🇧🇷🇮🇳🇳🇬🇺🇸🇲🇦🇮🇩\n\nEvery bounce adds a string. Lose your last one and you're out 💥 Send this to someone from another country 😄\n\nYour country isn't here? Comment it and follow. The most requested ones play next!",
+                "hashtags": ["#countries", "#simulation", "#satisfying", "#battle", "#whowillwin"],
+                "ai_label": True, "made_for_kids": False})
     for v in out:  # Dec 25 evening: the carolers take the slot; this Santa is posted by hand later the same night
         if v["id"] == "OR-1225-4":
             v["slot"] = 0

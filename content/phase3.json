@@ -1337,5 +1337,27 @@
   ],
   "ai_label": true,
   "made_for_kids": false
+ },
+ {
+  "mode": "build",
+  "id": "CS-1228-0",
+  "date": "2026-12-28",
+  "slot": 0,
+  "phase": "phase3",
+  "format": "ornament-loop",
+  "shape": "strings",
+  "orn": "ball",
+  "song": "auld",
+  "title": "6 Countries, 1 Winner: Don't Lose Your Last String!",
+  "caption": "Which country are you cheering for? 👇 🇧🇷🇮🇳🇳🇬🇺🇸🇲🇦🇮🇩\n\nEvery bounce adds a string. Lose your last one and you're out 💥 Send this to someone from another country 😄\n\nYour country isn't here? Comment it and follow. The most requested ones play next!",
+  "hashtags": [
+   "#countries",
+   "#simulation",
+   "#satisfying",
+   "#battle",
+   "#whowillwin"
+  ],
+  "ai_label": true,
+  "made_for_kids": false
  }
 ]
