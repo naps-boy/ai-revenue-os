@@ -2,7 +2,7 @@ import math,os,subprocess,sys
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter,ImageFont
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,"..","ornaments")); import assemble as A
-out=sys.argv[1]; tmp="/tmp/sm"; os.makedirs(tmp,exist_ok=True); FPS=30; STEP=4.0; TOTAL=2027
+out=sys.argv[1]; SHAPE=sys.argv[2] if len(sys.argv)>2 else '2027'; tmp="/tmp/sm"; os.makedirs(tmp,exist_ok=True); FPS=30; STEP=4.0; TOTAL=2027 if SHAPE=='2027' else 1000
 # --- the giant shape: 20 over 27
 w,h=1250,2100; gx,gy=430,430
 def rs(p):
@@ -14,7 +14,11 @@ def two(ox,oy):
 def zero(ox,oy):
     a=np.radians(np.linspace(100,440,240)); return rs([(ox+w/2+w/2*math.cos(t),oy+h/2+h/2*math.sin(t)) for t in a])
 def seven(ox,oy): return smooth(rs([(ox+w*.34,oy+h),(ox+w,oy),(ox,oy)]))
-G=[two(0,0),zero(w+gx,0),two(0,h+gy),seven(w+gx,h+gy)]
+def star(R=1900,k=.47):
+    v=[((R if i%2==0 else R*k)*math.sin(i*math.pi/5),-(R if i%2==0 else R*k)*math.cos(i*math.pi/5)) for i in range(10)]
+    a,b=np.array(v[9]),np.array(v[0]); m=a+(b-a)*.42; n=a+(b-a)*.30
+    return smooth(rs([tuple(m)]+v+[tuple(n)]),36)
+G=[star()] if SHAPE=='star' else [two(0,0),zero(w+gx,0),two(0,h+gy),seven(w+gx,h+gy)]
 pts=[];gap=[]
 for i,g in enumerate(G):
     if i:
@@ -26,8 +30,13 @@ np.c_[P,N,gap].astype(np.float32).tofile(tmp+"/path.bin")
 a=[(0,1),(2,1),(3,1),(5,1),(7,1),(3,1),(7,2),(6,1),(2,1),(6,2),(5,1),(1,1),(5,2),(0,1),(2,1),(3,1),(5,1),(7,1),(3,1),(7,1),(12,1),(10,1),(7,1),(3,1),(7,1),(10,4)]
 b=[(7,1),(9,1),(11,1),(12,1),(14,1),(11,1),(14,2),(15,1),(11,1),(15,2),(14,1),(11,1),(14,2),(7,1),(9,1),(11,1),(12,1),(14,1),(11,1),(14,2),(15,1),(11,1),(15,2),(14,4)]
 mel=[(n,l) for n,l in a]+[(n,l) for n,l in b]+[(n+12,l) for n,l in a[:-1]]+[(22,2),(24,4)]
+T0,T1=.262,.150
+if SHAPE=='star':  # Offenbach, Galop infernal (Can-Can), 1858
+    c1=[(2,1),(5,1),(4,1),(2,1),(7,2),(7,2),(7,1),(9,1),(4,1),(5,1),(2,2),(2,2),(2,1),(5,1),(4,1),(2,1)]
+    can=[(0,2)]+c1+[(0,1),(12,1),(11,1),(9,1),(7,1),(5,1),(4,1),(2,1),(0,4)]+c1+[(0,1),(7,1),(2,1),(4,1)]
+    mel=[(n+1,l) for n,l in can]+[(n+13,l) for n,l in [(0,4)]+can[1:]]+[(13,4)]; T0,T1=.185,.075
 t=.75; notes=[]; pos=0; units=sum(l for _,l in mel)
-for n,l in mel: notes.append((t,n)); u=pos/units; t+=l*(.262-.150*u); pos+=l
+for n,l in mel: notes.append((t,n)); u=pos/units; t+=l*(T0-T1*u); pos+=l
 NT=len(notes); tend=notes[-1][0]
 wt=np.array([1+1.7*(i/NT) for i in range(NT-1)])*np.array([l**.6 for _,l in mel[:-1]]); si=40+np.r_[0,np.cumsum(wt)/wt.sum()]*(NP-90)
 cn=np.exp(np.linspace(0,1,NT-1)*4.6); cn=1+cn/cn.sum()*(TOTAL-NT); cum=np.r_[0,np.round(np.cumsum(cn))].astype(int); cum[-1]=TOTAL-1

@@ -1359,5 +1359,27 @@
   ],
   "ai_label": true,
   "made_for_kids": false
+ },
+ {
+  "mode": "build",
+  "id": "MB-1229-7",
+  "date": "2026-12-29",
+  "slot": 7,
+  "phase": "phase3",
+  "format": "ornament-loop",
+  "shape": "smashstar",
+  "orn": "ball",
+  "song": "auld",
+  "title": "Can He Smash All 1,000? Name the Song 🎵",
+  "caption": "2027 was easy. Can he smash a giant STAR? ⭐💥 You know this song... what is it called? 👇\n\nGiant shape #2. Comment the next shape and follow to see if he smashes yours!",
+  "hashtags": [
+   "#guessthesong",
+   "#satisfying",
+   "#oddlysatisfying",
+   "#musicalball",
+   "#simulation"
+  ],
+  "ai_label": true,
+  "made_for_kids": false
  }
 ]
