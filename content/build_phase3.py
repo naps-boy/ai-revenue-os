@@ -110,6 +110,11 @@ def main():
                 "caption": "2027 was easy. Can he smash a giant STAR? ⭐💥 You know this song... what is it called? 👇\n\nGiant shape #2. Comment the next shape and follow to see if he smashes yours!",
                 "hashtags": ["#guessthesong", "#satisfying", "#oddlysatisfying", "#musicalball", "#simulation"],
                 "ai_label": True, "made_for_kids": False})
+    out.append({"mode": "build", "id": "SB-1229-8", "date": "2026-12-29", "slot": 8, "phase": "phase3", "format": "ornament-loop",
+                "shape": "steps", "orn": "ball", "song": "auld", "title": "Every Step Plays a Note 🎹 Name It!",
+                "caption": "Every step plays a note 🎹 How many did you need before you knew the song? 👇\n\nFollow and tell us which song he should play next 🎵",
+                "hashtags": ["#guessthesong", "#satisfying", "#oddlysatisfying", "#piano", "#musicalball"],
+                "ai_label": True, "made_for_kids": False})
     for v in out:  # Dec 25 evening: the carolers take the slot; this Santa is posted by hand later the same night
         if v["id"] == "OR-1225-4":
             v["slot"] = 0

@@ -1381,5 +1381,27 @@
   ],
   "ai_label": true,
   "made_for_kids": false
+ },
+ {
+  "mode": "build",
+  "id": "SB-1229-8",
+  "date": "2026-12-29",
+  "slot": 8,
+  "phase": "phase3",
+  "format": "ornament-loop",
+  "shape": "steps",
+  "orn": "ball",
+  "song": "auld",
+  "title": "Every Step Plays a Note 🎹 Name It!",
+  "caption": "Every step plays a note 🎹 How many did you need before you knew the song? 👇\n\nFollow and tell us which song he should play next 🎵",
+  "hashtags": [
+   "#guessthesong",
+   "#satisfying",
+   "#oddlysatisfying",
+   "#piano",
+   "#musicalball"
+  ],
+  "ai_label": true,
+  "made_for_kids": false
  }
 ]
