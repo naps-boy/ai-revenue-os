@@ -18,7 +18,11 @@ def star(R=1900,k=.47):
     v=[((R if i%2==0 else R*k)*math.sin(i*math.pi/5),-(R if i%2==0 else R*k)*math.cos(i*math.pi/5)) for i in range(10)]
     a,b=np.array(v[9]),np.array(v[0]); m=a+(b-a)*.42; n=a+(b-a)*.30
     return smooth(rs([tuple(m)]+v+[tuple(n)]),36)
-G=[star()] if SHAPE=='star' else [two(0,0),zero(w+gx,0),two(0,h+gy),seven(w+gx,h+gy)]
+def moon(R=1850):
+    a=np.radians(np.r_[np.arange(186,301,2)]); b0=np.radians(np.r_[np.arange(60,181,2)]); cx=.72*R; r=math.hypot(.5*R-cx,.866*R); t=math.atan2(-.866*R,.5*R-cx); t2=math.atan2(.866*R,.5*R-cx); t=t+2*math.pi
+    top=[(R*math.cos(q),R*math.sin(q)) for q in a]; inn=[(cx+r*math.cos(q),r*math.sin(q)) for q in np.linspace(t,t2,120)]; bot=[(R*math.cos(q),R*math.sin(q)) for q in b0]
+    return smooth(rs(top+inn[1:]+bot[1:]),44)
+G=[moon()] if SHAPE=='moon' else [star()] if SHAPE=='star' else [two(0,0),zero(w+gx,0),two(0,h+gy),seven(w+gx,h+gy)]
 pts=[];gap=[]
 for i,g in enumerate(G):
     if i:
@@ -35,6 +39,13 @@ if SHAPE=='star':  # Offenbach, Galop infernal (Can-Can), 1858
     c1=[(2,1),(5,1),(4,1),(2,1),(7,2),(7,2),(7,1),(9,1),(4,1),(5,1),(2,2),(2,2),(2,1),(5,1),(4,1),(2,1)]
     can=[(0,2)]+c1+[(0,1),(12,1),(11,1),(9,1),(7,1),(5,1),(4,1),(2,1),(0,4)]+c1+[(0,1),(7,1),(2,1),(4,1)]
     mel=[(n+1,l) for n,l in can]+[(n+13,l) for n,l in [(0,4)]+can[1:]]+[(13,4)]; T0,T1=.185,.075
+if SHAPE=='moon':  # Mozart, Rondo alla Turca (1783), semitones from A4
+    B,A_,Gs,C,D,E,F,Dsh,b,a_,gs,c2,g,fs=2,0,-1,3,5,7,8,6,14,12,11,15,10,9
+    run=[(B,1),(A_,1),(Gs,1),(A_,1),(C,4),(D,1),(C,1),(B,1),(C,1),(E,4),(F,1),(E,1),(Dsh,1),(E,1),(b,1),(a_,1),(gs,1),(a_,1),(b,1),(a_,1),(gs,1),(a_,1),(c2,4)]
+    p1=run+[(a_,2),(c2,2)]+[(b,2),(a_,2),(g,2),(a_,2)]*2+[(b,2),(a_,2),(g,2),(fs,2),(E,4)]
+    p2=[(E,2),(F,2),(10,2),(10,2),(a_,1),(10,1),(F,1),(E,1),(D,4)]*2+[(C,2),(D,2),(E,2),(E,2),(F,1),(E,1),(D,1),(C,1),(B,4)]*2
+    p3=run+[(a_,2),(b,2),(c2,2),(b,2),(a_,2),(gs,2),(a_,2),(E,2),(F,2),(D,2),(C,4),(B,4),(A_,4)]
+    mel=[(n-2,l) for n,l in p1+p2+p3]; T0,T1=.118,.044
 t=.75; notes=[]; pos=0; units=sum(l for _,l in mel)
 for n,l in mel: notes.append((t,n)); u=pos/units; t+=l*(T0-T1*u); pos+=l
 NT=len(notes); tend=notes[-1][0]

@@ -115,6 +115,16 @@ def main():
                 "caption": "Every step plays a note 🎹 How many did you need before you knew the song? 👇\n\nFollow and tell us which song he should play next 🎵",
                 "hashtags": ["#guessthesong", "#satisfying", "#oddlysatisfying", "#piano", "#musicalball"],
                 "ai_label": True, "made_for_kids": False})
+    out.append({"mode": "build", "id": "HB-1229-0", "date": "2026-12-29", "slot": 0, "phase": "phase3", "format": "ornament-loop",
+                "shape": "beat", "orn": "ball", "song": "auld", "title": "Every Heartbeat Makes More 🖤 How Many Can It Hold?",
+                "caption": "One ball. One heartbeat at a time 🖤 How many can it hold before it breaks? Guess before you watch 👇\n\nSend this to someone who makes your heart do this 😄 Follow for the next machine.",
+                "hashtags": ["#satisfying", "#simulation", "#oddlysatisfying", "#heartbeat", "#asmr"],
+                "ai_label": True, "made_for_kids": False})
+    out.append({"mode": "build", "id": "MB-1229-6", "date": "2026-12-29", "slot": 6, "phase": "phase3", "format": "ornament-loop",
+                "shape": "smashmoon", "orn": "ball", "song": "auld", "title": "Can He Smash the Whole Moon? Name the Song 🎵",
+                "caption": "First 2027, then a star... now the MOON 🌙💥 Your grandparents know this song. Do you? 👇\n\nGiant shape #3. Comment the next shape and follow to see if he smashes yours!",
+                "hashtags": ["#guessthesong", "#satisfying", "#oddlysatisfying", "#musicalball", "#simulation"],
+                "ai_label": True, "made_for_kids": False})
     for v in out:  # Dec 25 evening: the carolers take the slot; this Santa is posted by hand later the same night
         if v["id"] == "OR-1225-4":
             v["slot"] = 0
