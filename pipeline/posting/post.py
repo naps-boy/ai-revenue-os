@@ -182,6 +182,13 @@ def account_report():
         for m in media:
             ins = g(f"{m['id']}/insights", metric="views,reach,saved,shares,total_interactions")
             vals = {d["name"]: d["values"][0]["value"] for d in ins.get("data", [])} if "data" in ins else {"err": str(ins.get("error", {}).get("message", ""))[:80]}
+            if len(rows) < 3:  # length of the newest posts, to tell which video the owner posted by hand
+                try:
+                    import subprocess
+                    u = g(m["id"], fields="media_url").get("media_url")
+                    vals["secs"] = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", u], capture_output=True, text=True, timeout=60).stdout.strip() if u else None
+                except Exception:  # noqa: BLE001
+                    vals["secs"] = "?"
             rows.append({"t": m.get("timestamp"), "type": m.get("media_product_type"), "likes": m.get("like_count"),
                          "comments": m.get("comments_count"), **vals, "cap": (m.get("caption") or "")[:50]})
         out["instagram_recent"] = rows
