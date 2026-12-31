@@ -125,6 +125,11 @@ def main():
                 "caption": "First 2027, then a star... now the MOON 🌙💥 Your grandparents know this song. Do you? 👇\n\nGiant shape #3. Comment the next shape and follow to see if he smashes yours!",
                 "hashtags": ["#guessthesong", "#satisfying", "#oddlysatisfying", "#musicalball", "#simulation"],
                 "ai_label": True, "made_for_kids": False})
+    out.append({"mode": "build", "id": "CD-1231-8", "date": "2026-12-31", "slot": 8, "phase": "phase3", "format": "ornament-loop",
+                "shape": "countdown", "orn": "ball", "song": "auld", "title": "The Last 10 Seconds of 2026 🕛💥",
+                "caption": "The last 10 seconds of 2026 🕛 1 ball becomes 1,024... wait for midnight 💥\n\nWhat's your one wish for 2027? 👇 Send this to the person you want next to you at midnight ✨\n\nFollow for more in 2027!",
+                "hashtags": ["#newyear2027", "#happynewyear", "#countdown", "#satisfying", "#newyearseve"],
+                "ai_label": True, "made_for_kids": False})
     for v in out:  # Dec 25 evening: the carolers take the slot; this Santa is posted by hand later the same night
         if v["id"] == "OR-1225-4":
             v["slot"] = 0

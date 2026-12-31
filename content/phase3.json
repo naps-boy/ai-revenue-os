@@ -1447,5 +1447,27 @@
   ],
   "ai_label": true,
   "made_for_kids": false
+ },
+ {
+  "mode": "build",
+  "id": "CD-1231-8",
+  "date": "2026-12-31",
+  "slot": 8,
+  "phase": "phase3",
+  "format": "ornament-loop",
+  "shape": "countdown",
+  "orn": "ball",
+  "song": "auld",
+  "title": "The Last 10 Seconds of 2026 🕛💥",
+  "caption": "The last 10 seconds of 2026 🕛 1 ball becomes 1,024... wait for midnight 💥\n\nWhat's your one wish for 2027? 👇 Send this to the person you want next to you at midnight ✨\n\nFollow for more in 2027!",
+  "hashtags": [
+   "#newyear2027",
+   "#happynewyear",
+   "#countdown",
+   "#satisfying",
+   "#newyearseve"
+  ],
+  "ai_label": true,
+  "made_for_kids": false
  }
 ]
