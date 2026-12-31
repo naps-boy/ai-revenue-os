@@ -1469,5 +1469,27 @@
   ],
   "ai_label": true,
   "made_for_kids": false
+ },
+ {
+  "mode": "build",
+  "id": "BP-1231-7",
+  "date": "2026-12-31",
+  "slot": 7,
+  "phase": "phase3",
+  "format": "ornament-loop",
+  "shape": "bottle",
+  "orn": "ball",
+  "song": "auld",
+  "title": "Happy New Year 2027! Wait for the POP 🍾",
+  "caption": "HAPPY NEW YEAR 2027! 🎉 Wait for the pop 🍾💥\n\nWhich country are you celebrating from? 👇 Send this to someone you want to start 2027 with ✨\n\nFollow, we're only getting started!",
+  "hashtags": [
+   "#happynewyear",
+   "#newyear2027",
+   "#hello2027",
+   "#satisfying",
+   "#countdown"
+  ],
+  "ai_label": true,
+  "made_for_kids": false
  }
 ]

@@ -130,6 +130,11 @@ def main():
                 "caption": "The last 10 seconds of 2026 🕛 1 ball becomes 1,024... wait for midnight 💥\n\nWhat's your one wish for 2027? 👇 Send this to the person you want next to you at midnight ✨\n\nFollow for more in 2027!",
                 "hashtags": ["#newyear2027", "#happynewyear", "#countdown", "#satisfying", "#newyearseve"],
                 "ai_label": True, "made_for_kids": False})
+    out.append({"mode": "build", "id": "BP-1231-7", "date": "2026-12-31", "slot": 7, "phase": "phase3", "format": "ornament-loop",
+                "shape": "bottle", "orn": "ball", "song": "auld", "title": "Happy New Year 2027! Wait for the POP 🍾",
+                "caption": "HAPPY NEW YEAR 2027! 🎉 Wait for the pop 🍾💥\n\nWhich country are you celebrating from? 👇 Send this to someone you want to start 2027 with ✨\n\nFollow, we're only getting started!",
+                "hashtags": ["#happynewyear", "#newyear2027", "#hello2027", "#satisfying", "#countdown"],
+                "ai_label": True, "made_for_kids": False})
     for v in out:  # Dec 25 evening: the carolers take the slot; this Santa is posted by hand later the same night
         if v["id"] == "OR-1225-4":
             v["slot"] = 0
