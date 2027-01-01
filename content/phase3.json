@@ -1491,5 +1491,27 @@
   ],
   "ai_label": true,
   "made_for_kids": false
+ },
+ {
+  "mode": "build",
+  "id": "MB-0101-7",
+  "date": "2027-01-01",
+  "slot": 7,
+  "phase": "phase3",
+  "format": "ornament-loop",
+  "shape": "smashcat",
+  "orn": "ball",
+  "song": "auld",
+  "title": "Don't Wake the Giant Cat 😹",
+  "caption": "Shhh... don't wake the giant cat 😴🐱 Wait for the last one 😹\n\nTag the friend who would definitely wake her up 👇\n\nWho should he wake up next? Follow, we make the best ones!",
+  "hashtags": [
+   "#cat",
+   "#catlover",
+   "#satisfying",
+   "#oddlysatisfying",
+   "#guessthesong"
+  ],
+  "ai_label": true,
+  "made_for_kids": false
  }
 ]

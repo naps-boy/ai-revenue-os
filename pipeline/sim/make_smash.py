@@ -22,7 +22,10 @@ def moon(R=1850):
     a=np.radians(np.r_[np.arange(186,301,2)]); b0=np.radians(np.r_[np.arange(60,181,2)]); cx=.72*R; r=math.hypot(.5*R-cx,.866*R); t=math.atan2(-.866*R,.5*R-cx); t2=math.atan2(.866*R,.5*R-cx); t=t+2*math.pi
     top=[(R*math.cos(q),R*math.sin(q)) for q in a]; inn=[(cx+r*math.cos(q),r*math.sin(q)) for q in np.linspace(t,t2,120)]; bot=[(R*math.cos(q),R*math.sin(q)) for q in b0]
     return smooth(rs(top+inn[1:]+bot[1:]),44)
-G=[moon()] if SHAPE=='moon' else [star()] if SHAPE=='star' else [two(0,0),zero(w+gx,0),two(0,h+gy),seven(w+gx,h+gy)]
+def cat():
+    p=[(330,1235),(900,1130),(1330,800),(1500,300),(1480,-250),(1560,-900),(1500,-1500),(1380,-1560),(900,-1150),(450,-1020),(0,-1000)]
+    return smooth(rs(p+[(-x,y) for x,y in p[::-1][1:]]+[(-60,1262),(110,1262)]),40)
+G=[cat()] if SHAPE=='cat' else [moon()] if SHAPE=='moon' else [star()] if SHAPE=='star' else [two(0,0),zero(w+gx,0),two(0,h+gy),seven(w+gx,h+gy)]
 pts=[];gap=[]
 for i,g in enumerate(G):
     if i:
@@ -46,6 +49,9 @@ if SHAPE=='moon':  # Mozart, Rondo alla Turca (1783), semitones from A4
     p2=[(E,2),(F,2),(10,2),(10,2),(a_,1),(10,1),(F,1),(E,1),(D,4)]*2+[(C,2),(D,2),(E,2),(E,2),(F,1),(E,1),(D,1),(C,1),(B,4)]*2
     p3=run+[(a_,2),(b,2),(c2,2),(b,2),(a_,2),(gs,2),(a_,2),(E,2),(F,2),(D,2),(C,4),(B,4),(A_,4)]
     mel=[(n-2,l) for n,l in p1+p2+p3]; T0,T1=.118,.044
+if SHAPE=='cat':  # Rossini, William Tell overture finale (1829), semitones from B4
+    l1=[(0,1),(0,1),(0,2),(0,1),(0,1),(0,2),(0,1),(0,1),(5,2),(7,2),(9,2)]; l2=[(0,1),(0,1),(0,2),(0,1),(0,1),(5,2),(9,1),(9,1),(7,2),(4,2),(0,2)]; l3=[(5,1),(9,1),(12,4),(10,1),(9,1),(7,1),(5,2),(9,2),(5,3)]
+    A1=l1+l2+l1+l3; mel=A1+[(n+12,l) for n,l in A1[:-1]]+[(17,4)]; T0,T1=.172,.076
 t=.75; notes=[]; pos=0; units=sum(l for _,l in mel)
 for n,l in mel: notes.append((t,n)); u=pos/units; t+=l*(T0-T1*u); pos+=l
 NT=len(notes); tend=notes[-1][0]
@@ -62,7 +68,7 @@ for k,x in enumerate(bars):        # no bars in the jumps: slide them to the nex
     bars[k]=x
 bars=np.maximum.accumulate(np.array(bars,float)); np.c_[bars,(bars/NP*3.1+.04)].astype(np.float32).tofile(tmp+"/bars.bin")
 # --- motion: hit, tiny recoil, push through to the next hit
-nt=np.array([x for x,_ in notes]); dur=tend+3.0; nf=int(dur*FPS); FR=[]; cam=None; full=(P[:,0].min()+P[:,0].max())/2,(P[:,1].min()+P[:,1].max())/2; zf=min(960/(np.ptp(P[:,0])+200),1420/(np.ptp(P[:,1])+200)); prev=np.array(P[int(si[0])])
+nt=np.array([x for x,_ in notes]); dur=tend+(3.4 if SHAPE=='cat' else 3.0); nf=int(dur*FPS); FR=[]; cam=None; full=(P[:,0].min()+P[:,0].max())/2,(P[:,1].min()+P[:,1].max())/2; zf=min(960/(np.ptp(P[:,0])+200),1420/(np.ptp(P[:,1])+200)); prev=np.array(P[int(si[0])])
 def ease(x): x=min(1,max(0,x)); return x*x*(3-2*x)
 for f in range(nf):
     T_=f/FPS; i=int(np.searchsorted(nt,T_,"right"))-1
@@ -74,13 +80,13 @@ for f in range(nf):
     broken=int(np.searchsorted(bars,s+7,"right")) if i>=0 else 0
     if i>=NT-1: broken=TOTAL
     look=P[min(NP-1,k+45)]; tgt=p*.55+look*.45; cam=tgt if cam is None else cam+(tgt-cam)*.16; pr=T_/tend; z=1.62-.72*ease(pr)
-    c=cam.copy(); inn=ease((T_-.12)/.75); rev=max(0,T_-tend-.12); o=ease(rev/.85); mix=min(inn,1-o); z=math.exp(math.log(zf)*(1-mix)+math.log(z)*mix); cw=mix**.35 if o==0 else mix; c=np.array(full)*(1-cw)+cam*cw
+    c=cam.copy(); inn=ease((T_-(.34 if SHAPE=='cat' else .12))/.75); rev=max(0,T_-tend-.12); o=ease(rev/.85); mix=min(inn,1-o); z=math.exp(math.log(zf)*(1-mix)+math.log(z)*mix); cw=mix**.35 if o==0 else mix; c=np.array(full)*(1-cw)+cam*cw
     if o==0 and inn<1: c=np.array(full)+(p-np.array(full))*(1-(1-inn)**2)
     hit=math.exp(-9*(T_-nt[i])) if i>=0 else 0; d=p-prev; ang=math.atan2(d[1],d[0]) if np.hypot(*d)>.5 else (FR[-1][8] if FR else 0); prev=p
     sh=(6+10*pr)*hit*(1 if o==0 else 0); c=c+np.array([math.sin(f*2.1),math.cos(f*2.7)])*sh/z*.5
     FR.append((p[0],p[1],c[0],c[1],z,broken,hit,rev,ang,s if i>=0 else 0))
 np.array(FR,np.float32).tofile(tmp+"/frames.bin")
-subprocess.run(["gcc","-O3","-march=native","-ffast-math",HERE+"/smash.c","-o","/tmp/smash","-lm"],check=True); subprocess.run(["/tmp/smash",tmp,tmp+"/o.raw"],check=True)
+subprocess.run(["gcc","-O3","-march=native","-ffast-math",HERE+"/smash.c","-o","/tmp/smash","-lm"],check=True); subprocess.run(["/tmp/smash",tmp,tmp+"/o.raw"]+(["cat"] if SHAPE=="cat" else []),check=True)
 font=subprocess.run(["fc-match","-f","%{file}","Poppins:bold"],capture_output=True,text=True).stdout; cache={}
 p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","1080x1920","-r","30","-i","-","-c:v","libx264","-crf","18","-preset","veryfast","-pix_fmt","yuv420p",tmp+"/v.mp4"],stdin=subprocess.PIPE); fi=open(tmp+"/o.raw","rb")
 for fr in FR:
@@ -97,6 +103,8 @@ for i,(t,n) in enumerate(notes):
     f=493.88*2**(n/12); A.add(au,note(f,.5+.25*i/NT),t); x=np.arange(int(.12*SR))/SR; A.add(au,.35*np.sin(2*np.pi*(95-160*x)*x)*np.exp(-26*x),t)
 for k,n in enumerate((0,3,7,12,15,19)): A.add(au,note(246.94*2**(n/12),.5,2.6),tend+.004*k)
 x=np.arange(int(1.6*SR))/SR; A.add(au,1.1*np.sin(2*np.pi*(64-12*x)*x)*np.exp(-3*x),tend); A.add(au,A.shatter(rng,dur=1.3,amp=.45),tend)
+if SHAPE=='cat':  # a small synthetic mew when it wakes
+    d_=.62; x=np.arange(int(d_*SR))/SR; u=x/d_; f0=430+330*np.sin(np.pi*np.minimum(1,u*1.15))**1.2; ph=2*np.pi*np.cumsum(f0)/SR; form=900+1500*np.sin(np.pi*u); y=sum(np.sin(k*ph)*np.exp(-((k*f0-form)/650)**2)+.12*np.sin(k*ph)/k for k in range(1,9)); A.add(au,.55*y*np.sin(np.pi*np.minimum(1,u))**.7,tend+1.15)
 au=au[:int(dur*SR)]; au=np.tanh(au/np.percentile(abs(au),99.6)*1.05)*.9; q=int(.35*SR); au[-q:]*=np.linspace(1,0,q); A.write_wav(tmp+"/a.wav",au)
 subprocess.run(["ffmpeg","-v","error","-y","-i",tmp+"/v.mp4","-i",tmp+"/a.wav","-c:v","copy","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",out],check=True)
 print("ok",round(dur,1),"notes",NT,"end",round(tend,1),"gaps",round(nt[1]-nt[0],3),round(nt[-3]-nt[-4],3),"counts",[int(FR[i][5]) for i in range(0,nf,45)],"path",NP)

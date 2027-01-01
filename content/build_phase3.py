@@ -135,6 +135,11 @@ def main():
                 "caption": "HAPPY NEW YEAR 2027! 🎉 Wait for the pop 🍾💥\n\nWhich country are you celebrating from? 👇 Send this to someone you want to start 2027 with ✨\n\nFollow, we're only getting started!",
                 "hashtags": ["#happynewyear", "#newyear2027", "#hello2027", "#satisfying", "#countdown"],
                 "ai_label": True, "made_for_kids": False})
+    out.append({"mode": "build", "id": "MB-0101-7", "date": "2027-01-01", "slot": 7, "phase": "phase3", "format": "ornament-loop",
+                "shape": "smashcat", "orn": "ball", "song": "auld", "title": "Don't Wake the Giant Cat 😹",
+                "caption": "Shhh... don't wake the giant cat 😴🐱 Wait for the last one 😹\n\nTag the friend who would definitely wake her up 👇\n\nWho should he wake up next? Follow, we make the best ones!",
+                "hashtags": ["#cat", "#catlover", "#satisfying", "#oddlysatisfying", "#guessthesong"],
+                "ai_label": True, "made_for_kids": False})
     for v in out:  # Dec 25 evening: the carolers take the slot; this Santa is posted by hand later the same night
         if v["id"] == "OR-1225-4":
             v["slot"] = 0

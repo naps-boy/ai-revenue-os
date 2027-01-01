@@ -16,9 +16,17 @@ static void line(float x0,float y0,float x1,float y1,float w,const float*c,float
 static float SX(float x){return (x-cx)*zm+W*.5f;} static float SY(float y){return (y-cy)*zm+H*.53f;}
 typedef struct{float x,y,nx,ny,g;}PT; typedef struct{float i,h;}BR; typedef struct{float bx,by,cx,cy,zm,broken,hit,rev,ang,ix;}FR; typedef struct{float x,y,vx,vy,t,h,s;}P;
 static void*rd(const char*d,const char*n,int*c,int sz){char p[400];sprintf(p,"%s/%s",d,n);FILE*f=fopen(p,"rb");fseek(f,0,2);long l=ftell(f);rewind(f);void*m=malloc(l);if(!fread(m,1,l,f))exit(1);fclose(f);*c=l/sz;return m;}
-int main(int c,char**v){int np,nb,nf;PT*p=rd(v[1],"path.bin",&np,sizeof(PT));BR*b=rd(v[1],"bars.bin",&nb,sizeof(BR));FR*F=rd(v[1],"frames.bin",&nf,sizeof(FR));FILE*o=fopen(v[2],"wb");
+static void el(float x,float y,float rx,float ry,const float*c,float al){float X=SX(x),Y=SY(y),a=rx*zm,b=ry*zm;if(b<.5f)return;for(int j=fmaxf(0,Y-b-1);j<=fminf(H-1,Y+b+1);j++)for(int i=fmaxf(0,X-a-1);i<=fminf(W-1,X+a+1);i++){float d=hypotf((i-X)/a,(j-Y)/b),k=cl((1-d)*fminf(a,b)+.5f,0,1);if(k>0)px(i,j,c,k*al);}}
+static void cv(float x0,float y0,float xc,float yc,float x1,float y1,float w,const float*c){float px0=x0,py0=y0;for(int i=1;i<=18;i++){float t=i/18.f,x=(1-t)*(1-t)*x0+2*t*(1-t)*xc+t*t*x1,y=(1-t)*(1-t)*y0+2*t*(1-t)*yc+t*t*y1;line(SX(px0),SY(py0),SX(x),SY(y),w*zm,c,1);px0=x;py0=y;}}
+// the giant cat sleeps until the last bar breaks, then wakes up
+static void catface(float t,float rev,float bx,float by){float w=cl((rev-.45f)*7,0,1);float pop=w*(1+.35f*expf(-5*(rev-.55f))*sinf((rev-.55f)*22)*(rev>.55f));float ln[3]={.62f,.55f,.85f},wh[3]={1,1,1},ir[3]={.45f,1,.42f},dk[3]={.03f,.02f,.06f},pk[3]={1,.50f,.66f};float br=12*sinf(t*2.4f)*(1-w);
+  for(int s=-1;s<=1;s+=2){float ex=s*600,ey=-60+br;if(w<=.02f)cv(ex-250,ey,ex,ey+190,ex+250,ey,44,ln);else{el(ex,ey,300*(.8f+.2f*pop),330*pop,wh,1);el(ex,ey+15,235*(.8f+.2f*pop),265*pop,ir,1);float d=hypotf(bx-ex,by-ey)+1;el(ex+(bx-ex)/d*60,ey+15+(by-ey)/d*60,110*pop,205*pop,dk,1);el(ex-85,ey-115,58*pop,68*pop,wh,1);}
+    for(int k=-1;k<=1;k++)line(SX(s*640),SY(390+k*95+br),SX(s*1120),SY(340+k*190+br),24*zm,ln,.9f);el(s*830,300+br,130,75,pk,.25f+.45f*w);}
+  float nx_[3]={-95,95,0};(void)nx_;el(0,300+br,105,70,pk,1);if(w>.5f){el(0,560,150*pop,170*pop,dk,1);el(0,665,85*pop,48*pop,pk,1);}else{cv(0,370+br,-70,520+br,-210,440+br,34,ln);cv(0,370+br,70,520+br,210,440+br,34,ln);}
+  if(w<.02f&&zm<.55f)for(int k=0;k<3;k++){float q=fmodf(t*.55f+k/3.f,1),x=150+q*420,y=-1230-q*640,z=70+110*q;float al=sinf(q*3.14159f)*cl((.55f-zm)*8,0,1);line(SX(x-z),SY(y-z),SX(x+z),SY(y-z),26*zm,ln,al);line(SX(x+z),SY(y-z),SX(x-z),SY(y+z),26*zm,ln,al);line(SX(x-z),SY(y+z),SX(x+z),SY(y+z),26*zm,ln,al);}}
+int main(int c,char**v){int cat=c>3;int np,nb,nf;PT*p=rd(v[1],"path.bin",&np,sizeof(PT));BR*b=rd(v[1],"bars.bin",&nb,sizeof(BR));FR*F=rd(v[1],"frames.bin",&nf,sizeof(FR));FILE*o=fopen(v[2],"wb");
   fb=malloc(W*H*12);q1=malloc(W/4*(H/4)*12);q2=malloc(W/4*(H/4)*12);unsigned char*out=malloc(W*H*3);static P ps[9000];int n=0;int last=0;float HW=95;static float tx[14],ty[14];int tn=0;
-  for(int f=0;f<nf;f++){FR*r=F+f;cx=r->cx;cy=r->cy;zm=r->zm;memset(fb,0,W*H*12);
+  for(int f=0;f<nf;f++){FR*r=F+f;cx=r->cx;cy=r->cy;zm=r->zm;if(cat)for(int y=0;y<H;y++){float q=y/(float)H;for(int x=0;x<W;x++){float*p_=fb+3*(y*W+x);float u=1-.55f*fabsf(x-540.f)/540;p_[0]=(.050f+.075f*q)*u;p_[1]=(.028f+.020f*q)*u;p_[2]=(.125f+.070f*q)*u;}}else memset(fb,0,W*H*12);
     int br=(int)r->broken;for(int k=last;k<br;k++){PT*q=p+(int)b[k].i;int m=br-last>40?3:br-last>12?6:14;for(int j=0;j<m&&n<9000;j++){float u=(rf()*2-1)*HW,a=rf()*6.283f,s=120+520*rf();float dx=q->ny,dy=-q->nx;ps[n++]=(P){q->x+q->nx*u,q->y+q->ny*u,cosf(a)*s*.7f+dx*160,sinf(a)*s*.7f+dy*160,.5f+.6f*rf(),b[k].h,4+7*rf()};}}
     last=br;
     // walls: dim white ahead, rainbow once passed
@@ -26,6 +34,7 @@ int main(int c,char**v){int np,nb,nf;PT*p=rd(v[1],"path.bin",&np,sizeof(PT));BR*
     for(int i=0;i+st<np;i+=st){if(p[i].g>.5f||p[i+st].g>.5f)continue;float X=SX(p[i].x),Y=SY(p[i].y),m=HW*zm*2+60;if(X<-m||X>W+m||Y<-m||Y>H+m)continue;float col[3];int done=i<r->ix;if(done){hsv((float)i/np*2.2f+.02f+r->rev*.35f,.72f,1,col);}else{col[0]=.80f;col[1]=.82f;col[2]=.9f;}
       if(done&&r->rev>0){float co[3];for(int k=0;k<3;k++)co[k]=col[k]*(.55f+.25f*sinf(r->rev*9-i*.004f));line(X,Y,SX(p[i+st].x),SY(p[i+st].y),HW*2*zm*r->hit*.0f+HW*1.55f*zm,co,.55f*cl(r->rev*3,0,1));}
       for(int s=-1;s<=1;s+=2)line(SX(p[i].x+s*HW*p[i].nx),SY(p[i].y+s*HW*p[i].ny),SX(p[i+st].x+s*HW*p[i+st].nx),SY(p[i+st].y+s*HW*p[i+st].ny),lw,col,done?1:.72f);}
+    if(cat)catface(f/30.f,r->rev,r->bx,r->by);
     // bars still standing
     for(int k=br;k<nb;k++){PT*q=p+(int)b[k].i;float X=SX(q->x),Y=SY(q->y),m=HW*zm+20;if(X<-m||X>W+m||Y<-m||Y>H+m)continue;float col[3];hsv(b[k].h,.85f,1,col);float gp=k+1<nb?fabsf(b[k+1].i-b[k].i)*4*zm:9,w=cl(gp*.62f,1.5f,10*zm);line(SX(q->x+q->nx*HW*.96f),SY(q->y+q->ny*HW*.96f),SX(q->x-q->nx*HW*.96f),SY(q->y-q->ny*HW*.96f),w,col,1);}
     for(int i=0;i<n;i++){P*q=ps+i;q->x+=q->vx/30;q->y+=q->vy/30;q->vx*=.95f;q->vy=q->vy*.95f+14;q->t-=1/30.f;if(q->t<=0){ps[i--]=ps[--n];continue;}float col[3];hsv(q->h,.6f,1,col);float s=q->s*zm*.5f,X=SX(q->x),Y=SY(q->y),k=.022f;line(X,Y,X-q->vx*k*zm,Y-q->vy*k*zm,s*1.3f,col,cl(q->t*2,0,1));}
