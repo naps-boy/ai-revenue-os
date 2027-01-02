@@ -140,6 +140,11 @@ def main():
                 "caption": "Shhh... don't wake the giant cat 😴🐱 Wait for the last one 😹\n\nTag the friend who would definitely wake her up 👇\n\nWho should he wake up next? Follow, we make the best ones!",
                 "hashtags": ["#cat", "#catlover", "#satisfying", "#oddlysatisfying", "#guessthesong"],
                 "ai_label": True, "made_for_kids": False})
+    out.append({"mode": "build", "id": "PL-0102-7", "date": "2027-01-02", "slot": 7, "phase": "phase3", "format": "ornament-loop",
+                "shape": "planner", "orn": "ball", "song": "auld", "title": "From Chaos to Calm: Our 2027 Family Planner",
+                "caption": "POV: your family finally has a plan for 2027 😌📒\n\nComment PLAN and we'll send you the link 👇 (it's in our bio too)\n\n39 pages to print at home or use on your iPad: calendar, chores, meals, savings and goals.\n\nTag the one who forgets everything 😂",
+                "hashtags": ["#familyplanner", "#2027planner", "#momlife", "#getorganized", "#printableplanner"],
+                "ai_label": True, "made_for_kids": False})
     for v in out:  # Dec 25 evening: the carolers take the slot; this Santa is posted by hand later the same night
         if v["id"] == "OR-1225-4":
             v["slot"] = 0
